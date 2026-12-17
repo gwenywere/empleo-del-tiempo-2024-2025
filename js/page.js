@@ -353,24 +353,26 @@ dash.calc('day_by_age', {
     const num = (v) => { const s = String(v ?? '').trim(); const n = Number(s.replace(',', '.')); return s === '' || !Number.isFinite(n) ? null : n; };
     const sexes = [['Ambos sexos', 'All'], ['Mujer', 'Women'], ['Hombre', 'Men']];
     const ages = [['Menos de 25 años: De 10 a 15 años', '10-15'], ['Menos de 25 años: De 16 a 24 años', '16-24'], ['De 25 a 44 años', '25-44'], ['De 45 a 64 años', '45-64'], ['De 65 ó más años', '65 and over'], ['Total', 'All ages']];
-    const names = { '0': 'Personal care (sleep, meals)', '1': 'Paid work', '2': 'Study', '3': 'Household and family', '4': 'Volunteering and meetings', '5': 'Social life and entertainment', '6': 'Sports and outdoor activities', '7': 'Hobbies and computing', '8': 'Mass media (mostly TV)', '9': 'Travel' };
+    const names = { '01': 'Sleep', '0r': 'Meals and personal care', '1': 'Paid work', '2': 'Study', '3': 'Household and family', '4': 'Volunteering and meetings', '5': 'Social life and entertainment', '6': 'Sports and outdoor activities', '7': 'Hobbies and computing', '8': 'Mass media (mostly TV)', '9': 'Travel' };
     const idx = new Map();
     for (const r of sexo_edad) idx.set(r.Sexo + '|' + r[A].split(' ')[0] + '|' + r.Edad + '|' + r[K], num(r.Total));
     const out = [];
+    const mins = (s, code, e) => { const h = idx.get(s + '|' + code + '|' + e + '|Tiempo diario (horas)'), m = idx.get(s + '|' + code + '|' + e + '|Tiempo diario (minutos)'); return h == null ? null : h * 60 + (m ?? 0); };
     for (const [s, sex] of sexes) for (const [e, age] of ages) for (const code of Object.keys(names)) {
-      const h = idx.get(s + '|' + code + '|' + e + '|Tiempo diario (horas)'), m = idx.get(s + '|' + code + '|' + e + '|Tiempo diario (minutos)');
-      out.push({ sex, age, code, activity: names[code], min: h == null ? null : h * 60 + (m ?? 0) });
+      // Meals and personal care = group 0 minus sleep, so each bar still adds up to INE's 24 h.
+      const v = code === '0r' ? (mins(s, '0', e) == null || mins(s, '01', e) == null ? null : mins(s, '0', e) - mins(s, '01', e)) : mins(s, code, e);
+      out.push({ sex, age, code, activity: names[code], min: v });
     }
     return out;
   }
 });
 
-// Stack order: obligations from the left, personal care at the right end (both ends stay aligned, every bar is 24 h).
+// Stack order: obligations from the left, sleep at the right end (both ends stay aligned, every bar is 24 h).
 BG.DAY = {
-  order: ['2', '1', '3', '9', '4', '5', '6', '7', '8', '0'],
-  // palette.css steps; adjacent pairs checked for protan/deutan/tritan separation (all >= 8.7 ΔE)
-  fill: { '2': '#3CB1C3', '1': '#1F6671', '3': '#C34E3C', '9': '#7B8285', '4': '#EDAEA2', '5': '#B263E5', '6': '#6EC33C', '7': '#407520', '8': '#66288A', '0': 'var(--act-personal)' },
-  ink: { '2': '#191B1C', '1': '#FFFFFF', '3': '#FFFFFF', '9': '#FFFFFF', '4': '#191B1C', '5': '#191B1C', '6': '#191B1C', '7': '#FFFFFF', '8': '#FFFFFF', '0': 'var(--act-personal-ink)' },
+  order: ['2', '1', '3', '9', '4', '5', '6', '7', '8', '0r', '01'],
+  // palette.css steps; adjacent pairs checked for protan/deutan/tritan separation (all >= 8.7 ΔE) and normal vision (>= 23)
+  fill: { '2': '#3CB1C3', '1': '#1F6671', '3': '#C34E3C', '9': '#581F16', '4': '#EDAEA2', '5': '#B263E5', '6': '#6EC33C', '7': '#407520', '8': '#66288A', '0r': '#7B8285', '01': 'var(--act-sleep)' },
+  ink: { '2': '#191B1C', '1': '#FFFFFF', '3': '#FFFFFF', '9': '#FFFFFF', '4': '#191B1C', '5': '#191B1C', '6': '#191B1C', '7': '#FFFFFF', '8': '#FFFFFF', '0r': '#191B1C', '01': 'var(--act-sleep-ink)' },
   sex: 'All', focus: null
 };
 BG.hhmm = (v) => v == null ? '—' : Math.floor(v / 60) + 'h' + String(Math.round(v % 60)).padStart(2, '0');
@@ -386,7 +388,7 @@ dash.draw('hm', (el) => {
 dash.draw('day-legend', (el) => {
   el.replaceChildren();
   const d = dash.data('day_by_age'); if (d.status !== 'ok') return;
-  const name = Object.fromEntries(d.data.slice(0, 10).map((r) => [r.code, r.activity]));
+  const name = Object.fromEntries(d.data.slice(0, 11).map((r) => [r.code, r.activity]));
   for (const c of BG.DAY.order) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'bg-leg-btn';
     b.setAttribute('aria-pressed', String(BG.DAY.focus === c));

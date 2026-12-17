@@ -100,8 +100,8 @@ a:hover{text-decoration-color:currentColor}
 .bg-details dd{margin:0;color:var(--color-fg-muted)}
 
 /* Tabs */
-:root{--act-personal:#C2C9CC;--act-personal-ink:#191B1C}
-@media (prefers-color-scheme:dark){:root{--act-personal:#595F61;--act-personal-ink:#FFFFFF}}
+:root{--act-sleep:#C2C9CC;--act-sleep-ink:#191B1C}
+@media (prefers-color-scheme:dark){:root{--act-sleep:#383B3D;--act-sleep-ink:#FFFFFF}}
 .bg-tabs{display:flex;gap:4px;border-bottom:1px solid var(--color-border-line);margin-bottom:calc(-1 * var(--cds-gap-lg))}
 .bg-tab{font-family:var(--f-mono);font-size:12px;letter-spacing:0.06em;text-transform:uppercase;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:10px 14px;color:var(--color-fg-muted);cursor:pointer}
 .bg-tab:hover{color:var(--color-fg)}
