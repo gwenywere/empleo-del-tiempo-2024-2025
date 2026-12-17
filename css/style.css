@@ -128,3 +128,8 @@ a:hover{text-decoration-color:currentColor}
 .bg-mini-s{font-size:12px;color:var(--color-fg-muted);margin:0 0 4px}
 .bg-chart svg text.bg-corner{font-family:var(--f-mono);font-size:10.5px;letter-spacing:0.08em;fill:var(--color-fg-muted)}
 .bg-ramp{display:inline-block;width:140px;height:10px;border-radius:2px}
+
+/* Social media */
+:root{--sm-main:#104047;--sm-sec:#4CDBF0;--sm-line:#104047;--sm-tv:#7B8285;--sm-stream:#C34E3C;--sm-video:#B263E5}
+@media (prefers-color-scheme:dark){:root{--sm-main:#2E8C9B;--sm-sec:#CCF5FC;--sm-line:#4CDBF0;--sm-tv:#9BA3A8;--sm-stream:#E37563}}
+.bg-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:var(--cds-gap-md)}

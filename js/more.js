@@ -8,7 +8,7 @@ BG.dur = (v) => v == null ? '—' : v >= 60 ? Math.floor(v / 60) + 'h' + String(
 BG.sdur = (v) => v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '±') + BG.dur(Math.abs(v));
 BG.durTicks = (lo, hi, n) => {
   const span = hi - lo, step = [5, 10, 15, 20, 30, 60, 90, 120, 180, 240, 360].find((s) => span / s <= n) || 360;
-  return d3.range(Math.ceil(lo / step) * step, hi + 0.001, step);
+  return d3.range(Math.ceil(lo / step) * step, Math.ceil(hi / step) * step + 0.001, step);
 };
 BG.tickDur = (v) => { if (v === 0) return '0'; const a = Math.abs(v), sg = v < 0 ? '−' : ''; return sg + (a % 60 === 0 ? a / 60 + ' h' : a > 60 ? Math.floor(a / 60) + 'h' + String(a % 60).padStart(2, '0') : a + ' min'); };
 // Colour of a sub-activity: the colour of its main group in "A day in Spain" (sleep and other personal care split).
@@ -281,6 +281,143 @@ dash.draw('heatmap', (el) => {
         ])).on('mouseleave', () => tip.hide());
     });
   }
+});
+
+// ---------- 5. Social media (microdata) ----------
+dash.calc('social_age', { title: 'Social media, TV and digital devices by sex and age (minutes a day, everyone)', inputs: ['redes'], fn: (r) => r.filter((x) => x.table === 'by_age') });
+dash.calc('social_slot', { title: '% of people on social media in each ten-minute slot', inputs: ['redes'], fn: (r) => r.filter((x) => x.table === 'by_slot') });
+dash.calc('social_alongside', { title: 'Main activity while using social media as a secondary activity (% of that time)', inputs: ['redes'], fn: (r) => r.filter((x) => x.table === 'alongside') });
+Object.assign(BG.S2, { smSex: 'All', smSlotAge: '16-24', smSlotSex: 'All', smAlongAge: '16-24' });
+BG.seg('bg-smsex', 'smSex', ['social-bars']);
+BG.sel2('bg-smslotage', 'smSlotAge', ['social-slot']);
+BG.seg('bg-smslotsex', 'smSlotSex', ['social-slot']);
+BG.sel2('bg-smalongage', 'smAlongAge', ['social-alongside']);
+
+dash.draw('social-bars', (el) => {
+  const rows = BG.ready(el, 'social_age'); if (!rows) return;
+  const data = BG.AGES.concat('All ages').map((a) => rows.find((r) => r.sex === BG.S2.smSex && r.age === a)).filter(Boolean);
+  el.replaceChildren();
+  const W = Math.max(300, el.clientWidth), rowH = 34, barH = 20, top = 24, sep = 14;
+  const svg = d3.select(el).append('svg').attr('width', W).attr('role', 'img').attr('aria-label', 'Minutes a day on social media by age, as main and as secondary activity');
+  const lab = (a) => a === 'All ages' ? 'All, 10 and over' : a;
+  const left = BG.labelWidth(svg, data.map((d) => lab(d.age))) + 14, right = 110;
+  const yOf = (i) => top + i * rowH + (i === data.length - 1 ? sep : 0);
+  const H = yOf(data.length - 1) + rowH; svg.attr('height', H);
+  const ticks = BG.durTicks(0, d3.max(data, (d) => d.social_any) || 1, Math.max(2, Math.floor((W - left - right) / 70)));
+  const x = d3.scaleLinear().domain([0, ticks[ticks.length - 1]]).range([left, W - right]);
+  svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', (d) => x(d)).attr('x2', (d) => x(d)).attr('y1', top - 6).attr('y2', H).style('stroke', (d) => d === 0 ? 'var(--cds-chart-axis)' : 'var(--cds-chart-grid)');
+  svg.append('g').selectAll('text').data(ticks).join('text').attr('x', (d) => x(d)).attr('y', top - 10).attr('text-anchor', 'middle').text((d) => BG.tickDur(d));
+  svg.append('text').attr('x', W).attr('y', top - 10).attr('text-anchor', 'end').text('% who use it');
+  const tip = BG.tip(el);
+  data.forEach((d, i) => {
+    const y = yOf(i) + (rowH - barH) / 2, g = svg.append('g');
+    g.append('text').attr('x', left - 10).attr('y', y + barH / 2).attr('dy', '0.35em').attr('text-anchor', 'end').attr('class', 'bg-strong').style('font-weight', d.age === 'All ages' ? 600 : null).text(lab(d.age));
+    g.append('rect').attr('x', x(0)).attr('y', y).attr('height', barH).attr('width', Math.max(0, x(d.social_main) - x(0) - 1)).attr('rx', 2).style('fill', 'var(--sm-main)');
+    g.append('rect').attr('x', x(d.social_main) + 1).attr('y', y).attr('height', barH).attr('width', Math.max(0, x(d.social_any) - x(d.social_main) - 1)).attr('rx', 2).style('fill', 'var(--sm-sec)');
+    g.append('text').attr('x', x(d.social_any) + 6).attr('y', y + barH / 2).attr('dy', '0.35em').attr('class', 'bg-strong').style('font-weight', 600).text(BG.dur(d.social_any));
+    g.append('text').attr('x', W).attr('y', y + barH / 2).attr('dy', '0.35em').attr('text-anchor', 'end').attr('class', 'bg-strong').text(Math.round(d.pct_users) + '%');
+    g.append('rect').attr('x', 0).attr('y', yOf(i)).attr('width', W).attr('height', rowH).style('fill', 'transparent')
+      .on('mousemove', (event) => tip.show(event, (d.age === 'All ages' ? 'All ages' : 'Age ' + d.age) + (BG.S2.smSex === 'All' ? '' : ' · ' + BG.S2.smSex), [
+        'Social media as main activity: ' + BG.dur(d.social_main),
+        'While doing something else: ' + BG.dur(d.social_secondary),
+        'Total, averaged over everyone: ' + BG.dur(d.social_any) + ' a day',
+        Math.round(d.pct_users) + '% use it on an average day, for ' + BG.dur(d.users_min) + ' each',
+        'Sample: ' + d.n.toLocaleString('en') + ' diaries'
+      ])).on('mouseleave', () => tip.hide());
+  });
+});
+
+BG.SCREENS = [['social_any', 'Social media', 'var(--sm-line)'], ['tv', 'Television', 'var(--sm-tv)'], ['streaming', 'Streaming platforms', 'var(--sm-stream)'], ['online_video', 'Online video', 'var(--sm-video)']];
+dash.draw('social-screens', (el) => {
+  const rows = BG.ready(el, 'social_age'); if (!rows) return;
+  const get = (a, f) => (rows.find((r) => r.sex === 'All' && r.age === a) || {})[f] ?? null;
+  el.replaceChildren();
+  const W = Math.max(300, el.clientWidth), H = 300, m = { t: 14, r: 140, b: 26, l: 50 };
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Minutes a day on social media, television, streaming and online video by age');
+  const x = d3.scalePoint().domain(BG.AGES).range([m.l, W - m.r]).padding(0.2);
+  const ticks = BG.durTicks(0, d3.max(BG.AGES.flatMap((a) => BG.SCREENS.map(([f]) => get(a, f)))) || 1, 4);
+  const y = d3.scaleLinear().domain([0, ticks[ticks.length - 1]]).range([H - m.b, m.t]);
+  svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (d) => y(d)).attr('y2', (d) => y(d)).style('stroke', (d) => d === 0 ? 'var(--cds-chart-axis)' : 'var(--cds-chart-grid)');
+  svg.append('g').selectAll('text').data(ticks).join('text').attr('x', m.l - 8).attr('y', (d) => y(d)).attr('dy', '0.35em').attr('text-anchor', 'end').text((d) => BG.tickDur(d));
+  svg.append('g').selectAll('text').data(BG.AGES).join('text').attr('x', (d) => x(d)).attr('y', H - 6).attr('text-anchor', 'middle').text((d) => d === '65 and over' ? '65+' : d);
+  const cross = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-axis)').style('opacity', 0);
+  const ends = [];
+  for (const [f, name, col] of BG.SCREENS) {
+    const pts = BG.AGES.map((a) => [a, get(a, f)]);
+    svg.append('path').datum(pts).attr('d', d3.line().x((d) => x(d[0])).y((d) => y(d[1]))).style('fill', 'none').style('stroke', col).attr('stroke-width', f === 'social_any' ? 3 : 2);
+    svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx', (d) => x(d[0])).attr('cy', (d) => y(d[1])).attr('r', 4).style('fill', col).style('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+    ends.push({ name, col, y: y(pts[pts.length - 1][1]), v: pts[pts.length - 1][1] });
+  }
+  // Direct labels at the right end, nudged apart so they do not overlap.
+  ends.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
+  for (const e of ends) {
+    svg.append('circle').attr('cx', W - m.r + 12).attr('cy', e.y).attr('r', 4).style('fill', e.col);
+    svg.append('text').attr('x', W - m.r + 20).attr('y', e.y).attr('dy', '0.35em').attr('class', 'bg-strong').text(e.name);
+  }
+  const tip = BG.tip(el);
+  svg.append('g').selectAll('rect').data(BG.AGES).join('rect').attr('x', (d) => x(d) - x.step() / 2).attr('width', x.step()).attr('y', 0).attr('height', H).style('fill', 'transparent')
+    .on('mousemove', (event, a) => { cross.attr('x1', x(a)).attr('x2', x(a)).style('opacity', 1); tip.show(event, 'Age ' + a, BG.SCREENS.map(([f, n]) => n + ': ' + BG.dur(get(a, f)) + ' a day')); })
+    .on('mouseleave', () => { cross.style('opacity', 0); tip.hide(); });
+});
+
+dash.draw('social-slot', (el) => {
+  const rows = BG.ready(el, 'social_slot'); if (!rows) return;
+  const { smSlotAge: age, smSlotSex: sex } = BG.S2;
+  const series = (a, s) => {
+    const raw = rows.filter((r) => r.age === a && r.sex === s).sort((p, q) => p.slot - q.slot);
+    // 30-minute moving average (three slots) to smooth the ten-minute noise.
+    return raw.map((r, i) => ({ ...r, v: d3.mean(raw.slice(Math.max(0, i - 1), i + 2), (q) => q.pct) }));
+  };
+  const main = series(age, sex), ref = age === 'All ages' && sex === 'All' ? null : series('All ages', 'All');
+  el.replaceChildren();
+  const W = Math.max(300, el.clientWidth), H = 260, m = { t: 14, r: 12, b: 26, l: 40 };
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Share of people on social media through the day');
+  const x = d3.scaleLinear().domain([1, 144]).range([m.l, W - m.r]);
+  const ymax = d3.max(main.concat(ref || []), (d) => d.v) || 1;
+  const y = d3.scaleLinear().domain([0, ymax]).nice(4).range([H - m.b, m.t]);
+  const hours = d3.range(1, 145, W < 600 ? 36 : 18).concat(144);
+  svg.append('g').selectAll('line').data(y.ticks(4)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (d) => y(d)).attr('y2', (d) => y(d)).style('stroke', (d) => d === 0 ? 'var(--cds-chart-axis)' : 'var(--cds-chart-grid)');
+  svg.append('g').selectAll('text').data(y.ticks(4)).join('text').attr('x', m.l - 8).attr('y', (d) => y(d)).attr('dy', '0.35em').attr('text-anchor', 'end').text((d) => d + '%');
+  svg.append('g').selectAll('text').data(hours).join('text').attr('x', (d) => x(d)).attr('y', H - 6).attr('text-anchor', (d, i) => i === 0 ? 'start' : d === 144 ? 'end' : 'middle')
+    .text((d) => d === 144 ? '04:00' : main[d - 1].time);
+  if (ref) svg.append('path').datum(ref).attr('d', d3.line().x((d) => x(d.slot)).y((d) => y(d.v))).style('fill', 'none').style('stroke', 'var(--sm-tv)').attr('stroke-width', 2).style('stroke-dasharray', '5 4');
+  const col = sex === 'Women' ? BG.C.women : sex === 'Men' ? BG.C.men : 'var(--sm-line)';
+  svg.append('path').datum(main).attr('d', d3.area().x((d) => x(d.slot)).y0(y(0)).y1((d) => y(d.v))).style('fill', col).style('opacity', 0.15);
+  svg.append('path').datum(main).attr('d', d3.line().x((d) => x(d.slot)).y((d) => y(d.v))).style('fill', 'none').style('stroke', col).attr('stroke-width', 2);
+  const peak = main.reduce((a, b) => (b.v > a.v ? b : a));
+  svg.append('circle').attr('cx', x(peak.slot)).attr('cy', y(peak.v)).attr('r', 4).style('fill', col).style('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+  svg.append('text').attr('x', x(peak.slot)).attr('y', y(peak.v) - 10).attr('text-anchor', peak.slot > 120 ? 'end' : 'middle').attr('class', 'bg-strong').style('font-weight', 600)
+    .text('Peak ' + peak.time + ': ' + peak.v.toFixed(1) + '%');
+  const cross = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-axis)').style('opacity', 0);
+  const tip = BG.tip(el);
+  svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H).style('fill', 'transparent')
+    .on('mousemove', (event) => {
+      const [px] = d3.pointer(event); const s = Math.max(1, Math.min(144, Math.round(x.invert(px))));
+      const d = main[s - 1], end = s === 144 ? '04:00' : main[s].time;
+      cross.attr('x1', x(s)).attr('x2', x(s)).style('opacity', 1);
+      tip.show(event, d.time + '–' + end, [
+        (sex === 'All' ? 'Everyone' : sex) + (age === 'All ages' ? ', all ages' : ', ' + age) + ': ' + d.v.toFixed(1) + '% on social media',
+        ...(ref ? ['Everyone, all ages: ' + ref[s - 1].v.toFixed(1) + '%'] : [])
+      ]);
+    }).on('mouseleave', () => { cross.style('opacity', 0); tip.hide(); });
+});
+
+dash.draw('social-alongside', (el) => {
+  const rows = BG.ready(el, 'social_alongside'); if (!rows) return;
+  const all = rows.filter((r) => r.age === BG.S2.smAlongAge).sort((a, b) => b.share - a.share);
+  const top = all.slice(0, 8), rest = all.slice(8).reduce((s, r) => s + r.share, 0);
+  const data = top.map((r) => ({ name: BG.NAMES[r.code] ?? r.code, share: r.share })).concat(rest > 0 ? [{ name: 'Everything else', share: Math.round(rest * 10) / 10, other: true }] : []);
+  el.replaceChildren();
+  const W = Math.max(300, el.clientWidth), rowH = 26, top0 = 6;
+  const svg = d3.select(el).append('svg').attr('width', W).attr('role', 'img').attr('aria-label', 'Main activity while using social media as a secondary activity');
+  const left = Math.min(BG.labelWidth(svg, data.map((d) => d.name)) + 14, W * 0.45), right = 50;
+  const H = top0 + data.length * rowH; svg.attr('height', H);
+  const x = d3.scaleLinear().domain([0, d3.max(data, (d) => d.share) || 1]).range([left, W - right]);
+  const g = svg.append('g').selectAll('g').data(data).join('g').attr('transform', (d, i) => `translate(0,${top0 + i * rowH})`);
+  g.append('text').attr('x', left - 10).attr('y', rowH / 2).attr('dy', '0.35em').attr('text-anchor', 'end').attr('class', 'bg-strong').text((d) => d.name);
+  g.append('rect').attr('x', left).attr('y', 5).attr('height', rowH - 10).attr('width', (d) => Math.max(1, x(d.share) - left)).attr('rx', 2).style('fill', (d) => d.other ? 'var(--sm-tv)' : 'var(--sm-main)');
+  g.append('text').attr('x', (d) => x(d.share) + 6).attr('y', rowH / 2).attr('dy', '0.35em').attr('class', 'bg-strong').style('font-weight', 600).text((d) => d.share + '%');
 });
 
 // ---------- Tabs (generalised) ----------

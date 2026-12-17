@@ -7,7 +7,7 @@
 <meta name="description" content="How women and men in Spain split their day between paid work, household and family care and free time, by age, household type and region. INE Time Use Survey 2024-2025.">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/spacegrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body>
 <main>
@@ -16,6 +16,7 @@
 <nav class="bg-tabs" role="tablist" aria-label="Sections">
   <button type="button" class="bg-tab" role="tab" id="tab-gap" data-tab="gap" aria-controls="panel-gap" aria-selected="true">The gender gap</button>
   <button type="button" class="bg-tab" role="tab" id="tab-day" data-tab="day" aria-controls="panel-day" aria-selected="false" tabindex="-1">A day in Spain</button>
+  <button type="button" class="bg-tab" role="tab" id="tab-social" data-tab="social" aria-controls="panel-social" aria-selected="false" tabindex="-1">Social media</button>
   <button type="button" class="bg-tab" role="tab" id="tab-life" data-tab="life" aria-controls="panel-life" aria-selected="false" tabindex="-1">Life course</button>
   <button type="button" class="bg-tab" role="tab" id="tab-week" data-tab="week" aria-controls="panel-week" aria-selected="false" tabindex="-1">Weekdays vs weekend</button>
   <button type="button" class="bg-tab" role="tab" id="tab-intensity" data-tab="intensity" aria-controls="panel-intensity" aria-selected="false" tabindex="-1">Common or intense</button>
@@ -210,6 +211,67 @@
 </section>
 </div>
 
+<div class="bg-panel" id="panel-social" role="tabpanel" aria-labelledby="tab-social" hidden>
+<header>
+  <p class="bg-eyebrow">INE · Time Use Survey 2024-2025 · microdata</p>
+  <h1 class="bg-title">Social media: an activity of the young</h1>
+  <p class="bg-lede">At 16 to 24, <b data-draw="num" data-source="social_age" data-field="pct_users" data-where="sex=All&amp;age=16-24">—</b>% of people use social media on an average day, for <b data-draw="hm" data-source="social_age" data-field="users_min" data-where="sex=All&amp;age=16-24">—</b> among those who do. Averaged over everyone of that age it comes to <b data-draw="hm" data-source="social_age" data-field="social_any" data-where="sex=All&amp;age=16-24">—</b> a day, more than they spend watching television (<b data-draw="hm" data-source="social_age" data-field="tv" data-where="sex=All&amp;age=16-24">—</b>) and about as much as on streaming platforms (<b data-draw="hm" data-source="social_age" data-field="streaming" data-where="sex=All&amp;age=16-24">—</b>). The habit fades quickly with age: from 65, only <b data-draw="num" data-source="social_age" data-field="pct_users" data-where="sex=All&amp;age=65 and over">—</b>% use it on an average day, and television takes <b data-draw="hm" data-source="social_age" data-field="tv" data-where="sex=All&amp;age=65 and over">—</b>.</p>
+  <p class="bg-note">In this survey social media is its own activity (code 516, inside "Social life"). It is not part of television, which has its own codes for TV, streaming platforms and online video. Computed from the INE 2024-2025 microdata (<a href="https://www.ine.es/ftp/microdatos/emptiem/datos_2425.zip" target="_blank" rel="noopener">datos_2425.zip</a>), weighting each diary by day type.</p>
+</header>
+
+<section class="bg-kpis" id="social-kpis">
+  <div class="bg-card"><p class="bg-kpi-label">Use it on an average day, age 16-24</p><div class="bg-kpi-row"><span class="bg-kpi-num" data-draw="num" data-source="social_age" data-field="pct_users" data-where="sex=All&amp;age=16-24">—</span><span class="bg-unit">%</span></div><p class="bg-gap">All ages: <b data-draw="num" data-source="social_age" data-field="pct_users" data-where="sex=All&amp;age=All ages">—</b>%</p></div>
+  <div class="bg-card"><p class="bg-kpi-label">Time among those who use it, 16-24</p><div class="bg-kpi-row"><span class="bg-kpi-num" data-draw="hm" data-source="social_age" data-field="users_min" data-where="sex=All&amp;age=16-24">—</span></div><p class="bg-gap">All ages: <b data-draw="hm" data-source="social_age" data-field="users_min" data-where="sex=All&amp;age=All ages">—</b></p></div>
+  <div class="bg-card"><p class="bg-kpi-label">Averaged over everyone aged 16-24</p><div class="bg-kpi-row"><span class="bg-kpi-num" data-draw="hm" data-source="social_age" data-field="social_any" data-where="sex=All&amp;age=16-24">—</span></div><p class="bg-gap">All ages: <b data-draw="hm" data-source="social_age" data-field="social_any" data-where="sex=All&amp;age=All ages">—</b> a day</p></div>
+  <div class="bg-card"><p class="bg-kpi-label">Time using a digital device, 16-24</p><div class="bg-kpi-row"><span class="bg-kpi-num" data-draw="hm" data-source="social_age" data-field="device" data-where="sex=All&amp;age=16-24">—</span></div><p class="bg-gap">All ages: <b data-draw="hm" data-source="social_age" data-field="device" data-where="sex=All&amp;age=All ages">—</b> a day, for any activity</p></div>
+</section>
+
+<section class="bg-card" id="social-age-chart">
+  <h2 class="bg-h2">Social media by age</h2>
+  <p class="bg-p">Minutes a day averaged over everyone in each age group. The dark part is time when social media was the main activity; the light part is time spent on it while doing something else, such as watching TV, eating or sitting in class. On the right: the % of people who used it at all that day.</p>
+  <div class="bg-controls">
+    <div class="bg-seg" role="group" aria-label="Population"><button type="button" class="bg-smsex" data-v="All" aria-pressed="true">Everyone</button><button type="button" class="bg-smsex" data-v="Women" aria-pressed="false">Women</button><button type="button" class="bg-smsex" data-v="Men" aria-pressed="false">Men</button></div>
+    <div class="bg-legend"><span><span class="bg-sq" style="background:var(--sm-main)"></span>Main activity</span><span><span class="bg-sq" style="background:var(--sm-sec)"></span>While doing something else</span></div>
+  </div>
+  <div class="bg-chart dash-skeleton" data-draw="social-bars" data-source="social_age"></div>
+</section>
+
+<div class="bg-two">
+<section class="bg-card" id="social-screens-chart">
+  <h2 class="bg-h2">Social media and other screens</h2>
+  <p class="bg-p">Minutes a day as main activity, everyone. Social media includes time as a secondary activity. Television, streaming platforms and online video are the three parts of INE's "Watching TV" group.</p>
+  <div class="bg-chart dash-skeleton" data-draw="social-screens" data-source="social_age" style="min-height:300px"></div>
+</section>
+<section class="bg-card" id="social-alongside-chart">
+  <h2 class="bg-h2">What people are doing while on social media</h2>
+  <p class="bg-p">When social media is a secondary activity, this is the main activity at the same time, as a share of that time.</p>
+  <div class="bg-controls"><label class="bg-legend">Age: <select class="dash-select bg-smalongage" aria-label="Age group for what people are doing while on social media"><option value="All ages">All ages</option><option value="10-15">10-15</option><option value="16-24" selected>16-24</option><option value="25-44">25-44</option><option value="45-64">45-64</option><option value="65 and over">65 and over</option></select></label></div>
+  <div class="bg-chart dash-skeleton" data-draw="social-alongside" data-source="social_alongside"></div>
+</section>
+</div>
+
+<section class="bg-card" id="social-slot-chart">
+  <h2 class="bg-h2">When in the day</h2>
+  <p class="bg-p">Share of people on social media (as main or secondary activity) at each moment of the day, from 04:00 to 04:00. The dashed line is everyone of all ages, for reference.</p>
+  <div class="bg-controls">
+    <label class="bg-legend">Age: <select class="dash-select bg-smslotage" aria-label="Age group for social media through the day"><option value="All ages">All ages</option><option value="10-15">10-15</option><option value="16-24" selected>16-24</option><option value="25-44">25-44</option><option value="45-64">45-64</option><option value="65 and over">65 and over</option></select></label>
+    <div class="bg-seg" role="group" aria-label="Population"><button type="button" class="bg-smslotsex" data-v="All" aria-pressed="true">Everyone</button><button type="button" class="bg-smslotsex" data-v="Women" aria-pressed="false">Women</button><button type="button" class="bg-smslotsex" data-v="Men" aria-pressed="false">Men</button></div>
+  </div>
+  <div class="bg-chart dash-skeleton" data-draw="social-slot" data-source="social_slot" style="min-height:260px"></div>
+  <p class="bg-note">Smoothed with a 30-minute moving average.</p>
+</section>
+
+<details class="bg-details">
+  <summary>How this is measured</summary>
+  <dl>
+    <dt>Diary</dt><dd>Each person fills in a diary for one day in ten-minute slots: the main activity, any secondary activity, and whether they used a digital device. Social media is code 516, "Tiempo dedicado a redes sociales".</dd>
+    <dt>Why the figures can look low</dt><dd>A diary only records what people write down in ten-minute slots, so quick checks of the phone are often missed. Studies based on phone tracking usually find more. The digital device question captures any use of a phone, tablet or computer, for any activity (including work and study), so it is a broader measure of screen time.</dd>
+    <dt>Weighting</dt><dd>Each diary is weighted by the person's factor (FACTORF) and by day type (Monday to Thursday 4/7; Friday, Saturday and Sunday 1/7 each), which reproduces INE's published tables. Sample: about 34,000 diaries, of which about 3,300 are from people aged 16 to 24.</dd>
+    <dt>Script</dt><dd>scripts/microdatos_redes.py in this site's repository rebuilds data/redes_2425.json from datos_2425.zip.</dd>
+  </dl>
+</details>
+</div>
+
 <div class="bg-panel" id="panel-life" role="tabpanel" aria-labelledby="tab-life" hidden>
 <header>
   <p class="bg-eyebrow">INE · Time Use Survey 2024-2025</p>
@@ -295,8 +357,8 @@
 </div>
 </main>
 <script src="js/d3.v7.min.js"></script>
-<script src="js/dash.js?v=6"></script>
-<script src="js/page.js?v=6"></script>
-<script src="js/more.js?v=6"></script>
+<script src="js/dash.js?v=8"></script>
+<script src="js/page.js?v=8"></script>
+<script src="js/more.js?v=8"></script>
 </body>
 </html>
