@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The gender gap in time use in Spain</title>
+<meta name="description" content="How women and men in Spain split their day between paid work, household and family care and free time, by age, household type and region. INE Time Use Survey 2024-2025.">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/spacegrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<div class="bg-wrap">
+
+<header id="intro">
+  <p class="bg-eyebrow">INE · Time Use Survey 2024-2025</p>
+  <h1 class="bg-title">The gender gap in time use in Spain</h1>
+  <p class="bg-lede">Women spend <b data-draw="num" data-source="summary" data-field="household" data-where="sex=Women minus men">—</b> more minutes a day than men on household and family care; men spend <b data-draw="num" data-source="summary" data-field="paid_work" data-where="sex=Men minus women">—</b> more minutes on paid work. Adding both together, women work <b data-draw="num" data-source="summary" data-field="total_work" data-where="sex=Women minus men">—</b> minutes more a day and have <b data-draw="num" data-source="summary" data-field="free_time" data-where="sex=Men minus women">—</b> fewer minutes of free time.</p>
+  <p class="bg-note">Daily average across the whole population aged 10 and over, whether or not they did each activity. Source: INE (Spanish National Statistics Institute), Time Use Survey.</p>
+</header>
+
+<section class="bg-kpis" id="summary">
+  <div class="bg-card" id="kpi-paid">
+    <p class="bg-kpi-label">Paid work</p>
+    <div class="bg-kpi-row"><span class="bg-kpi-who"><span class="bg-dot bg-dot-h"></span>Men</span><span class="bg-kpi-num" data-draw="num" data-source="summary" data-field="paid_work" data-where="sex=Men">—</span><span class="bg-unit">min</span></div>
+    <div class="bg-kpi-row"><span class="bg-kpi-who"><span class="bg-dot bg-dot-m"></span>Women</span><span class="bg-kpi-num" data-draw="num" data-source="summary" data-field="paid_work" data-where="sex=Women">—</span><span class="bg-unit">min</span></div>
+    <p class="bg-gap">Men: <b data-draw="num" data-source="summary" data-field="paid_work" data-where="sex=Men minus women">—</b> min more a day</p>
+  </div>
+  <div class="bg-card" id="kpi-household">
+    <p class="bg-kpi-label">Household and family</p>
+    <div class="bg-kpi-row"><span class="bg-kpi-who"><span class="bg-dot bg-dot-h"></span>Men</span><span class="bg-kpi-num" data-draw="num" data-source="summary" data-field="household" data-where="sex=Men">—</span><span class="bg-unit">min</span></div>
+    <div class="bg-kpi-row"><span class="bg-kpi-who"><span class="bg-dot bg-dot-m"></span>Women</span><span class="bg-kpi-num" data-draw="num" data-source="summary" data-field="household" data-where="sex=Women">—</span><span class="bg-unit">min</span></div>
+    <p class="bg-gap">Women: <b data-draw="num" data-source="summary" data-field="household" data-where="sex=Women minus men">—</b> min more a day</p>
+  </div>
+  <div class="bg-card" id="kpi-total">
+    <p class="bg-kpi-label">Total work (paid + household)</p>
+    <div class="bg-kpi-row"><span class="bg-kpi-who"><span class="bg-dot bg-dot-h"></span>Men</span><span class="bg-kpi-num" data-draw="num" data-source="summary" data-field="total_work" data-where="sex=Men">—</span><span class="bg-unit">min</span></div>
+    <div class="bg-kpi-row"><span class="bg-kpi-who"><span class="bg-dot bg-dot-m"></span>Women</span><span class="bg-kpi-num" data-draw="num" data-source="summary" data-field="total_work" data-where="sex=Women">—</span><span class="bg-unit">min</span></div>
+    <p class="bg-gap">Women: <b data-draw="num" data-source="summary" data-field="total_work" data-where="sex=Women minus men">—</b> min more a day</p>
+  </div>
+  <div class="bg-card" id="kpi-free">
+    <p class="bg-kpi-label">Free time (social life, sport, hobbies and media)</p>
+    <div class="bg-kpi-row"><span class="bg-kpi-who"><span class="bg-dot bg-dot-h"></span>Men</span><span class="bg-kpi-num" data-draw="num" data-source="summary" data-field="free_time" data-where="sex=Men">—</span><span class="bg-unit">min</span></div>
+    <div class="bg-kpi-row"><span class="bg-kpi-who"><span class="bg-dot bg-dot-m"></span>Women</span><span class="bg-kpi-num" data-draw="num" data-source="summary" data-field="free_time" data-where="sex=Women">—</span><span class="bg-unit">min</span></div>
+    <p class="bg-gap">Men: <b data-draw="num" data-source="summary" data-field="free_time" data-where="sex=Men minus women">—</b> min more a day</p>
+  </div>
+</section>
+
+<section class="bg-card" id="activities">
+  <h2 class="bg-h2">Which activities make up the gap?</h2>
+  <p class="bg-p">How many more minutes a day the group that spends more time on each activity puts in: women (to the right) or men (to the left).</p>
+  <div class="bg-controls">
+    <div class="bg-seg" role="group" aria-label="Level of detail">
+      <button type="button" class="bg-modo" data-modo="groups" aria-pressed="true">Main groups</button>
+      <button type="button" class="bg-modo" data-modo="detail" aria-pressed="false">Specific activities</button>
+    </div>
+    <div class="bg-legend"><span><span class="bg-sq bg-sq-h"></span>Men spend more time</span><span><span class="bg-sq bg-sq-m"></span>Women spend more time</span></div>
+  </div>
+  <div class="bg-chart dash-skeleton" data-draw="diverge" data-source="by_activity"></div>
+</section>
+
+<section class="bg-card" id="chores">
+  <h2 class="bg-h2">Who does each household task?</h2>
+  <p class="bg-p">The gap is mostly about how many people do each task: when a man does it, he usually spends about as long on it as a woman does. The percentage is the share of the population who did the task on an average day.</p>
+  <div class="bg-table-wrap">
+    <table class="bg-table">
+      <thead><tr>
+        <th>Task</th>
+        <th>Men who do it (%)</th>
+        <th>Women who do it (%)</th>
+        <th>Min/day, men who do it</th>
+        <th>Min/day, women who do it</th>
+      </tr></thead>
+      <tbody data-draw="tabla-tareas"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="bg-card" id="age">
+  <h2 class="bg-h2">The gap across the life course</h2>
+  <p class="bg-p">Already at ages 16 to 24, women spend <b data-draw="num" data-source="by_age" data-field="gap" data-where="age=16-24&amp;indicator=household">—</b> more minutes a day on the household, and the gap does not disappear with retirement: <b data-draw="num" data-source="by_age" data-field="gap" data-where="age=65 and over&amp;indicator=household">—</b> minutes from age 65. Between 25 and 44, the child-rearing years, women spend <b data-draw="num" data-source="by_age" data-field="women" data-where="age=25-44&amp;indicator=childcare">—</b> minutes a day on childcare and men <b data-draw="num" data-source="by_age" data-field="men" data-where="age=25-44&amp;indicator=childcare">—</b>.</p>
+  <h3 class="bg-p" style="margin-bottom:var(--cds-gap-sm)">Paid and household work by age (minutes a day)</h3>
+  <div class="bg-legend" style="margin-bottom:var(--cds-gap-sm)"><span><span class="bg-sq bg-sq-h"></span>Men</span><span><span class="bg-sq bg-sq-m"></span>Women</span><span>Dark shade: household and family · Light shade: paid work</span></div>
+  <div class="bg-chart dash-skeleton" data-draw="apilado-edad" data-source="by_age"></div>
+  <div class="bg-controls" style="margin-top:var(--cds-gap-lg)">
+    <label class="bg-legend">Compare by age:
+      <select class="dash-select bg-sel" data-sel="edad" aria-label="Activity to compare by age">
+        <option value="household">Household and family</option>
+        <option value="paid_work">Paid work</option>
+        <option value="total_work">Total work</option>
+        <option value="free_time">Free time</option>
+        <option value="cooking">Cooking</option>
+        <option value="upkeep">Household upkeep</option>
+        <option value="laundry">Laundry and clothing care</option>
+        <option value="childcare">Childcare</option>
+        <option value="exercise">Physical exercise</option>
+        <option value="games">Games</option>
+        <option value="tv">Watching TV</option>
+      </select>
+    </label>
+    <div class="bg-legend"><span><span class="bg-dot bg-dot-h"></span>Men</span><span><span class="bg-dot bg-dot-m"></span>Women</span><span>Gap: extra minutes, in the colour of whoever spends more time</span></div>
+  </div>
+  <div class="bg-chart dash-skeleton" data-draw="dumbbell-edad" data-source="by_age" style="min-height:180px"></div>
+</section>
+
+<section class="bg-card" id="household">
+  <h2 class="bg-h2">What changes when living as a couple</h2>
+  <p class="bg-p">Across all ages, men in couples without children seem to do less paid work than men who live alone (<b data-draw="num" data-source="household_age" data-field="men" data-where="household_type=Couple without children&amp;age_group=All ages&amp;indicator=paid_work">—</b> against <b data-draw="num" data-source="household_age" data-field="men" data-where="household_type=Lives alone&amp;age_group=All ages&amp;indicator=paid_work">—</b> minutes a day), and the household gap looks larger (<b data-draw="num" data-source="household_age" data-field="gap" data-where="household_type=Couple without children&amp;age_group=All ages&amp;indicator=household">—</b> against <b data-draw="num" data-source="household_age" data-field="gap" data-where="household_type=Lives alone&amp;age_group=All ages&amp;indicator=household">—</b> minutes). Much of that is age: <b data-draw="num" data-source="household_age" data-field="pct_men_in_age" data-where="household_type=Couple without children&amp;age_group=65 and over&amp;indicator=household">—</b>% of men in couples without children are 65 or over, against <b data-draw="num" data-source="household_age" data-field="pct_men_in_age" data-where="household_type=Lives alone&amp;age_group=65 and over&amp;indicator=household">—</b>% of men who live alone.</p>
+  <p class="bg-p">Comparing people of the same age changes the picture. At 25 to 44, men in couples without children do <b data-draw="num" data-source="household_age" data-field="men" data-where="household_type=Couple without children&amp;age_group=25-44&amp;indicator=paid_work">—</b> minutes of paid work a day, against <b data-draw="num" data-source="household_age" data-field="men" data-where="household_type=Lives alone&amp;age_group=25-44&amp;indicator=paid_work">—</b> living alone. The household gap is <b data-draw="num" data-source="household_age" data-field="gap" data-where="household_type=Lives alone&amp;age_group=25-44&amp;indicator=household">—</b> minutes living alone and <b data-draw="num" data-source="household_age" data-field="gap" data-where="household_type=Couple without children&amp;age_group=25-44&amp;indicator=household">—</b> in a couple without children, and it jumps to <b data-draw="num" data-source="household_age" data-field="gap" data-where="household_type=Couple with children&amp;age_group=25-44&amp;indicator=household">—</b> in couples with children. Use the age filter to compare within one age group.</p>
+  <div class="bg-controls">
+    <label class="bg-legend">Compare by household type:
+      <select class="dash-select bg-sel" data-sel="hogar" aria-label="Activity to compare by household type">
+        <option value="household">Household and family</option>
+        <option value="paid_work">Paid work</option>
+        <option value="total_work">Total work</option>
+        <option value="free_time">Free time</option>
+        <option value="cooking">Cooking</option>
+        <option value="upkeep">Household upkeep</option>
+        <option value="laundry">Laundry and clothing care</option>
+        <option value="childcare">Childcare</option>
+        <option value="exercise">Physical exercise</option>
+        <option value="tv">Watching TV</option>
+      </select>
+    </label>
+    <label class="bg-legend">Age:
+      <select class="dash-select bg-sel" data-sel="hogarEdad" aria-label="Age group to compare by household type">
+        <option value="All ages">All ages</option>
+        <option value="25-44">25-44</option>
+        <option value="45-64">45-64</option>
+        <option value="65 and over">65 and over</option>
+      </select>
+    </label>
+    <div class="bg-legend"><span><span class="bg-sq bg-sq-h"></span>Men</span><span><span class="bg-sq bg-sq-m"></span>Women</span></div>
+  </div>
+  <p class="bg-note" style="margin:0 0 var(--cds-gap-sm)">Bars show how many minutes a day more (or fewer) each sex spends than people of the same sex who live alone. Gap: the extra minutes of whoever spends more time in that household, in their colour.</p>
+  <div class="bg-chart dash-skeleton" data-draw="dumbbell-hogar" data-source="household_change" style="min-height:260px"></div>
+  <p class="bg-note">"Single parent with children" is a one-parent household. "Other household" includes, for example, people living with their parents or other relatives. Figures by age are computed from the <a href="https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&amp;cid=1254736176815&amp;idp=1254735976608&amp;menu=resultados&amp;secc=1254736194811" target="_blank" rel="noopener">INE 2024-2025 microdata</a> (<a href="https://www.ine.es/ftp/microdatos/emptiem/datos_2425.zip" target="_blank" rel="noopener">datos_2425.zip</a>), weighting each diary by day type; for all ages they match INE table 83241. Groups with fewer than 100 people in the sample are marked †. This compares different people, not the same people before and after moving in together.</p>
+</section>
+
+<section class="bg-card" id="regions">
+  <h2 class="bg-h2">By autonomous community</h2>
+  <p class="bg-p">Across Spain's 17 autonomous communities, the gap in household and family care ranges from <b data-draw="ccaa-min-valor">—</b> minutes in <b data-draw="ccaa-min-nombre">—</b> to <b data-draw="ccaa-max-valor">—</b> in <b data-draw="ccaa-max-nombre">—</b>.</p>
+  <div class="bg-controls">
+    <label class="bg-legend">Compare by region:
+      <select class="dash-select bg-sel" data-sel="ccaa" aria-label="Activity to compare by autonomous community">
+        <option value="household">Household and family</option>
+        <option value="paid_work">Paid work</option>
+        <option value="total_work">Total work</option>
+        <option value="free_time">Free time</option>
+        <option value="sport">Sports and outdoor activities</option>
+        <option value="media">Mass media</option>
+      </select>
+    </label>
+    <div class="bg-legend"><span><span class="bg-dot bg-dot-h"></span>Men</span><span><span class="bg-dot bg-dot-m"></span>Women</span><span>Gap: extra minutes, in the colour of whoever spends more time</span></div>
+  </div>
+  <div class="bg-chart dash-skeleton" data-draw="dumbbell-ccaa" data-source="by_region" style="min-height:560px"></div>
+  <p class="bg-note">* Ceuta and Melilla have small samples, so read their figures with caution. That is why they are left out of the comparison in the text.</p>
+</section>
+
+<details class="bg-details" id="notes">
+  <summary>Definitions and source</summary>
+  <dl>
+    <dt>Minutes a day</dt><dd>Average across the whole population aged 10 and over, including people who did not do the activity that day. INE gives it in hours and minutes; here it is converted to minutes.</dd>
+    <dt>% who do it</dt><dd>Share of the population who did the activity at some point during the day.</dd>
+    <dt>Minutes of those who do it</dt><dd>Average daily duration (DMD in the INE tables) among only the people who did the activity.</dd>
+    <dt>Total work</dt><dd>Paid work plus household and family care.</dd>
+    <dt>Free time</dt><dd>Social life and entertainment, sports and outdoor activities, hobbies and computing, and mass media.</dd>
+    <dt>Source</dt><dd>INE, Time Use Survey (Encuesta de Empleo del Tiempo): tables 83237 (sex and age), 83241 (sex and household type) and 83259 (sex and autonomous community). Activity names are translated from the Spanish originals.</dd>
+    <dt>Microdata</dt><dd>The breakdown by household type and age uses the survey's 2024-2025 microdata, downloaded from the <a href="https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&amp;cid=1254736176815&amp;idp=1254735976608&amp;menu=resultados&amp;secc=1254736194811" target="_blank" rel="noopener">INE microdata page</a> (file: <a href="https://www.ine.es/ftp/microdatos/emptiem/datos_2425.zip" target="_blank" rel="noopener">https://www.ine.es/ftp/microdatos/emptiem/datos_2425.zip</a>). Each diary is weighted by day type (Monday to Thursday 4/7; Friday, Saturday and Sunday 1/7 each), which reproduces INE's published tables.</dd>
+  </dl>
+</details>
+
+<footer class="bg-footer">
+  <p>Data: <a href="https://www.ine.es/" target="_blank" rel="noopener">INE</a>, Encuesta de Empleo del Tiempo 2024-2025. The source tables, the microdata extract and the script that builds it are in the data and scripts folders of this site's repository.</p>
+</footer>
+
+</div>
+</main>
+<script src="js/d3.v7.min.js"></script>
+<script src="js/dash.js"></script>
+<script src="js/page.js"></script>
+</body>
+</html>
