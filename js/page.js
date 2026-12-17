@@ -371,8 +371,8 @@ dash.calc('day_by_age', {
 BG.DAY = {
   order: ['2', '1', '3', '9', '4', '5', '6', '7', '8', '0r', '01'],
   // palette.css steps; adjacent pairs checked for protan/deutan/tritan separation (all >= 8.7 ΔE) and normal vision (>= 23)
-  fill: { '2': '#3CB1C3', '1': '#1F6671', '3': '#C34E3C', '9': '#581F16', '4': '#EDAEA2', '5': '#B263E5', '6': '#6EC33C', '7': '#407520', '8': '#66288A', '0r': '#7B8285', '01': 'var(--act-sleep)' },
-  ink: { '2': '#191B1C', '1': '#FFFFFF', '3': '#FFFFFF', '9': '#FFFFFF', '4': '#191B1C', '5': '#191B1C', '6': '#191B1C', '7': '#FFFFFF', '8': '#FFFFFF', '0r': '#191B1C', '01': 'var(--act-sleep-ink)' },
+  fill: { '2': '#3CB1C3', '1': '#1F6671', '3': '#C34E3C', '9': 'var(--act-travel)', '4': '#EDAEA2', '5': '#B263E5', '6': '#6EC33C', '7': '#407520', '8': '#66288A', '0r': '#7B8285', '01': 'var(--act-sleep)' },
+  ink: { '2': '#191B1C', '1': '#FFFFFF', '3': '#FFFFFF', '9': 'var(--act-travel-ink)', '4': '#191B1C', '5': '#191B1C', '6': '#191B1C', '7': '#FFFFFF', '8': '#FFFFFF', '0r': '#191B1C', '01': 'var(--act-sleep-ink)' },
   sex: 'All', focus: null
 };
 BG.hhmm = (v) => v == null ? '—' : Math.floor(v / 60) + 'h' + String(Math.round(v % 60)).padStart(2, '0');
@@ -488,5 +488,3 @@ document.querySelectorAll('.bg-tab').forEach((t, i, all) => {
     const n = all[(i + (e.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length]; n.focus(); BG.showTab(n.dataset.tab, true);
   });
 });
-BG.showTab(location.hash === '#day' ? 'day' : 'gap', false);
-window.addEventListener('hashchange', () => BG.showTab(location.hash === '#day' ? 'day' : 'gap', false));

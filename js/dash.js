@@ -5,6 +5,7 @@ window.dash = (() => {
     sexo_edad: ['data/83237.csv', 'tsv'],
     sexo_hogar: ['data/83241.csv', 'tsv'],
     sexo_ccaa: ['data/83259.csv', 'tsv'],
+    dia_edad: ['data/83239.csv', 'tsv'],
     household_age: ['data/hogar_edad_2425.json', 'json']
   };
   const calcs = new Map(), draws = new Map(), store = new Map(), listeners = [];

@@ -100,8 +100,8 @@ a:hover{text-decoration-color:currentColor}
 .bg-details dd{margin:0;color:var(--color-fg-muted)}
 
 /* Tabs */
-:root{--act-sleep:#C2C9CC;--act-sleep-ink:#191B1C}
-@media (prefers-color-scheme:dark){:root{--act-sleep:#383B3D;--act-sleep-ink:#FFFFFF}}
+:root{--act-sleep:#C2C9CC;--act-sleep-ink:#191B1C;--act-travel:#581F16;--act-travel-ink:#FFFFFF}
+@media (prefers-color-scheme:dark){:root{--act-sleep:#383B3D;--act-sleep-ink:#FFFFFF;--act-travel:#EDEFF0;--act-travel-ink:#191B1C}}
 .bg-tabs{display:flex;gap:4px;border-bottom:1px solid var(--color-border-line);margin-bottom:calc(-1 * var(--cds-gap-lg))}
 .bg-tab{font-family:var(--f-mono);font-size:12px;letter-spacing:0.06em;text-transform:uppercase;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:10px 14px;color:var(--color-fg-muted);cursor:pointer}
 .bg-tab:hover{color:var(--color-fg)}
@@ -114,3 +114,17 @@ a:hover{text-decoration-color:currentColor}
 .bg-leg-btn[aria-pressed="true"]{border-color:var(--color-fg-muted);color:var(--color-fg);font-weight:600}
 .bg-leg-btn.bg-dim{opacity:.5}
 .bg-legend-acts{gap:2px 4px;margin-bottom:var(--cds-gap-md)}
+
+/* Life course, weekdays, scatter, heatmap */
+:root{--lc-line:#1F6671;--wk-mon:#7B8285;--wk-sat:#C34E3C;--wk-sun:#104047}
+@media (prefers-color-scheme:dark){:root{--lc-line:#4CDBF0;--wk-sun:#4CDBF0}}
+.bg-tabs{flex-wrap:wrap}
+.bg-multiples{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--cds-gap-lg) var(--cds-gap-md)}
+.bg-mini{position:relative;min-width:0}
+.bg-mini svg{display:block;overflow:visible}
+.bg-mini svg text{font-family:var(--f-body);font-size:11px;fill:var(--cds-text-secondary);font-variant-numeric:tabular-nums}
+.bg-mini svg text.bg-strong{fill:var(--color-fg)}
+.bg-mini-t{font-family:var(--f-display);font-size:15px;font-weight:600;margin:0}
+.bg-mini-s{font-size:12px;color:var(--color-fg-muted);margin:0 0 4px}
+.bg-chart svg text.bg-corner{font-family:var(--f-mono);font-size:10.5px;letter-spacing:0.08em;fill:var(--color-fg-muted)}
+.bg-ramp{display:inline-block;width:140px;height:10px;border-radius:2px}

@@ -1,0 +1,290 @@
+// Life course, weekdays vs weekend, common vs intense, heatmap.
+
+BG.NAMES = { '0': 'Personal care', '01': 'Sleep', '02': 'Eating and drinking', '03': 'Other personal care', '1': 'Paid work', '11': 'Main and second job', '12': 'Work-related activities', '2': 'Study', '21': 'School or university', '22': 'Study in free time', '3': 'Household and family', '31': 'Cooking', '32': 'Household upkeep', '33': 'Laundry and clothing care', '34': 'Gardening and pet care', '35': 'Construction and repairs', '36': 'Shopping and services', '37': 'Household management', '38': 'Childcare', '39': 'Help to adult household members', '4': 'Volunteering and meetings', '41': 'Volunteering for an organisation', '42': 'Informal help to other households', '43': 'Civic and religious activities', '5': 'Social life and entertainment', '51': 'Social life', '52': 'Entertainment and culture', '53': 'Resting', '6': 'Sports and outdoor activities', '61': 'Physical exercise', '62': 'Productive exercise', '63': 'Sports-related activities', '7': 'Hobbies and computing', '71': 'Arts and hobbies', '72': 'Computing', '73': 'Games', '8': 'Mass media', '81': 'Reading', '82': 'Watching TV, DVDs or videos', '83': 'Radio and recordings', '9': 'Travel and unspecified time', '90': 'Other travel', '91': 'Commuting to and from work', '92': 'Travel for study', '93': 'Travel for household and family', '94': 'Travel for volunteering and meetings', '95': 'Travel for social life', '96': 'Travel for other leisure', '98': 'Travel to change location' };
+BG.AGES = ['10-15', '16-24', '25-44', '45-64', '65 and over'];
+BG.AGE_MAP = { 'Menos de 25 años: De 10 a 15 años': '10-15', 'Menos de 25 años: De 16 a 24 años': '16-24', 'De 25 a 44 años': '25-44', 'De 45 a 64 años': '45-64', 'De 65 ó más años': '65 and over', 'Total': 'All ages' };
+BG.dark = () => window.matchMedia('(prefers-color-scheme: dark)').matches;
+BG.dur = (v) => v == null ? '—' : v >= 60 ? Math.floor(v / 60) + 'h' + String(Math.round(v % 60)).padStart(2, '0') : Math.round(v) + ' min';
+BG.sdur = (v) => v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '±') + BG.dur(Math.abs(v));
+BG.durTicks = (lo, hi, n) => {
+  const span = hi - lo, step = [5, 10, 15, 20, 30, 60, 90, 120, 180, 240, 360].find((s) => span / s <= n) || 360;
+  return d3.range(Math.ceil(lo / step) * step, hi + 0.001, step);
+};
+BG.tickDur = (v) => { if (v === 0) return '0'; const a = Math.abs(v), sg = v < 0 ? '−' : ''; return sg + (a % 60 === 0 ? a / 60 + ' h' : a > 60 ? Math.floor(a / 60) + 'h' + String(a % 60).padStart(2, '0') : a + ' min'); };
+// Colour of a sub-activity: the colour of its main group in "A day in Spain" (sleep and other personal care split).
+BG.groupKey = (code) => code[0] === '0' ? (code === '01' ? '01' : '0r') : code[0];
+BG.GROUP_NAME = { '2': 'Study', '1': 'Paid work', '3': 'Household and family', '9': 'Travel', '4': 'Volunteering and meetings', '5': 'Social life and entertainment', '6': 'Sports and outdoor', '7': 'Hobbies and computing', '8': 'Mass media', '0r': 'Meals and personal care', '01': 'Sleep' };
+
+{
+  const num = (v) => { const s = String(v ?? '').trim(); const n = Number(s.replace(',', '.')); return s === '' || !Number.isFinite(n) ? null : n; };
+  const A = 'Actividad principal (1 y 2 dígitos)', K = 'Personas y tiempos (horas y minutos)';
+  const pivot = (rows, keyOf) => {
+    const out = new Map();
+    for (const r of rows) {
+      const key = keyOf(r); if (!key) continue;
+      const code = r[A].split(' ')[0], o = out.get(key + '|' + code) || out.set(key + '|' + code, { code, activity: BG.NAMES[code] ?? r[A], ...key.split('|').reduce((a, v, i) => (a['k' + i] = v, a), {}) }).get(key + '|' + code);
+      o[r[K]] = num(r.Total);
+    }
+    const mins = (o, k) => o[k + ' (horas)'] == null ? null : o[k + ' (horas)'] * 60 + (o[k + ' (minutos)'] ?? 0);
+    return [...out.values()].map((o) => ({ k0: o.k0, k1: o.k1, code: o.code, activity: o.activity, min: mins(o, 'Tiempo diario'), pct: o['Personas (%)'] ?? null, dmd: mins(o, 'DMD') }));
+  };
+
+  dash.calc('sub_age', {
+    title: 'Every activity by sex and age: minutes a day, % who do it, minutes among those who do it',
+    inputs: ['sexo_edad'],
+    fn: (sexo_edad) => {
+      const S = { 'Ambos sexos': 'All', 'Mujer': 'Women', 'Hombre': 'Men' };
+      return pivot(sexo_edad, (r) => S[r.Sexo] && BG.AGE_MAP[r.Edad] ? S[r.Sexo] + '|' + BG.AGE_MAP[r.Edad] : null)
+        .map(({ k0, k1, ...r }) => ({ sex: k0, age: k1, ...r }));
+    }
+  });
+
+  dash.calc('daytype', {
+    title: 'Every activity by day type and age',
+    inputs: ['dia_edad'],
+    fn: (dia_edad) => {
+      const D = { 'Lunes a jueves': 'Mon-Thu', 'Viernes a domingo: Viernes': 'Friday', 'Viernes a domingo: Sábado': 'Saturday', 'Viernes a domingo: Domingo': 'Sunday', 'Todos los días': 'All days' };
+      return pivot(dia_edad, (r) => D[r['Tipo de día']] && BG.AGE_MAP[r.Edad] ? D[r['Tipo de día']] + '|' + BG.AGE_MAP[r.Edad] : null)
+        .map(({ k0, k1, ...r }) => ({ day: k0, age: k1, ...r }));
+    }
+  });
+}
+
+BG.S2 = { life: 'All', wkMode: 'groups', wkAge: 'All ages', wkVal: 'change', scSex: 'All', scAge: 'All ages', scFocus: null, hmMetric: 'min', hmScale: 'row', hmSex: 'All' };
+BG.seg = (cls, key, draws) => document.querySelectorAll('.' + cls).forEach((b) => b.addEventListener('click', () => {
+  BG.S2[key] = b.dataset.v;
+  document.querySelectorAll('.' + cls).forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+  draws.forEach((d) => dash.draw(d));
+}));
+BG.sel2 = (cls, key, draws) => document.querySelectorAll('.' + cls).forEach((s) => s.addEventListener('change', () => { BG.S2[key] = s.value; draws.forEach((d) => dash.draw(d)); }));
+BG.seg('bg-life', 'life', ['life-multiples']);
+BG.seg('bg-wkmode', 'wkMode', ['week-dots']);
+BG.seg('bg-wkval', 'wkVal', ['week-dots']);
+BG.sel2('bg-wkage', 'wkAge', ['week-dots']);
+BG.seg('bg-scsex', 'scSex', ['scatter']);
+BG.sel2('bg-scage', 'scAge', ['scatter']);
+BG.sel2('bg-hmmetric', 'hmMetric', ['heatmap', 'heat-legend']);
+BG.seg('bg-hmscale', 'hmScale', ['heatmap', 'heat-legend']);
+BG.seg('bg-hmsex', 'hmSex', ['heatmap']);
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => dash.drawAll());
+
+// ---------- 1. Life course: small multiples ----------
+dash.draw('life-multiples', (el) => {
+  const rows = BG.ready(el, 'sub_age'); if (!rows) return;
+  el.replaceChildren();
+  const acts = [['01', 'Sleep'], ['82', 'Watching TV'], ['38', 'Childcare'], ['73', 'Games'], ['51', 'Social life'], ['61', 'Physical exercise']];
+  const mode = BG.S2.life;
+  const series = mode === 'All' ? [['All', 'var(--lc-line)', 'Everyone']] : [['Women', BG.C.women, 'Women'], ['Men', BG.C.men, 'Men']];
+  const get = (sex, code, age) => (rows.find((r) => r.sex === sex && r.code === code && r.age === age) || {}).min ?? null;
+  for (const [code, title] of acts) {
+    const box = document.createElement('div'); box.className = 'bg-mini'; el.append(box);
+    const h = document.createElement('h3'); h.className = 'bg-mini-t'; h.textContent = title; box.append(h);
+    const all = BG.AGES.map((a) => get('All', code, a));
+    const peak = BG.AGES[all.indexOf(Math.max(...all.map((v) => v ?? -1)))];
+    const sub = document.createElement('p'); sub.className = 'bg-mini-s'; sub.textContent = 'Peaks at ' + peak + ': ' + BG.dur(Math.max(...all)) + ' a day'; box.append(sub);
+    const W = Math.max(220, box.clientWidth), H = 150, top = 14, bottom = 22, left = 44, right = 14;
+    const svg = d3.select(box).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', title + ': minutes a day by age');
+    const x = d3.scalePoint().domain(BG.AGES).range([left, W - right]).padding(0.25);
+    const vals = series.flatMap(([s]) => BG.AGES.map((a) => get(s, code, a))).filter((v) => v != null);
+    const ticks = BG.durTicks(0, (d3.max(vals) || 1), 3);
+    if (ticks[ticks.length - 1] < d3.max(vals)) ticks.push(ticks[ticks.length - 1] + (ticks[1] - ticks[0]));
+    const y = d3.scaleLinear().domain([0, ticks[ticks.length - 1]]).range([H - bottom, top]);
+    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', left).attr('x2', W - right).attr('y1', (d) => y(d)).attr('y2', (d) => y(d)).style('stroke', (d) => d === 0 ? 'var(--cds-chart-axis)' : 'var(--cds-chart-grid)');
+    svg.append('g').selectAll('text').data(ticks).join('text').attr('x', left - 6).attr('y', (d) => y(d)).attr('dy', '0.35em').attr('text-anchor', 'end').text((d) => BG.tickDur(d));
+    svg.append('g').selectAll('text').data(BG.AGES).join('text').attr('x', (d) => x(d)).attr('y', H - 6).attr('text-anchor', 'middle').text((d) => d === '65 and over' ? '65+' : d);
+    const cross = svg.append('line').attr('y1', top).attr('y2', H - bottom).style('stroke', 'var(--cds-chart-axis)').style('opacity', 0);
+    for (const [s, col] of series) {
+      const pts = BG.AGES.map((a) => [a, get(s, code, a)]).filter(([, v]) => v != null);
+      svg.append('path').datum(pts).attr('d', d3.line().x((d) => x(d[0])).y((d) => y(d[1]))).style('fill', 'none').style('stroke', col).attr('stroke-width', 2);
+      svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx', (d) => x(d[0])).attr('cy', (d) => y(d[1])).attr('r', 4).style('fill', col).style('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+    }
+    if (mode === 'All') {
+      const lab = BG.AGES.map((a) => [a, get('All', code, a)]).filter(([a]) => a === peak || a === '10-15' || a === '65 and over');
+      svg.append('g').selectAll('text').data(lab).join('text').attr('class', 'bg-strong').attr('x', (d) => x(d[0])).attr('y', (d) => y(d[1]) - 9)
+        .attr('text-anchor', (d) => d[0] === '10-15' ? 'start' : d[0] === '65 and over' ? 'end' : 'middle').style('font-weight', 600).text((d) => BG.dur(d[1]));
+    }
+    const tip = BG.tip(box);
+    svg.append('g').selectAll('rect').data(BG.AGES).join('rect').attr('x', (d) => x(d) - x.step() / 2).attr('width', x.step()).attr('y', 0).attr('height', H).style('fill', 'transparent')
+      .on('mousemove', (event, a) => { cross.attr('x1', x(a)).attr('x2', x(a)).style('opacity', 1); tip.show(event, title + ' · age ' + a, series.map(([s, , n]) => n + ': ' + BG.dur(get(s, code, a)) + ' a day')); })
+      .on('mouseleave', () => { cross.style('opacity', 0); tip.hide(); });
+  }
+});
+
+// ---------- 2. Weekdays vs weekend: connected dots ----------
+BG.WK = [['Mon-Thu', 'Monday to Thursday', 'var(--wk-mon)'], ['Saturday', 'Saturday', 'var(--wk-sat)'], ['Sunday', 'Sunday', 'var(--wk-sun)']];
+dash.draw('week-dots', (el) => {
+  const rows = BG.ready(el, 'daytype'); if (!rows) return;
+  const detail = BG.S2.wkMode === 'detail', age = BG.S2.wkAge;
+  const byCode = new Map();
+  for (const r of rows) if (r.age === age && (detail ? r.code.length === 2 : r.code.length === 1)) (byCode.get(r.code) || byCode.set(r.code, { code: r.code, activity: r.activity }).get(r.code))[r.day] = r.min;
+  let data = [...byCode.values()].filter((d) => BG.WK.some(([k]) => d[k] != null));
+  data.forEach((d) => { d.change = (d.Sunday ?? 0) - (d['Mon-Thu'] ?? 0); d.span = Math.max(...BG.WK.map(([k]) => d[k] ?? 0)) - Math.min(...BG.WK.map(([k]) => d[k] ?? 0)); });
+  if (detail) data = data.filter((d) => d.span >= 5);
+  data.sort((a, b) => b.change - a.change);
+  const chg = BG.S2.wkVal === 'change';
+  const pos = (d, k) => d[k] == null ? null : chg ? d[k] - (d['Mon-Thu'] ?? 0) : d[k];
+  el.replaceChildren();
+  const W = Math.max(300, el.clientWidth), rowH = 28, top = 26, right = 110;
+  const svg = d3.select(el).append('svg').attr('width', W).attr('role', 'img').attr('aria-label', 'Minutes a day by activity on weekdays, Saturday and Sunday');
+  const left = Math.min(BG.labelWidth(svg, data.map((d) => d.activity)) + 14, W * 0.42);
+  const H = top + data.length * rowH + 4; svg.attr('height', H);
+  const lo = chg ? Math.min(0, d3.min(data, (d) => Math.min(...BG.WK.map(([k]) => pos(d, k) ?? 0)))) : 0;
+  const hi = d3.max(data, (d) => Math.max(...BG.WK.map(([k]) => pos(d, k) ?? 0))) || 1;
+  const ticks = BG.durTicks(lo, hi, Math.max(2, Math.floor((W - left - right) / 70)));
+  const x = d3.scaleLinear().domain([Math.min(lo, ticks[0]), Math.max(hi, ticks[ticks.length - 1])]).range([left + 8, W - right]);
+  svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', (d) => x(d)).attr('x2', (d) => x(d)).attr('y1', top - 6).attr('y2', H).style('stroke', (d) => chg && d === 0 ? 'var(--cds-chart-axis)' : 'var(--cds-chart-grid)');
+  svg.append('g').selectAll('text').data(ticks).join('text').attr('x', (d) => x(d)).attr('y', top - 12).attr('text-anchor', 'middle').text((d) => chg && d > 0 ? '+' + BG.tickDur(d) : BG.tickDur(d));
+  svg.append('text').attr('x', W).attr('y', top - 12).attr('text-anchor', 'end').text('Sun vs Mon–Thu');
+  const tip = BG.tip(el);
+  const g = svg.append('g').selectAll('g').data(data).join('g').attr('transform', (d, i) => `translate(0,${top + i * rowH + rowH / 2})`);
+  g.append('rect').attr('x', 0).attr('y', -rowH / 2).attr('width', W).attr('height', rowH).style('fill', 'transparent');
+  g.append('text').attr('x', left - 12).attr('dy', '0.35em').attr('text-anchor', 'end').attr('class', 'bg-strong').text((d) => d.activity);
+  g.append('line').attr('x1', (d) => x(Math.min(...BG.WK.map(([k]) => pos(d, k) ?? 0)))).attr('x2', (d) => x(Math.max(...BG.WK.map(([k]) => pos(d, k) ?? 0))))
+    .style('stroke', 'var(--cds-chart-muted)').attr('stroke-width', 3);
+  for (const [k, , col] of BG.WK) {
+    g.filter((d) => d[k] != null).append('circle').attr('cx', (d) => x(pos(d, k))).attr('r', 6).style('fill', col).style('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+  }
+  g.append('text').attr('x', W).attr('dy', '0.35em').attr('text-anchor', 'end').attr('class', 'bg-strong').style('font-weight', 600).text((d) => BG.sdur(d.change));
+  g.on('mousemove', (event, d) => tip.show(event, d.activity + (age === 'All ages' ? '' : ' · age ' + age), [
+    ...BG.WK.map(([k, n]) => n + ': ' + BG.dur(d[k])),
+    'Friday: ' + BG.dur((rows.find((r) => r.age === age && r.code === d.code && r.day === 'Friday') || {}).min),
+    'Sunday compared with Monday to Thursday: ' + BG.sdur(d.change)
+  ])).on('mouseleave', () => tip.hide());
+});
+
+// ---------- 3. % who do it vs minutes among those who do it ----------
+BG.scColor = (code) => BG.DAY.fill[BG.groupKey(code)];
+dash.draw('scatter-legend', (el) => {
+  el.replaceChildren();
+  for (const k of BG.DAY.order) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'bg-leg-btn';
+    b.setAttribute('aria-pressed', String(BG.S2.scFocus === k));
+    if (BG.S2.scFocus && BG.S2.scFocus !== k) b.classList.add('bg-dim');
+    const sw = document.createElement('span'); sw.className = 'bg-dot'; sw.style.background = BG.DAY.fill[k];
+    b.append(sw, document.createTextNode(BG.GROUP_NAME[k]));
+    b.addEventListener('click', () => { BG.S2.scFocus = BG.S2.scFocus === k ? null : k; dash.draw('scatter-legend'); dash.draw('scatter'); });
+    el.append(b);
+  }
+});
+dash.draw('scatter', (el) => {
+  const rows = BG.ready(el, 'sub_age'); if (!rows) return;
+  const { scSex: sex, scAge: age, scFocus: focus } = BG.S2;
+  const data = rows.filter((r) => r.sex === sex && r.age === age && r.code.length === 2 && r.pct > 0 && r.dmd != null)
+    .map((r) => ({ ...r, avg: r.min ?? r.pct * r.dmd / 100 })).sort((a, b) => b.avg - a.avg);
+  el.replaceChildren();
+  const W = Math.max(300, el.clientWidth), H = W < 600 ? 420 : 520, rmax = W < 600 ? 22 : 32, m = { t: 30, r: rmax + 6, b: 44, l: 54 };
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Bubble chart: share of people who do each activity against minutes among those who do it; bubble area is the average minutes a day');
+  const x = d3.scaleLog().domain([Math.max(0.1, d3.min(data, (d) => d.pct) * 0.8), 100]).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain([0, d3.max(data, (d) => d.dmd) * 1.05]).nice().range([H - m.b, m.t]);
+  const r = d3.scaleSqrt().domain([0, d3.max(data, (d) => d.avg)]).range([0, rmax]);
+  const xt = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100].filter((t) => t >= x.domain()[0]);
+  const yt = d3.range(0, y.domain()[1] + 1, y.domain()[1] > 360 ? 120 : 60);
+  svg.append('g').selectAll('line').data(xt).join('line').attr('x1', (d) => x(d)).attr('x2', (d) => x(d)).attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-grid)');
+  svg.append('g').selectAll('line').data(yt).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (d) => y(d)).attr('y2', (d) => y(d)).style('stroke', (d) => d === 0 ? 'var(--cds-chart-axis)' : 'var(--cds-chart-grid)');
+  svg.append('g').selectAll('text').data(xt).join('text').attr('x', (d) => x(d)).attr('y', H - m.b + 16).attr('text-anchor', 'middle').text((d) => d + '%');
+  svg.append('g').selectAll('text').data(yt).join('text').attr('x', m.l - 8).attr('y', (d) => y(d)).attr('dy', '0.35em').attr('text-anchor', 'end').text((d) => BG.tickDur(d));
+  svg.append('text').attr('x', W - m.r).attr('y', H - 6).attr('text-anchor', 'end').text('% of people who do it on an average day (log scale) →');
+  svg.append('text').attr('x', 0).attr('y', 10).text('↑ Time among those who do it');
+  const mx = d3.median(data, (d) => d.pct), my = d3.median(data, (d) => d.dmd);
+  svg.append('line').attr('x1', x(mx)).attr('x2', x(mx)).attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-axis)').style('stroke-dasharray', '4 4');
+  svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(my)).attr('y2', y(my)).style('stroke', 'var(--cds-chart-axis)').style('stroke-dasharray', '4 4');
+  const corner = (tx, ty, anchor, text) => svg.append('text').attr('x', tx).attr('y', ty).attr('text-anchor', anchor).attr('class', 'bg-corner').text(text);
+  corner(m.l + 8, m.t + 14, 'start', 'RARE AND INTENSE');
+  corner(W - m.r - 4, H - m.b - 10, 'end', 'COMMON AND SHORT');
+  corner(W - m.r - 4, m.t + 14, 'end', 'COMMON AND LONG');
+  corner(m.l + 8, H - m.b - 10, 'start', 'RARE AND SHORT');
+  const tip = BG.tip(el);
+  const dim = (d) => focus && BG.groupKey(d.code) !== focus;
+  svg.append('g').selectAll('circle').data(data).join('circle').attr('cx', (d) => x(d.pct)).attr('cy', (d) => y(d.dmd)).attr('r', (d) => Math.max(3, r(d.avg)))
+    .style('fill', (d) => BG.scColor(d.code)).style('fill-opacity', (d) => dim(d) ? 0.15 : 0.9).style('stroke', 'var(--color-panel)').attr('stroke-width', 1.5)
+    .on('mousemove', (event, d) => tip.show(event, d.activity, [
+      d.pct + '% of people do it on an average day',
+      BG.hm(d.dmd) + ' among those who do it',
+      BG.hm(d.avg) + ' a day averaged over everyone'
+    ])).on('mouseleave', () => tip.hide());
+  // Labels: biggest bubbles first, skip any label that would overlap one already placed.
+  const placed = [], lg = svg.append('g').style('pointer-events', 'none');
+  const discs = data.map((d) => { const rr = Math.max(3, r(d.avg)); return { d, x: x(d.pct) - rr, y: y(d.dmd) - rr, width: 2 * rr, height: 2 * rr }; });
+  const hit = (b, o) => b.x < o.x + o.width && b.x + b.width > o.x && b.y < o.y + o.height && b.y + b.height > o.y;
+  const medianLines = [{ x: x(mx) - 1, y: m.t, width: 2, height: H - m.b - m.t }];
+  for (const d of data) {
+    if (dim(d)) continue;
+    const rr = Math.max(3, r(d.avg)), cx = x(d.pct), cy = y(d.dmd);
+    if (placed.length >= (W < 600 ? 8 : 16)) break;
+    for (const side of ['right', 'left']) {
+      const t = lg.append('text').attr('x', side === 'right' ? cx + rr + 4 : cx - rr - 4).attr('y', cy).attr('dy', '0.35em').attr('text-anchor', side === 'right' ? 'start' : 'end').attr('class', 'bg-strong').text(d.activity);
+      const b = t.node().getBBox();
+      const bad = b.x < m.l || b.x + b.width > W || placed.some((p) => hit(b, p)) || discs.some((o) => o.d !== d && hit(b, o)) || medianLines.some((o) => hit(b, o));
+      if (bad) t.remove(); else { placed.push(b); break; }
+    }
+  }
+});
+
+// ---------- 4. Heatmap: every sub-activity by age ----------
+BG.ramp = () => d3.interpolateRgbBasis(BG.dark()
+  ? ['#132326', '#104047', '#1F6671', '#2E8C9B', '#3CB1C3', '#4CDBF0', '#CCF5FC']
+  : ['#F2FBFC', '#CCF5FC', '#4CDBF0', '#3CB1C3', '#2E8C9B', '#1F6671', '#104047']);
+BG.inkFor = (c) => { const k = d3.rgb(c); const l = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * l(k.r) + 0.7152 * l(k.g) + 0.0722 * l(k.b) > 0.3 ? '#191B1C' : '#FFFFFF'; };
+BG.HM = { min: ['Minutes a day', (v) => BG.dur(v)], pct: ['% who do it', (v) => v + '%'], dmd: ['Minutes among those who do it', (v) => BG.dur(v)] };
+dash.draw('heat-legend', (el) => {
+  el.replaceChildren();
+  const ramp = BG.ramp(), bar = document.createElement('span'); bar.className = 'bg-ramp';
+  bar.style.background = 'linear-gradient(90deg,' + d3.range(0, 1.01, 0.1).map((t) => ramp(t)).join(',') + ')';
+  const a = document.createElement('span'), b = document.createElement('span');
+  a.textContent = 'Less'; b.textContent = 'More ' + (BG.S2.hmScale === 'row' ? '(each row on its own scale)' : '(one scale for all rows)');
+  el.append(a, bar, b);
+});
+dash.draw('heatmap', (el) => {
+  const rows = BG.ready(el, 'sub_age'); if (!rows) return;
+  const { hmMetric: metric, hmScale: scale, hmSex: sex } = BG.S2;
+  const [, fmt] = BG.HM[metric], ramp = BG.ramp();
+  const cell = (code, age) => rows.find((r) => r.sex === sex && r.age === age && r.code === code);
+  const groups = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+  const lines = [];
+  for (const gc of groups) {
+    lines.push({ header: true, code: gc, activity: BG.NAMES[gc] });
+    for (const r of rows) if (r.sex === 'All' && r.age === 'All ages' && r.code.length === 2 && r.code[0] === gc) lines.push({ code: r.code, activity: r.activity });
+  }
+  const gmax = d3.max(rows.filter((r) => r.sex === sex && r.code.length === 2 && BG.AGES.includes(r.age)), (r) => r[metric]) || 1;
+  el.replaceChildren();
+  const W = Math.max(300, el.clientWidth), cellH = 22, headH = 26, top = 24;
+  const svg = d3.select(el).append('svg').attr('width', W).attr('role', 'img').attr('aria-label', 'Heatmap of ' + BG.HM[metric][0].toLowerCase() + ' for every activity by age');
+  const left = Math.min(BG.labelWidth(svg, lines.map((l) => l.activity)) + 16, W * 0.45);
+  const cw = (W - left) / BG.AGES.length;
+  let yy = top; lines.forEach((l) => { l.y = yy; yy += l.header ? headH : cellH; });
+  svg.attr('height', yy + 4);
+  svg.append('g').selectAll('text').data(BG.AGES).join('text').attr('x', (d, i) => left + i * cw + cw / 2).attr('y', top - 10).attr('text-anchor', 'middle').attr('class', 'bg-strong').style('font-weight', 600).text((d) => d);
+  const tip = BG.tip(el);
+  for (const l of lines) {
+    if (l.header) {
+      svg.append('text').attr('x', 0).attr('y', l.y + headH - 8).attr('class', 'bg-strong').style('font-weight', 700).style('font-family', 'var(--f-display)').style('font-size', '12.5px').text(l.activity);
+      continue;
+    }
+    svg.append('text').attr('x', left - 10).attr('y', l.y + cellH / 2).attr('dy', '0.35em').attr('text-anchor', 'end').attr('class', 'bg-strong').text(l.activity);
+    const vals = BG.AGES.map((a) => (cell(l.code, a) || {})[metric] ?? null);
+    const rmax = d3.max(vals) || 1;
+    BG.AGES.forEach((a, i) => {
+      const v = vals[i], c = cell(l.code, a) || {};
+      const t = v == null ? null : scale === 'row' ? v / rmax : Math.sqrt(v / gmax);
+      const fill = t == null ? 'var(--cds-chart-grid)' : ramp(t);
+      const gx = left + i * cw;
+      const faint = scale === 'row' && metric !== 'pct' && rmax < 5;
+      svg.append('rect').attr('x', gx + 1).attr('y', l.y + 1).attr('width', cw - 2).attr('height', cellH - 2).attr('rx', 2).style('fill', fill).style('opacity', faint ? 0.35 : 1);
+      if (cw >= 44) svg.append('text').attr('x', gx + cw / 2).attr('y', l.y + cellH / 2).attr('dy', '0.35em').attr('text-anchor', 'middle')
+        .style('fill', t == null || faint ? 'var(--color-fg-muted)' : BG.inkFor(fill)).style('font-size', '11px').text(v == null ? '—' : fmt(v));
+      svg.append('rect').attr('x', gx).attr('y', l.y).attr('width', cw).attr('height', cellH).style('fill', 'transparent')
+        .on('mousemove', (event) => tip.show(event, l.activity + ' · age ' + a, [
+          'Minutes a day (everyone): ' + BG.dur(c.min),
+          '% who do it: ' + (c.pct == null ? '—' : c.pct + '%'),
+          'Minutes among those who do it: ' + BG.dur(c.dmd)
+        ])).on('mouseleave', () => tip.hide());
+    });
+  }
+});
+
+// ---------- Tabs (generalised) ----------
+BG.TABS = [...document.querySelectorAll('.bg-tab')].map((t) => t.dataset.tab);
+BG.fromHash = () => { const h = location.hash.slice(1); return BG.TABS.includes(h) ? h : 'gap'; };
+BG.showTab(BG.fromHash(), false);
+window.addEventListener('hashchange', () => BG.showTab(BG.fromHash(), false));
