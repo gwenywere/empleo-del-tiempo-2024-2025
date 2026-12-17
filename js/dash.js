@@ -58,6 +58,7 @@ window.dash = (() => {
       return { status: state === 'loading' ? 'loading' : 'error', data: null };
     },
     draw(name, fn) { if (fn) { draws.set(name, fn); if (state !== 'loading') run(name); } else if (state !== 'loading') run(name); },
-    onData(fn) { listeners.push(fn); if (state !== 'loading') fn(); }
+    onData(fn) { listeners.push(fn); if (state !== 'loading') fn(); },
+    drawAll() { if (state !== 'loading') draws.forEach((_, n) => run(n)); }
   };
 })();

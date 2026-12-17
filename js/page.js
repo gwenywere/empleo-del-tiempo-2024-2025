@@ -342,3 +342,149 @@ dash.draw('ccaa-min-valor', (el) => BG.extremo(el, 'min', 'gap'));
 dash.draw('ccaa-min-nombre', (el) => BG.extremo(el, 'min', 'region'));
 dash.draw('ccaa-max-valor', (el) => BG.extremo(el, 'max', 'gap'));
 dash.draw('ccaa-max-nombre', (el) => BG.extremo(el, 'max', 'region'));
+
+// ---------- A day in Spain, by age ----------
+
+dash.calc('day_by_age', {
+  title: 'A day by age: minutes in each main activity group',
+  inputs: ['sexo_edad'],
+  fn: (sexo_edad) => {
+    const A = 'Actividad principal (1 y 2 dígitos)', K = 'Personas y tiempos (horas y minutos)';
+    const num = (v) => { const s = String(v ?? '').trim(); const n = Number(s.replace(',', '.')); return s === '' || !Number.isFinite(n) ? null : n; };
+    const sexes = [['Ambos sexos', 'All'], ['Mujer', 'Women'], ['Hombre', 'Men']];
+    const ages = [['Menos de 25 años: De 10 a 15 años', '10-15'], ['Menos de 25 años: De 16 a 24 años', '16-24'], ['De 25 a 44 años', '25-44'], ['De 45 a 64 años', '45-64'], ['De 65 ó más años', '65 and over'], ['Total', 'All ages']];
+    const names = { '0': 'Personal care (sleep, meals)', '1': 'Paid work', '2': 'Study', '3': 'Household and family', '4': 'Volunteering and meetings', '5': 'Social life and entertainment', '6': 'Sports and outdoor activities', '7': 'Hobbies and computing', '8': 'Mass media (mostly TV)', '9': 'Travel' };
+    const idx = new Map();
+    for (const r of sexo_edad) idx.set(r.Sexo + '|' + r[A].split(' ')[0] + '|' + r.Edad + '|' + r[K], num(r.Total));
+    const out = [];
+    for (const [s, sex] of sexes) for (const [e, age] of ages) for (const code of Object.keys(names)) {
+      const h = idx.get(s + '|' + code + '|' + e + '|Tiempo diario (horas)'), m = idx.get(s + '|' + code + '|' + e + '|Tiempo diario (minutos)');
+      out.push({ sex, age, code, activity: names[code], min: h == null ? null : h * 60 + (m ?? 0) });
+    }
+    return out;
+  }
+});
+
+// Stack order: obligations from the left, personal care at the right end (both ends stay aligned, every bar is 24 h).
+BG.DAY = {
+  order: ['2', '1', '3', '9', '4', '5', '6', '7', '8', '0'],
+  // palette.css steps; adjacent pairs checked for protan/deutan/tritan separation (all >= 8.7 ΔE)
+  fill: { '2': '#3CB1C3', '1': '#1F6671', '3': '#C34E3C', '9': '#7B8285', '4': '#EDAEA2', '5': '#B263E5', '6': '#6EC33C', '7': '#407520', '8': '#66288A', '0': 'var(--act-personal)' },
+  ink: { '2': '#191B1C', '1': '#FFFFFF', '3': '#FFFFFF', '9': '#FFFFFF', '4': '#191B1C', '5': '#191B1C', '6': '#191B1C', '7': '#FFFFFF', '8': '#FFFFFF', '0': 'var(--act-personal-ink)' },
+  sex: 'All', focus: null
+};
+BG.hhmm = (v) => v == null ? '—' : Math.floor(v / 60) + 'h' + String(Math.round(v % 60)).padStart(2, '0');
+
+dash.draw('hm', (el) => {
+  const rows = BG.ready(el, el.dataset.source); if (!rows) return;
+  const conds = (el.dataset.where || '').split('&').filter(Boolean).map((p) => p.split('=').map(decodeURIComponent));
+  const r = rows.find((row) => conds.every(([k, v]) => String(row[k]) === v));
+  const v = r ? r[el.dataset.field] : null;
+  el.textContent = v == null ? '—' : (v >= 60 ? Math.floor(v / 60) + ' h ' + String(Math.round(v % 60)).padStart(2, '0') + ' min' : Math.round(v) + ' min');
+});
+
+dash.draw('day-legend', (el) => {
+  el.replaceChildren();
+  const d = dash.data('day_by_age'); if (d.status !== 'ok') return;
+  const name = Object.fromEntries(d.data.slice(0, 10).map((r) => [r.code, r.activity]));
+  for (const c of BG.DAY.order) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'bg-leg-btn';
+    b.setAttribute('aria-pressed', String(BG.DAY.focus === c));
+    if (BG.DAY.focus && BG.DAY.focus !== c) b.classList.add('bg-dim');
+    const sw = document.createElement('span'); sw.className = 'bg-sq'; sw.style.background = BG.DAY.fill[c];
+    b.append(sw, document.createTextNode(name[c]));
+    b.addEventListener('click', () => { BG.DAY.focus = BG.DAY.focus === c ? null : c; dash.draw('day-legend'); dash.draw('day-stack'); });
+    el.append(b);
+  }
+});
+
+dash.draw('day-stack', (el) => {
+  const rows = BG.ready(el, 'day_by_age'); if (!rows) return;
+  const sex = BG.DAY.sex, focus = BG.DAY.focus;
+  const ages = ['10-15', '16-24', '25-44', '45-64', '65 and over', 'All ages'];
+  el.replaceChildren();
+  const W = Math.max(300, el.clientWidth), barH = 34, rowGap = 14, top = 24, sep = 16;
+  const svg = d3.select(el).append('svg').attr('width', W).attr('role', 'img')
+    .attr('aria-label', 'Stacked bars of 24 hours for each age group, split into ten activity groups');
+  const left = BG.labelWidth(svg, ages.map((a) => a === 'All ages' ? 'All, 10 and over' : a)) + 14, right = 4;
+  const yOf = (i) => top + i * (barH + rowGap) + (i === ages.length - 1 ? sep : 0);
+  const H = yOf(ages.length - 1) + barH + 4; svg.attr('height', H);
+  const x = d3.scaleLinear().domain([0, 1440]).range([left, W - right]);
+  const hours = d3.range(0, 25, W < 600 ? 6 : 3);
+  svg.append('g').selectAll('line').data(hours).join('line').attr('x1', (h) => x(h * 60)).attr('x2', (h) => x(h * 60)).attr('y1', top - 6).attr('y2', H).style('stroke', 'var(--cds-chart-grid)');
+  svg.append('g').selectAll('text').data(hours).join('text').attr('x', (h) => x(h * 60)).attr('y', top - 10)
+    .attr('text-anchor', (h) => h === 0 ? 'start' : h === 24 ? 'end' : 'middle').text((h) => h + ' h');
+  svg.append('line').attr('x1', 0).attr('x2', W).attr('y1', yOf(ages.length - 1) - sep / 2 - rowGap / 2).attr('y2', yOf(ages.length - 1) - sep / 2 - rowGap / 2).style('stroke', 'var(--color-border-line)');
+  const tip = BG.tip(el);
+  ages.forEach((age, i) => {
+    const y = yOf(i);
+    svg.append('text').attr('x', left - 10).attr('y', y + barH / 2).attr('dy', '0.35em').attr('text-anchor', 'end').attr('class', 'bg-strong')
+      .style('font-weight', age === 'All ages' ? 600 : null).text(age === 'All ages' ? 'All, 10 and over' : age);
+    const segs = BG.DAY.order.map((c) => rows.find((r) => r.sex === sex && r.age === age && r.code === c)).filter(Boolean);
+    let acc = 0;
+    const prev = i > 0 && i < ages.length - 1 ? ages[i - 1] : null;
+    for (const s of segs) {
+      const v = s.min ?? 0, x0 = x(acc), x1 = x(acc + v); acc += v;
+      if (v <= 0) continue;
+      const g = svg.append('g').style('opacity', focus && focus !== s.code ? 0.22 : 1);
+      g.append('rect').attr('x', x0).attr('y', y).attr('width', Math.max(0.5, x1 - x0 - 2)).attr('height', barH).attr('rx', 2).style('fill', BG.DAY.fill[s.code]);
+      const w = x1 - x0 - 2, lab = BG.hhmm(v);
+      if (w >= 40 || (focus === s.code && w >= 26)) {
+        g.append('text').attr('x', x0 + w / 2).attr('y', y + barH / 2).attr('dy', '0.35em').attr('text-anchor', 'middle')
+          .style('fill', BG.DAY.ink[s.code]).style('font-weight', 600).style('font-size', w >= 40 ? '11.5px' : '10px').text(lab);
+      }
+      const pv = prev ? (rows.find((r) => r.sex === sex && r.age === prev && r.code === s.code) || {}).min : null;
+      g.append('rect').attr('x', x0).attr('y', y - rowGap / 2).attr('width', Math.max(4, x1 - x0)).attr('height', barH + rowGap).style('fill', 'transparent')
+        .on('mousemove', (event) => tip.show(event, (age === 'All ages' ? 'All ages' : 'Age ' + age) + ' · ' + s.activity, [
+          BG.hm(v) + ' a day (' + Math.round(v / 14.4) + '% of the day)',
+          ...(prev && pv != null ? [(v - pv === 0 ? 'Same as' : BG.sgn(v - pv) + ' min compared with') + ' age ' + prev] : []),
+          ...(s.code === '1' && age === '10-15' ? ['Paid work is not measured at this age'] : [])
+        ])).on('mouseleave', () => tip.hide())
+        .on('click', () => { BG.DAY.focus = BG.DAY.focus === s.code ? null : s.code; dash.draw('day-legend'); dash.draw('day-stack'); });
+    }
+  });
+});
+
+dash.draw('day-table', (el) => {
+  const d = dash.data('day_by_age'); el.replaceChildren(); if (d.status !== 'ok') return;
+  const sex = BG.DAY.sex, ages = ['10-15', '16-24', '25-44', '45-64', '65 and over', 'All ages'];
+  const thead = document.createElement('thead'), hr = document.createElement('tr');
+  for (const h of ['Activity', ...ages]) { const th = document.createElement('th'); th.textContent = h; hr.append(th); }
+  thead.append(hr);
+  const tb = document.createElement('tbody');
+  for (const c of BG.DAY.order) {
+    const tr = document.createElement('tr');
+    const r0 = d.data.find((r) => r.code === c);
+    const td0 = document.createElement('td'); const sw = document.createElement('span'); sw.className = 'bg-sq'; sw.style.background = BG.DAY.fill[c];
+    td0.append(sw, document.createTextNode(r0.activity)); tr.append(td0);
+    for (const a of ages) { const r = d.data.find((x) => x.sex === sex && x.age === a && x.code === c); const td = document.createElement('td'); td.textContent = r && r.min != null ? BG.hhmm(r.min) : '—'; tr.append(td); }
+    tb.append(tr);
+  }
+  el.append(thead, tb);
+});
+
+document.querySelectorAll('.bg-daysex').forEach((b) => b.addEventListener('click', () => {
+  BG.DAY.sex = b.dataset.sex;
+  document.querySelectorAll('.bg-daysex').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+  dash.draw('day-stack'); dash.draw('day-table');
+}));
+
+// ---------- Tabs ----------
+BG.showTab = (id, push) => {
+  document.querySelectorAll('.bg-tab').forEach((t) => {
+    const on = t.dataset.tab === id;
+    t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+  });
+  if (push) history.replaceState(null, '', id === 'gap' ? location.pathname : '#' + id);
+  dash.drawAll();
+};
+document.querySelectorAll('.bg-tab').forEach((t, i, all) => {
+  t.addEventListener('click', () => BG.showTab(t.dataset.tab, true));
+  t.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const n = all[(i + (e.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length]; n.focus(); BG.showTab(n.dataset.tab, true);
+  });
+});
+BG.showTab(location.hash === '#day' ? 'day' : 'gap', false);
+window.addEventListener('hashchange', () => BG.showTab(location.hash === '#day' ? 'day' : 'gap', false));

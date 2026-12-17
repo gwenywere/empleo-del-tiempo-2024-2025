@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The gender gap in time use in Spain</title>
+<title>Time use in Spain: the gender gap and a day by age</title>
 <meta name="description" content="How women and men in Spain split their day between paid work, household and family care and free time, by age, household type and region. INE Time Use Survey 2024-2025.">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/spacegrotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -13,6 +13,12 @@
 <main>
 <div class="bg-wrap">
 
+<nav class="bg-tabs" role="tablist" aria-label="Sections">
+  <button type="button" class="bg-tab" role="tab" id="tab-gap" data-tab="gap" aria-controls="panel-gap" aria-selected="true">The gender gap</button>
+  <button type="button" class="bg-tab" role="tab" id="tab-day" data-tab="day" aria-controls="panel-day" aria-selected="false" tabindex="-1">A day in Spain</button>
+</nav>
+
+<div class="bg-panel" id="panel-gap" role="tabpanel" aria-labelledby="tab-gap">
 <header id="intro">
   <p class="bg-eyebrow">INE · Time Use Survey 2024-2025</p>
   <h1 class="bg-title">The gender gap in time use in Spain</h1>
@@ -170,6 +176,35 @@
     <dt>Microdata</dt><dd>The breakdown by household type and age uses the survey's 2024-2025 microdata, downloaded from the <a href="https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&amp;cid=1254736176815&amp;idp=1254735976608&amp;menu=resultados&amp;secc=1254736194811" target="_blank" rel="noopener">INE microdata page</a> (file: <a href="https://www.ine.es/ftp/microdatos/emptiem/datos_2425.zip" target="_blank" rel="noopener">https://www.ine.es/ftp/microdatos/emptiem/datos_2425.zip</a>). Each diary is weighted by day type (Monday to Thursday 4/7; Friday, Saturday and Sunday 1/7 each), which reproduces INE's published tables.</dd>
   </dl>
 </details>
+</div>
+
+<div class="bg-panel" id="panel-day" role="tabpanel" aria-labelledby="tab-day" hidden>
+<header>
+  <p class="bg-eyebrow">INE · Time Use Survey 2024-2025</p>
+  <h1 class="bg-title">A day in Spain, by age</h1>
+  <p class="bg-lede">Each bar is an average day of 24 hours. At 10 to 15, school and homework take <b data-draw="hm" data-source="day_by_age" data-field="min" data-where="sex=All&amp;age=10-15&amp;code=2">—</b> a day. Between 25 and 44, study is down to <b data-draw="hm" data-source="day_by_age" data-field="min" data-where="sex=All&amp;age=25-44&amp;code=2">—</b> and paid work takes <b data-draw="hm" data-source="day_by_age" data-field="min" data-where="sex=All&amp;age=25-44&amp;code=1">—</b>. From 65, paid work almost disappears (<b data-draw="hm" data-source="day_by_age" data-field="min" data-where="sex=All&amp;age=65 and over&amp;code=1">—</b>) and media, mostly television, fill <b data-draw="hm" data-source="day_by_age" data-field="min" data-where="sex=All&amp;age=65 and over&amp;code=8">—</b>, three times as much as at 10 to 15.</p>
+  <p class="bg-note">Average across everyone in each age group, including people who did not do the activity that day. Source: INE, Time Use Survey, table 83237.</p>
+</header>
+
+<section class="bg-card" id="day">
+  <h2 class="bg-h2">How the 24 hours are spent at each age</h2>
+  <p class="bg-p">Hours a day in each of the ten main activity groups. Click an activity in the legend, or a segment, to highlight it across ages.</p>
+  <div class="bg-controls">
+    <div class="bg-seg" role="group" aria-label="Population">
+      <button type="button" class="bg-daysex" data-sex="All" aria-pressed="true">Everyone</button>
+      <button type="button" class="bg-daysex" data-sex="Women" aria-pressed="false">Women</button>
+      <button type="button" class="bg-daysex" data-sex="Men" aria-pressed="false">Men</button>
+    </div>
+  </div>
+  <div class="bg-legend bg-legend-acts" data-draw="day-legend"></div>
+  <div class="bg-chart dash-skeleton" data-draw="day-stack" data-source="day_by_age" style="min-height:300px"></div>
+  <p class="bg-note">Paid work is not measured for ages 10 to 15. Bars may add up to a minute or two more or less than 24 h because INE rounds each group to the minute. Personal care includes sleep (from 8 h 33 at ages 45 to 64 to 9 h 52 at 10 to 15), meals and personal hygiene.</p>
+  <details class="bg-details" style="margin-top:var(--cds-gap-md)">
+    <summary style="font-size:14px">Show as a table (hours and minutes a day)</summary>
+    <div class="bg-table-wrap" style="margin-top:var(--cds-gap-sm)"><table class="bg-table" data-draw="day-table"></table></div>
+  </details>
+</section>
+</div>
 
 <footer class="bg-footer">
   <p>Data: <a href="https://www.ine.es/" target="_blank" rel="noopener">INE</a>, Encuesta de Empleo del Tiempo 2024-2025. The source tables, the microdata extract and the script that builds it are in the data and scripts folders of this site's repository.</p>
