@@ -206,3 +206,16 @@ a:hover{text-decoration-color:currentColor}
 .bg-clk-isfull .bg-clk-full{padding:8px}
 .bg-clk-isfull .bg-clk-full span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .bg-clk-isfull .bg-clk-full svg{width:16px;height:16px}
+/* Hour by hour: video mode (9:16 frames for Reels; padding keeps text out of the app overlays) */
+.bg-clk-vtitle,.bg-clk-vsrc{display:none}
+.bg-video .bg-clk-isfull{padding:58px 46px 104px 16px}
+.bg-video .bg-clk-cap,.bg-video .bg-clk-play,.bg-video .bg-clk-full{display:none}
+.bg-video .bg-clk-vtitle{display:block;font-family:var(--f-display);font-weight:600;font-size:27px;line-height:1.08;letter-spacing:-0.01em;color:var(--color-fg);margin:0 0 4px}
+.bg-video .bg-clk-head{margin:2px 0 0}
+.bg-video .bg-clk-time{font-size:46px}
+.bg-video .bg-clk-vsrc{display:block;font-size:10.5px;line-height:1.35;color:var(--color-fg-muted);margin:8px 0 0}
+.bg-video .bg-clk-range{pointer-events:none}
+.bg-video .bg-clk-row,.bg-video .bg-clk-bar{transition:none}
+.bg-video .bg-clk-name{font-size:13px}
+.bg-video .bg-clk-val{font-size:13.5px}
+.bg-video .bg-clk-row{background:var(--color-panel)}

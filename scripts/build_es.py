@@ -173,7 +173,8 @@ TR = {
 'With "Each row", rows under 5 minutes are faded, as their own scale would exaggerate tiny differences. "One scale" is square-root, so small activities stay visible next to sleep. Paid work is not measured at 10 to 15 (—).':
   'Con «Cada fila», las filas de menos de 5 minutos aparecen atenuadas, porque su propia escala exageraría diferencias mínimas. «Una escala» es de raíz cuadrada, para que las actividades pequeñas se vean junto al sueño. El trabajo remunerado no se mide de 10 a 15 años (—).',
 'Data: ': 'Datos: ',
-'What is Spain doing right now? · INE Time Use Survey 2024-2025': '¿Qué está haciendo España ahora? · INE, Encuesta de Empleo del Tiempo 2024-2025', 'Full screen': 'Pantalla completa', 'INE': 'INE',
+'What is Spain doing right now? · INE Time Use Survey 2024-2025': '¿Qué está haciendo España ahora? · INE, Encuesta de Empleo del Tiempo 2024-2025', 'Full screen': 'Pantalla completa',
+'An average day of the week · Source: INE, Time Use Survey 2024-2025 (microdata)': 'Un día medio de la semana · Fuente: INE, Encuesta de Empleo del Tiempo 2024-2025 (microdatos)', 'INE': 'INE',
 ", Encuesta de Empleo del Tiempo 2024-2025. Source tables, microdata extracts and the scripts that build them are in this site's repository.":
   ', Encuesta de Empleo del Tiempo 2024-2025. Las tablas, los extractos de microdatos y los scripts que los generan están en el repositorio de esta web.',
 # attributes

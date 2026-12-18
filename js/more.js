@@ -453,6 +453,7 @@ BG.icon = (g) => {
 };
 dash.calc('clock', { title: '% of people doing each group of activities (main activity), every ten minutes from 04:00', inputs: ['reloj'], fn: (r) => r });
 BG.clockTime = (s) => { const t = (4 * 60 + (s - 1) * 10) % 1440; return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
+BG.clockTimeF = (s) => { const t = Math.floor(240 + (s - 1) * 10) % 1440; return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
 BG.clockPct = (v) => v > 0 && v < 0.5 ? '<1%' : Math.round(v) + '%';
 BG.clockData = (el) => {
   const rows = BG.ready(el, 'clock'); if (!rows) return null;
@@ -505,11 +506,13 @@ BG.clockLayout = () => {
   const C = BG.CLOCK; C.rowH = 38; C.chartH = null; C.inline = false;
   if (!C.full) return;
   const grid = document.querySelector('#clock-chart .bg-clock'); if (!grid) return;
-  const avail = window.innerHeight - grid.getBoundingClientRect().top - 14, n = C.stack.length;
+  const sec = document.getElementById('clock-chart'), src = sec.querySelector('.bg-clk-vsrc');
+  const below = parseFloat(getComputedStyle(sec).paddingBottom) + (src && src.offsetHeight ? src.offsetHeight + 8 : 4);
+  const avail = window.innerHeight - grid.getBoundingClientRect().top - below, n = C.stack.length;
   if (window.innerWidth < 900) {
     // Chart on top, then the list with one line per activity.
     C.inline = true;
-    const chartH = Math.max(130, Math.round(avail * 0.4));
+    const chartH = Math.max(130, Math.round(avail * (BG.isVideo ? 0.47 : 0.4)));
     C.rowH = Math.max(20, Math.min(34, Math.floor((avail - chartH - 12) / n)));
     C.chartH = Math.max(130, avail - 12 - n * C.rowH);
   } else {
@@ -540,6 +543,7 @@ window.addEventListener('resize', () => { if (BG.CLOCK.full) setTimeout(BG.clock
 dash.draw('clock-list', (el) => {
   const rows = BG.clockData(el); if (!rows) return;
   const C = BG.CLOCK;
+  if (C.full) BG.clockLayout();
   el.replaceChildren(); el.style.height = C.stack.length * C.rowH + 'px';
   el.classList.toggle('bg-clk-inline', !!C.inline);
   const items = {};
@@ -562,7 +566,38 @@ dash.draw('clock-list', (el) => {
       it.val.textContent = BG.clockPct(v);
     });
   };
+  // Video frames: t is a fractional slot. Values are interpolated between slots; each row glides towards its
+  // new place (a fixed share of the distance per frame), so frames must be drawn in order.
+  // Video: the same 50-minute smoothing as the chart (weights 1-2-3-2-1), so list and chart agree and near-ties
+  // do not flicker. Two rows only swap when the lower one leads by more than 0.3 points.
+  const W5 = [1, 2, 3, 2, 1];
+  const sm = rows.map((r, i) => {
+    const o = {};
+    for (const g of C.stack) { let sum = 0, wt = 0; W5.forEach((w, j) => { const q = rows[i + j - 2]; if (q) { sum += w * q['g' + g]; wt += w; } }); o[g] = sum / wt; }
+    return o;
+  });
+  el._pos = null; el._order = null;
+  el._frame = (t) => {
+    const i0 = Math.max(1, Math.min(144, Math.floor(t))), i1 = Math.min(144, i0 + 1), f = Math.max(0, t - i0);
+    const v = {}; for (const g of C.stack) v[g] = sm[i0 - 1][g] * (1 - f) + sm[i1 - 1][g] * f;
+    let order = el._order || C.stack.slice().sort((a, b) => v[b] - v[a]);
+    for (let pass = 0, moved = true; moved && pass < 20; pass++) {
+      moved = false;
+      for (let k = 0; k < order.length - 1; k++) if (v[order[k + 1]] > v[order[k]] + 0.3) { [order[k], order[k + 1]] = [order[k + 1], order[k]]; moved = true; }
+    }
+    el._order = order;
+    if (!el._pos) el._pos = Object.fromEntries(order.map((g, k) => [g, k]));
+    order.forEach((g, k) => {
+      const it = items[g], step = (k - el._pos[g]) * 0.3;
+      el._pos[g] += step;
+      it.r.style.transform = `translateY(${el._pos[g] * C.rowH}px)`;
+      it.r.style.zIndex = step < -0.01 ? 2 : 1;
+      it.bar.style.width = v[g] > 0 ? `max(${v[g]}%, 3px)` : '0';
+      it.val.textContent = BG.clockPct(v[g]);
+    });
+  };
   el._update(C.slot);
+  if (BG.isVideo) BG.videoReady = true;
 });
 
 // The whole day as a 100% stacked area, with a cursor that can be dragged.
@@ -621,7 +656,7 @@ dash.draw('clock-stream', (el) => {
   el._update = (slot) => {
     const cx = x(slot + 0.5);
     cur.attr('transform', `translate(${cx},0)`);
-    curT.attr('text-anchor', cx < m.l + 30 ? 'start' : cx > W - m.r - 30 ? 'end' : 'middle').attr('x', cx < m.l + 30 ? -6 : cx > W - m.r - 30 ? 6 : 0).text(BG.clockTime(slot));
+    curT.attr('text-anchor', cx < m.l + 30 ? 'start' : cx > W - m.r - 30 ? 'end' : 'middle').attr('x', cx < m.l + 30 ? -6 : cx > W - m.r - 30 ? 6 : 0).text(BG.clockTimeF(slot));
   };
   el._update(C.slot);
   const tip = BG.tip(el);
@@ -636,6 +671,25 @@ dash.draw('clock-stream', (el) => {
     .on('pointerup', (event) => BG.clockSet(slotAt(event), true))
     .on('pointerleave', () => tip.hide());
 });
+
+// ---------- Video mode (?video&age=..&sex=..#clock), used by scripts/video_reloj.py ----------
+// Only the clock, with a title, inside the safe area of a 9:16 frame; the script calls BG.clockFrame(t) per frame.
+BG.isVideo = new URLSearchParams(location.search).has('video');
+if (BG.isVideo) {
+  const q = new URLSearchParams(location.search), C = BG.CLOCK;
+  C.age = q.get('age') || C.age; C.sex = q.get('sex') || C.sex; C.full = true;
+  document.documentElement.classList.add('bg-video', 'bg-noscroll');
+  document.getElementById('clock-chart')?.classList.add('bg-clk-isfull');
+  document.querySelectorAll('.bg-clk-who').forEach((e) => { e.textContent = BG.clockWho(); });
+  document.querySelectorAll('.bg-clk-range').forEach((r) => { r.step = 'any'; });
+}
+BG.clockFrame = (t) => {
+  t = Math.max(1, Math.min(144.99, t));
+  document.querySelectorAll('.bg-clk-time').forEach((e) => { e.textContent = BG.clockTimeF(t); });
+  document.querySelectorAll('.bg-clk-range').forEach((r) => { r.value = t; });
+  document.querySelectorAll('[data-draw="clock-list"]').forEach((e) => e._frame && e._frame(t));
+  document.querySelectorAll('[data-draw="clock-stream"]').forEach((e) => e._update && e._update(t));
+};
 
 // ---------- Tabs (generalised) ----------
 BG.TABS = [...document.querySelectorAll('.bg-tab')].map((t) => t.dataset.tab);

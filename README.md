@@ -34,3 +34,9 @@ Rebuild the microdata extracts: `python3 scripts/microdatos_hogar_edad.py datos_
   it translates every text fragment with the table in the script and stops, listing them, if a fragment has no translation.
 - Text drawn by the charts (activity names, axes, legends, tooltips) is translated in `js/i18n.js`, keyed by the English text.
   The page language comes from `<html lang>`; Spanish uses decimal commas.
+
+## Video (9:16, for Reels)
+
+`python3 scripts/video_reloj.py --lang es --age 16-24` renders the "Hour by hour" clock as a 1080x1920 MP4 in `video/`
+(not tracked). Options: `--lang en|es`, `--age`, `--sex All|Women|Men`, `--seconds`, `--dark`. Needs Playwright and ffmpeg.
+It opens the page in video mode (`?video#clock`), which shows only the clock inside the safe area of the frame.
