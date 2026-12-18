@@ -7,12 +7,15 @@
 <meta name="description" content="How women and men in Spain split their day between paid work, household and family care and free time, by age, household type and region. INE Time Use Survey 2024-2025.">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/spacegrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=16">
+<link rel="stylesheet" href="css/style.css?v=18">
+<link rel="alternate" hreflang="en" href="./">
+<link rel="alternate" hreflang="es" href="es/">
 </head>
 <body>
 <main>
 <div class="bg-wrap">
 
+<div class="bg-langbar" aria-label="Language"><span aria-current="true">EN</span><a class="bg-lang" href="es/" hreflang="es" lang="es" title="Leer en castellano">ES</a></div>
 <nav class="bg-tabs" role="tablist" aria-label="Sections">
   <button type="button" class="bg-tab" role="tab" id="tab-gap" data-tab="gap" aria-controls="panel-gap" aria-selected="true">The gender gap</button>
   <button type="button" class="bg-tab" role="tab" id="tab-day" data-tab="day" aria-controls="panel-day" aria-selected="false" tabindex="-1">A day in Spain</button>
@@ -405,8 +408,9 @@
 </div>
 </main>
 <script src="js/d3.v7.min.js"></script>
-<script src="js/dash.js?v=16"></script>
-<script src="js/page.js?v=16"></script>
-<script src="js/more.js?v=16"></script>
+<script src="js/i18n.js?v=18"></script>
+<script src="js/dash.js?v=18"></script>
+<script src="js/page.js?v=18"></script>
+<script src="js/more.js?v=18"></script>
 </body>
 </html>

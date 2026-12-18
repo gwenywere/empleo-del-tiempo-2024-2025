@@ -22,7 +22,7 @@ window.dash = (() => {
   const runAll = () => { listeners.forEach((f) => f()); draws.forEach((_, n) => run(n)); };
 
   const load = async ([url, kind]) => {
-    const r = await fetch(url); if (!r.ok) throw new Error(url + ': ' + r.status);
+    const r = await fetch((window.BG_ROOT || '') + url); if (!r.ok) throw new Error(url + ': ' + r.status);
     if (kind === 'json') { const j = await r.json(); return Array.isArray(j) ? j : j.rows; }
     return d3.tsvParse((await r.text()).replace(/^﻿/, ''));
   };

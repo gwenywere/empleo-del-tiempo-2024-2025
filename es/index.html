@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empleo del tiempo en España · INE 2024-2025</title>
+<meta name="description" content="Cómo reparten su día mujeres y hombres en España entre trabajo remunerado, hogar y familia y tiempo libre, por edad, tipo de hogar y comunidad. Encuesta de Empleo del Tiempo 2024-2025 del INE.">
+<link rel="preload" href="../fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/spacegrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/style.css?v=18">
+<link rel="alternate" hreflang="en" href="../">
+<link rel="alternate" hreflang="es" href="./">
+</head>
+<body>
+<main>
+<div class="bg-wrap">
+
+<div class="bg-langbar" aria-label="Idioma"><a class="bg-lang" href="../" hreflang="en" lang="en" title="Read in English">EN</a><span aria-current="true">ES</span></div>
+<nav class="bg-tabs" role="tablist" aria-label="Secciones">
+  <button type="button" class="bg-tab" role="tab" id="tab-gap" data-tab="gap" aria-controls="panel-gap" aria-selected="true">La brecha de género</button>
+  <button type="button" class="bg-tab" role="tab" id="tab-day" data-tab="day" aria-controls="panel-day" aria-selected="false" tabindex="-1">Un día en España</button>
+  <button type="button" class="bg-tab" role="tab" id="tab-clock" data-tab="clock" aria-controls="panel-clock" aria-selected="false" tabindex="-1">Hora a hora</button>
+  <button type="button" class="bg-tab" role="tab" id="tab-social" data-tab="social" aria-controls="panel-social" aria-selected="false" tabindex="-1">Redes sociales</button>
+  <button type="button" class="bg-tab" role="tab" id="tab-life" data-tab="life" aria-controls="panel-life" aria-selected="false" tabindex="-1">Ciclo de vida</button>
+  <button type="button" class="bg-tab" role="tab" id="tab-week" data-tab="week" aria-controls="panel-week" aria-selected="false" tabindex="-1">Entre semana y fin de semana</button>
+  <button type="button" class="bg-tab" role="tab" id="tab-intensity" data-tab="intensity" aria-controls="panel-intensity" aria-selected="false" tabindex="-1">Comunes o intensas</button>
+  <button type="button" class="bg-tab" role="tab" id="tab-heatmap" data-tab="heatmap" aria-controls="panel-heatmap" aria-selected="false" tabindex="-1">Todas las actividades por edad</button>
+</nav>
+
+<div class="bg-panel" id="panel-gap" role="tabpanel" aria-labelledby="tab-gap">
+<header id="intro">
+  <p class="bg-eyebrow">INE · Encuesta de Empleo del Tiempo 2024-2025</p>
+  <h1 class="bg-title">La brecha de género en el uso del tiempo en España</h1>
+  <p class="bg-lede">Las mujeres dedican <b data-draw="num" data-source="summary" data-field="household" data-where="sex=Women minus men">—</b> minutos más al día que los hombres al hogar y la familia; los hombres, <b data-draw="num" data-source="summary" data-field="paid_work" data-where="sex=Men minus women">—</b> más al trabajo remunerado. En total, las mujeres trabajan <b data-draw="num" data-source="summary" data-field="total_work" data-where="sex=Women minus men">—</b> minutos más al día y tienen <b data-draw="num" data-source="summary" data-field="free_time" data-where="sex=Men minus women">—</b> minutos menos de tiempo libre.</p>
+  <p class="bg-note">Minutos al día, de media entre todas las personas de 10 y más años, hayan hecho o no la actividad.</p>
+</header>
+
+<section class="bg-kpis" id="summary">
+  <div class="bg-card" id="kpi-paid">
+    <p class="bg-kpi-label">Trabajo remunerado</p>
+    <div class="bg-kpi-row"><span class="bg-kpi-who"><span class="bg-dot bg-dot-h"></span>Hombres</span><span class="bg-kpi-num" data-draw="num" data-source="summary" data-field="paid_work" data-where="sex=Men">—</span><span class="bg-unit">min</span></div>
+    <div class="bg-kpi-row"><span class="bg-kpi-who"><span class="bg-dot bg-dot-m"></span>Mujeres</span><span class="bg-kpi-num" data-draw="num" data-source="summary" data-field="paid_work" data-where="sex=Women">—</span><span class="bg-unit">min</span></div>
+    <p class="bg-gap">Hombres: <b data-draw="num" data-source="summary" data-field="paid_work" data-where="sex=Men minus women">—</b> min más al día</p>
+  </div>
+  <div class="bg-card" id="kpi-household">
+    <p class="bg-kpi-label">Hogar y familia</p>
+    <div class="bg-kpi-row"><span class="bg-kpi-who"><span class="bg-dot bg-dot-h"></span>Hombres</span><span class="bg-kpi-num" data-draw="num" data-source="summary" data-field="household" data-where="sex=Men">—</span><span class="bg-unit">min</span></div>
+    <div class="bg-kpi-row"><span class="bg-kpi-who"><span class="bg-dot bg-dot-m"></span>Mujeres</span><span class="bg-kpi-num" data-draw="num" data-source="summary" data-field="household" data-where="sex=Women">—</span><span class="bg-unit">min</span></div>
+    <p class="bg-gap">Mujeres: <b data-draw="num" data-source="summary" data-field="household" data-where="sex=Women minus men">—</b> min más al día</p>
+  </div>
+  <div class="bg-card" id="kpi-total">
+    <p class="bg-kpi-label">Trabajo total (remunerado + hogar)</p>
+    <div class="bg-kpi-row"><span class="bg-kpi-who"><span class="bg-dot bg-dot-h"></span>Hombres</span><span class="bg-kpi-num" data-draw="num" data-source="summary" data-field="total_work" data-where="sex=Men">—</span><span class="bg-unit">min</span></div>
+    <div class="bg-kpi-row"><span class="bg-kpi-who"><span class="bg-dot bg-dot-m"></span>Mujeres</span><span class="bg-kpi-num" data-draw="num" data-source="summary" data-field="total_work" data-where="sex=Women">—</span><span class="bg-unit">min</span></div>
+    <p class="bg-gap">Mujeres: <b data-draw="num" data-source="summary" data-field="total_work" data-where="sex=Women minus men">—</b> min más al día</p>
+  </div>
+  <div class="bg-card" id="kpi-free">
+    <p class="bg-kpi-label">Tiempo libre (vida social, deporte, aficiones y medios)</p>
+    <div class="bg-kpi-row"><span class="bg-kpi-who"><span class="bg-dot bg-dot-h"></span>Hombres</span><span class="bg-kpi-num" data-draw="num" data-source="summary" data-field="free_time" data-where="sex=Men">—</span><span class="bg-unit">min</span></div>
+    <div class="bg-kpi-row"><span class="bg-kpi-who"><span class="bg-dot bg-dot-m"></span>Mujeres</span><span class="bg-kpi-num" data-draw="num" data-source="summary" data-field="free_time" data-where="sex=Women">—</span><span class="bg-unit">min</span></div>
+    <p class="bg-gap">Hombres: <b data-draw="num" data-source="summary" data-field="free_time" data-where="sex=Men minus women">—</b> min más al día</p>
+  </div>
+</section>
+
+<section class="bg-card" id="activities">
+  <h2 class="bg-h2">¿Qué actividades forman la brecha?</h2>
+  <p class="bg-p">Minutos más al día que dedican las mujeres (derecha) o los hombres (izquierda).</p>
+  <div class="bg-controls">
+    <div class="bg-seg" role="group" aria-label="Nivel de detalle">
+      <button type="button" class="bg-modo" data-modo="groups" aria-pressed="true">Grandes grupos</button>
+      <button type="button" class="bg-modo" data-modo="detail" aria-pressed="false">Actividades concretas</button>
+    </div>
+    <div class="bg-legend"><span><span class="bg-sq bg-sq-h"></span>Más tiempo los hombres</span><span><span class="bg-sq bg-sq-m"></span>Más tiempo las mujeres</span></div>
+  </div>
+  <div class="bg-chart dash-skeleton" data-draw="diverge" data-source="by_activity"></div>
+</section>
+
+<section class="bg-card" id="chores">
+  <h2 class="bg-h2">¿Quién hace cada tarea del hogar?</h2>
+  <p class="bg-p">La brecha viene sobre todo de cuántas personas hacen cada tarea: los hombres que la hacen le dedican casi lo mismo que las mujeres. % = personas que la hicieron en un día medio.</p>
+  <div class="bg-table-wrap">
+    <table class="bg-table">
+      <thead><tr>
+        <th>Tarea</th>
+        <th>Hombres que la hacen (%)</th>
+        <th>Mujeres que la hacen (%)</th>
+        <th>Min/día, hombres que la hacen</th>
+        <th>Min/día, mujeres que la hacen</th>
+      </tr></thead>
+      <tbody data-draw="tabla-tareas"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="bg-card" id="age">
+  <h2 class="bg-h2">La brecha a lo largo de la vida</h2>
+  <p class="bg-p">Ya de 16 a 24 años las mujeres dedican <b data-draw="num" data-source="by_age" data-field="gap" data-where="age=16-24&amp;indicator=household">—</b> minutos más al día al hogar, y la brecha sigue después de los 65: <b data-draw="num" data-source="by_age" data-field="gap" data-where="age=65 and over&amp;indicator=household">—</b> minutos. De 25 a 44, los años de crianza, las mujeres dedican <b data-draw="num" data-source="by_age" data-field="women" data-where="age=25-44&amp;indicator=childcare">—</b> minutos al día al cuidado de niños y los hombres <b data-draw="num" data-source="by_age" data-field="men" data-where="age=25-44&amp;indicator=childcare">—</b>.</p>
+  <h3 class="bg-p" style="margin-bottom:var(--cds-gap-sm)">Trabajo remunerado y del hogar por edad (minutos al día)</h3>
+  <div class="bg-legend" style="margin-bottom:var(--cds-gap-sm)"><span><span class="bg-sq bg-sq-h"></span>Hombres</span><span><span class="bg-sq bg-sq-m"></span>Mujeres</span><span>Tono oscuro: hogar y familia · Tono claro: trabajo remunerado</span></div>
+  <div class="bg-chart dash-skeleton" data-draw="apilado-edad" data-source="by_age"></div>
+  <div class="bg-controls" style="margin-top:var(--cds-gap-lg)">
+    <label class="bg-legend">Comparar por edad:
+      <select class="dash-select bg-sel" data-sel="edad" aria-label="Actividad a comparar por edad">
+        <option value="household">Hogar y familia</option>
+        <option value="paid_work">Trabajo remunerado</option>
+        <option value="total_work">Trabajo total</option>
+        <option value="free_time">Tiempo libre</option>
+        <option value="cooking">Cocinar</option>
+        <option value="upkeep">Mantenimiento del hogar</option>
+        <option value="laundry">Cuidado de ropa</option>
+        <option value="childcare">Cuidado de niños</option>
+        <option value="exercise">Ejercicio físico</option>
+        <option value="games">Juegos</option>
+        <option value="tv">Ver televisión</option>
+      </select>
+    </label>
+    <div class="bg-legend"><span><span class="bg-dot bg-dot-h"></span>Hombres</span><span><span class="bg-dot bg-dot-m"></span>Mujeres</span><span>Brecha: minutos de más, en el color de quien dedica más tiempo</span></div>
+  </div>
+  <div class="bg-chart dash-skeleton" data-draw="dumbbell-edad" data-source="by_age" style="min-height:180px"></div>
+</section>
+
+<section class="bg-card" id="household">
+  <h2 class="bg-h2">Qué cambia al vivir en pareja</h2>
+  <p class="bg-p">Sumando todas las edades, los hombres en pareja sin hijos parecen hacer menos trabajo remunerado que los que viven solos (<b data-draw="num" data-source="household_age" data-field="men" data-where="household_type=Couple without children&amp;age_group=All ages&amp;indicator=paid_work">—</b> frente a <b data-draw="num" data-source="household_age" data-field="men" data-where="household_type=Lives alone&amp;age_group=All ages&amp;indicator=paid_work">—</b> min al día), con una brecha mayor en el hogar (<b data-draw="num" data-source="household_age" data-field="gap" data-where="household_type=Couple without children&amp;age_group=All ages&amp;indicator=household">—</b> frente a <b data-draw="num" data-source="household_age" data-field="gap" data-where="household_type=Lives alone&amp;age_group=All ages&amp;indicator=household">—</b>). Es sobre todo la edad: el <b data-draw="num" data-source="household_age" data-field="pct_men_in_age" data-where="household_type=Couple without children&amp;age_group=65 and over&amp;indicator=household">—</b>% de ellos tiene 65 años o más, frente al <b data-draw="num" data-source="household_age" data-field="pct_men_in_age" data-where="household_type=Lives alone&amp;age_group=65 and over&amp;indicator=household">—</b>% de los que viven solos.</p>
+  <p class="bg-p">Dentro de un mismo grupo de edad la imagen cambia. De 25 a 44 años, los hombres en pareja sin hijos hacen <b data-draw="num" data-source="household_age" data-field="men" data-where="household_type=Couple without children&amp;age_group=25-44&amp;indicator=paid_work">—</b> min de trabajo remunerado al día, frente a <b data-draw="num" data-source="household_age" data-field="men" data-where="household_type=Lives alone&amp;age_group=25-44&amp;indicator=paid_work">—</b> los que viven solos. La brecha en el hogar es de <b data-draw="num" data-source="household_age" data-field="gap" data-where="household_type=Lives alone&amp;age_group=25-44&amp;indicator=household">—</b> min viviendo solo, <b data-draw="num" data-source="household_age" data-field="gap" data-where="household_type=Couple without children&amp;age_group=25-44&amp;indicator=household">—</b> en pareja sin hijos y <b data-draw="num" data-source="household_age" data-field="gap" data-where="household_type=Couple with children&amp;age_group=25-44&amp;indicator=household">—</b> en pareja con hijos.</p>
+  <div class="bg-controls">
+    <label class="bg-legend">Comparar por tipo de hogar:
+      <select class="dash-select bg-sel" data-sel="hogar" aria-label="Actividad a comparar por tipo de hogar">
+        <option value="household">Hogar y familia</option>
+        <option value="paid_work">Trabajo remunerado</option>
+        <option value="total_work">Trabajo total</option>
+        <option value="free_time">Tiempo libre</option>
+        <option value="cooking">Cocinar</option>
+        <option value="upkeep">Mantenimiento del hogar</option>
+        <option value="laundry">Cuidado de ropa</option>
+        <option value="childcare">Cuidado de niños</option>
+        <option value="exercise">Ejercicio físico</option>
+        <option value="tv">Ver televisión</option>
+      </select>
+    </label>
+    <label class="bg-legend">Edad:
+      <select class="dash-select bg-sel" data-sel="hogarEdad" aria-label="Grupo de edad para comparar por tipo de hogar">
+        <option value="All ages">Todas las edades</option>
+        <option value="25-44">25-44</option>
+        <option value="45-64">45-64</option>
+        <option value="65 and over">65 y más</option>
+      </select>
+    </label>
+    <div class="bg-legend"><span><span class="bg-sq bg-sq-h"></span>Hombres</span><span><span class="bg-sq bg-sq-m"></span>Mujeres</span></div>
+  </div>
+  <p class="bg-note" style="margin:0 0 var(--cds-gap-sm)">Barras: minutos al día más (o menos) que las personas del mismo sexo que viven solas. Brecha: minutos de más de quien dedica más, en su color.</p>
+  <div class="bg-chart dash-skeleton" data-draw="dumbbell-hogar" data-source="household_change" style="min-height:260px"></div>
+  <p class="bg-note">«Otro hogar» incluye, por ejemplo, a quienes viven con sus padres u otros familiares. Las cifras por edad salen de los <a href="https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&amp;cid=1254736176815&amp;idp=1254735976608&amp;menu=resultados&amp;secc=1254736194811" target="_blank" rel="noopener">microdatos del INE 2024-2025</a> (<a href="https://www.ine.es/ftp/microdatos/emptiem/datos_2425.zip" target="_blank" rel="noopener">datos_2425.zip</a>); para todas las edades coinciden con la tabla 83241 del INE. † = menos de 100 personas en la muestra. Son personas distintas, no las mismas antes y después de irse a vivir juntas.</p>
+</section>
+
+<section class="bg-card" id="regions">
+  <h2 class="bg-h2">Por comunidad autónoma</h2>
+  <p class="bg-p">Entre las 17 comunidades autónomas, la brecha en hogar y familia va de <b data-draw="ccaa-min-valor">—</b> minutos en <b data-draw="ccaa-min-nombre">—</b> a <b data-draw="ccaa-max-valor">—</b> en <b data-draw="ccaa-max-nombre">—</b>.</p>
+  <div class="bg-controls">
+    <label class="bg-legend">Comparar por comunidad:
+      <select class="dash-select bg-sel" data-sel="ccaa" aria-label="Actividad a comparar por comunidad autónoma">
+        <option value="household">Hogar y familia</option>
+        <option value="paid_work">Trabajo remunerado</option>
+        <option value="total_work">Trabajo total</option>
+        <option value="free_time">Tiempo libre</option>
+        <option value="sport">Deportes y aire libre</option>
+        <option value="media">Medios de comunicación</option>
+      </select>
+    </label>
+    <div class="bg-legend"><span><span class="bg-dot bg-dot-h"></span>Hombres</span><span><span class="bg-dot bg-dot-m"></span>Mujeres</span><span>Brecha: minutos de más, en el color de quien dedica más tiempo</span></div>
+  </div>
+  <div class="bg-chart dash-skeleton" data-draw="dumbbell-ccaa" data-source="by_region" style="min-height:560px"></div>
+  <p class="bg-note">* Muestras pequeñas: leer con cautela. No se incluyen en el texto de arriba.</p>
+</section>
+
+<details class="bg-details" id="notes">
+  <summary>Definiciones y fuente</summary>
+  <dl>
+    <dt>Minutos al día</dt><dd>Media entre todas las personas de 10 y más años, incluidas las que no hicieron la actividad ese día.</dd>
+    <dt>% que lo hace</dt><dd>Personas que hicieron la actividad en algún momento del día.</dd>
+    <dt>Minutos de quienes lo hacen</dt><dd>Tiempo medio diario solo de quienes hicieron la actividad (DMD en las tablas del INE).</dd>
+    <dt>Trabajo total</dt><dd>Trabajo remunerado más hogar y familia.</dd>
+    <dt>Tiempo libre</dt><dd>Vida social y diversión, deportes y aire libre, aficiones e informática, y medios de comunicación.</dd>
+    <dt>Fuente</dt><dd>Tablas del INE 83237 (sexo y edad), 83241 (tipo de hogar) y 83259 (comunidad autónoma).</dd>
+    <dt>Microdatos</dt><dd>El tipo de hogar por edad usa los microdatos 2024-2025 de la <a href="https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&amp;cid=1254736176815&amp;idp=1254735976608&amp;menu=resultados&amp;secc=1254736194811" target="_blank" rel="noopener">página de microdatos del INE</a> (<a href="https://www.ine.es/ftp/microdatos/emptiem/datos_2425.zip" target="_blank" rel="noopener">datos_2425.zip</a>), con cada diario ponderado por tipo de día (lunes a jueves 4/7; viernes, sábado y domingo 1/7 cada uno), lo que reproduce las tablas del INE.</dd>
+  </dl>
+</details>
+</div>
+
+<div class="bg-panel" id="panel-day" role="tabpanel" aria-labelledby="tab-day" hidden>
+<header>
+  <p class="bg-eyebrow">INE · Encuesta de Empleo del Tiempo 2024-2025</p>
+  <h1 class="bg-title">Un día en España, por edad</h1>
+  <p class="bg-lede">Cada barra es un día medio de 24 horas. De 10 a 15 años, el colegio y los deberes ocupan <b data-draw="hm" data-source="day_by_age" data-field="min" data-where="sex=All&amp;age=10-15&amp;code=2">—</b> al día. De 25 a 44, los estudios bajan a <b data-draw="hm" data-source="day_by_age" data-field="min" data-where="sex=All&amp;age=25-44&amp;code=2">—</b> y el trabajo remunerado ocupa <b data-draw="hm" data-source="day_by_age" data-field="min" data-where="sex=All&amp;age=25-44&amp;code=1">—</b>. Desde los 65, el trabajo remunerado casi desaparece (<b data-draw="hm" data-source="day_by_age" data-field="min" data-where="sex=All&amp;age=65 and over&amp;code=1">—</b>) y los medios, sobre todo la televisión, llenan <b data-draw="hm" data-source="day_by_age" data-field="min" data-where="sex=All&amp;age=65 and over&amp;code=8">—</b>, el triple que de 10 a 15 años. El sueño apenas cambia: de <b data-draw="hm" data-source="day_by_age" data-field="min" data-where="sex=All&amp;age=45-64&amp;code=01">—</b> a los 45-64 años a <b data-draw="hm" data-source="day_by_age" data-field="min" data-where="sex=All&amp;age=10-15&amp;code=01">—</b> a los 10-15.</p>
+  <p class="bg-note">Media de todas las personas de cada grupo de edad, hayan hecho o no la actividad. Fuente: INE, tabla 83237.</p>
+</header>
+
+<section class="bg-card" id="day-chart">
+  <h2 class="bg-h2">Cómo se reparten las 24 horas en cada edad</h2>
+  <p class="bg-p">Horas al día por grupo de actividad, con el sueño aparte. Haz clic en la leyenda o en un tramo para resaltar una actividad.</p>
+  <div class="bg-controls">
+    <div class="bg-seg" role="group" aria-label="Población">
+      <button type="button" class="bg-daysex" data-sex="All" aria-pressed="true">Todos</button>
+      <button type="button" class="bg-daysex" data-sex="Women" aria-pressed="false">Mujeres</button>
+      <button type="button" class="bg-daysex" data-sex="Men" aria-pressed="false">Hombres</button>
+    </div>
+  </div>
+  <div class="bg-legend bg-legend-acts" data-draw="day-legend"></div>
+  <div class="bg-chart dash-skeleton" data-draw="day-stack" data-source="day_by_age" style="min-height:300px"></div>
+  <p class="bg-note">El trabajo remunerado no se mide de 10 a 15 años. Las barras pueden desviarse un minuto o dos de 24 h porque el INE redondea cada grupo. Comidas y cuidado personal: comer, higiene y otros cuidados personales.</p>
+  <details class="bg-details" style="margin-top:var(--cds-gap-md)">
+    <summary style="font-size:14px">Ver como tabla (horas y minutos al día)</summary>
+    <div class="bg-table-wrap" style="margin-top:var(--cds-gap-sm)"><table class="bg-table" data-draw="day-table"></table></div>
+  </details>
+</section>
+</div>
+
+<div class="bg-panel" id="panel-clock" role="tabpanel" aria-labelledby="tab-clock" hidden>
+<header>
+  <p class="bg-eyebrow">INE · Encuesta de Empleo del Tiempo 2024-2025 · microdatos</p>
+  <h1 class="bg-title">¿Qué está haciendo España ahora?</h1>
+  <p class="bg-lede">Mueve el reloj a lo largo de un día medio. La mitad de la población de 10 y más años duerme hasta poco antes de las 08:00. A las 11:50 trabaja el <b data-draw="num" data-source="clock" data-field="g1" data-where="sex=All&amp;age=All ages&amp;time=11:50">—</b>%, el máximo del trabajo remunerado. La comida llega a su máximo a las 14:40 (<b data-draw="num" data-source="clock" data-field="g0r" data-where="sex=All&amp;age=All ages&amp;time=14:40">—</b>% comiendo o en cuidado personal) y la televisión a las 22:20 (<b data-draw="num" data-source="clock" data-field="g8" data-where="sex=All&amp;age=All ages&amp;time=22:20">—</b>%). A las 23:30 duerme el <b data-draw="num" data-source="clock" data-field="g01" data-where="sex=All&amp;age=All ages&amp;time=23:30">—</b>%.</p>
+</header>
+
+<section class="bg-card" id="clock-chart">
+  <div class="bg-controls">
+    <label class="bg-p" style="margin:0">Edad <select class="dash-select bg-clkage" aria-label="Grupo de edad">
+      <option value="All ages" selected>Todos, 10 y más</option><option value="10-15">10-15</option><option value="16-24">16-24</option><option value="25-44">25-44</option><option value="45-64">45-64</option><option value="65 and over">65 y más</option>
+    </select></label>
+    <div class="bg-seg" role="group" aria-label="Población"><button type="button" class="bg-clksex" data-v="All" aria-pressed="true">Todos</button><button type="button" class="bg-clksex" data-v="Women" aria-pressed="false">Mujeres</button><button type="button" class="bg-clksex" data-v="Men" aria-pressed="false">Hombres</button></div>
+  </div>
+  <div class="bg-clk-sticky">
+  <div class="bg-clk-head">
+    <button type="button" class="bg-clk-play" aria-pressed="false" data-state="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M4 2.5v11l9-5.5z"/><path class="i-pause" d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg><span>Reproducir</span></button>
+    <div class="bg-clk-clock"><span class="bg-clk-time">19:00</span><span class="bg-clk-who">Todos de 10 y más años</span></div>
+  </div>
+  <input type="range" class="bg-clk-range" min="1" max="144" step="1" value="91" aria-label="Hora del día" aria-valuetext="19:00">
+  </div>
+  <div class="bg-clk-jumps" role="group" aria-label="Ir a un momento">
+    <button type="button" class="bg-clk-jump" data-slot="25">08:00 · despertar</button>
+    <button type="button" class="bg-clk-jump" data-slot="48">11:50 · trabajo</button>
+    <button type="button" class="bg-clk-jump" data-slot="65">14:40 · comida</button>
+    <button type="button" class="bg-clk-jump" data-slot="85">18:00 · hora punta</button>
+    <button type="button" class="bg-clk-jump" data-slot="111">22:20 · televisión</button>
+    <button type="button" class="bg-clk-jump" data-slot="118">23:30 · a dormir</button>
+  </div>
+  <div class="bg-clock">
+    <div class="bg-clk-list dash-skeleton" role="list" aria-label="% de personas en cada actividad a la hora elegida" data-draw="clock-list" data-source="clock"></div>
+    <div class="bg-chart dash-skeleton" data-draw="clock-stream" data-source="clock"></div>
+  </div>
+  <p class="bg-visually-hidden" id="clock-live" aria-live="polite"></p>
+  <p class="bg-note">Cenar viendo la tele cuenta como lo que la persona anotó como actividad principal. Comidas y cuidado personal incluye asearse y vestirse; TV y otros medios incluye streaming, vídeo por internet, radio y lectura. El gráfico está suavizado en 50 minutos, porque la gente suele anotar en horas en punto; la lista da los valores exactos de cada franja de diez minutos.</p>
+</section>
+
+<details class="bg-details">
+  <summary>Cómo se mide</summary>
+  <dl>
+    <dt>Diario</dt><dd>Cada persona anota un día en 144 franjas de diez minutos (de 04:00 a 04:00), con la actividad principal de cada una. Los porcentajes son las personas cuya actividad principal en esa franja está en el grupo: los diez grandes grupos del INE, con el sueño aparte.</dd>
+    <dt>Ponderación</dt><dd>Por el factor de la persona (FACTORF) y el tipo de día (lunes a jueves 4/7; viernes, sábado y domingo 1/7 cada uno), lo que da un día medio de la semana. Muestra: unos 34.000 diarios.</dd>
+    <dt>Fuente</dt><dd>Microdatos del INE 2024-2025 (<a href="https://www.ine.es/ftp/microdatos/emptiem/datos_2425.zip" target="_blank" rel="noopener">datos_2425.zip</a>); scripts/microdatos_reloj.py genera data/reloj_2425.json a partir de ellos.</dd>
+  </dl>
+</details>
+</div>
+
+<div class="bg-panel" id="panel-social" role="tabpanel" aria-labelledby="tab-social" hidden>
+<header>
+  <p class="bg-eyebrow">INE · Encuesta de Empleo del Tiempo 2024-2025 · microdatos</p>
+  <h1 class="bg-title">Redes sociales: cosa de jóvenes</h1>
+  <p class="bg-lede">De 16 a 24 años, el <b data-draw="num" data-source="social_age" data-field="pct_users" data-where="sex=All&amp;age=16-24">—</b>% usa redes sociales en un día medio, durante <b data-draw="hm" data-source="social_age" data-field="users_min" data-where="sex=All&amp;age=16-24">—</b> entre quienes las usan. De media entre todos los de esa edad son <b data-draw="hm" data-source="social_age" data-field="social_any" data-where="sex=All&amp;age=16-24">—</b> al día: más que la televisión (<b data-draw="hm" data-source="social_age" data-field="tv" data-where="sex=All&amp;age=16-24">—</b>) y casi tanto como el streaming (<b data-draw="hm" data-source="social_age" data-field="streaming" data-where="sex=All&amp;age=16-24">—</b>). El uso cae rápido con la edad: desde los 65 solo las usa el <b data-draw="num" data-source="social_age" data-field="pct_users" data-where="sex=All&amp;age=65 and over">—</b>%, y la televisión ocupa <b data-draw="hm" data-source="social_age" data-field="tv" data-where="sex=All&amp;age=65 and over">—</b>.</p>
+  <p class="bg-note">En esta encuesta las redes sociales son una actividad propia (código 516, dentro de «Vida social»), separada de la televisión, el streaming y el vídeo por internet. Calculado con los microdatos 2024-2025.</p>
+</header>
+
+<section class="bg-kpis" id="social-kpis">
+  <div class="bg-card"><p class="bg-kpi-label">Las usa en un día medio, 16-24 años</p><div class="bg-kpi-row"><span class="bg-kpi-num" data-draw="num" data-source="social_age" data-field="pct_users" data-where="sex=All&amp;age=16-24">—</span><span class="bg-unit">%</span></div><p class="bg-gap">Todas las edades: <b data-draw="num" data-source="social_age" data-field="pct_users" data-where="sex=All&amp;age=All ages">—</b>%</p></div>
+  <div class="bg-card"><p class="bg-kpi-label">Tiempo de quienes las usan, 16-24</p><div class="bg-kpi-row"><span class="bg-kpi-num" data-draw="hm" data-source="social_age" data-field="users_min" data-where="sex=All&amp;age=16-24">—</span></div><p class="bg-gap">Todas las edades: <b data-draw="hm" data-source="social_age" data-field="users_min" data-where="sex=All&amp;age=All ages">—</b></p></div>
+  <div class="bg-card"><p class="bg-kpi-label">Media de todos los de 16-24</p><div class="bg-kpi-row"><span class="bg-kpi-num" data-draw="hm" data-source="social_age" data-field="social_any" data-where="sex=All&amp;age=16-24">—</span></div><p class="bg-gap">Todas las edades: <b data-draw="hm" data-source="social_age" data-field="social_any" data-where="sex=All&amp;age=All ages">—</b> al día</p></div>
+  <div class="bg-card"><p class="bg-kpi-label">Tiempo con un dispositivo digital, 16-24</p><div class="bg-kpi-row"><span class="bg-kpi-num" data-draw="hm" data-source="social_age" data-field="device" data-where="sex=All&amp;age=16-24">—</span></div><p class="bg-gap">Todas las edades: <b data-draw="hm" data-source="social_age" data-field="device" data-where="sex=All&amp;age=All ages">—</b> al día, para cualquier actividad</p></div>
+</section>
+
+<section class="bg-card" id="social-age-chart">
+  <h2 class="bg-h2">Redes sociales por edad</h2>
+  <p class="bg-p">Minutos al día, de media en cada grupo de edad. Oscuro: redes como actividad principal; claro: mientras se hace otra cosa, como ver la tele, comer o estar en clase. A la derecha: % que las usó ese día.</p>
+  <div class="bg-controls">
+    <div class="bg-seg" role="group" aria-label="Población"><button type="button" class="bg-smsex" data-v="All" aria-pressed="true">Todos</button><button type="button" class="bg-smsex" data-v="Women" aria-pressed="false">Mujeres</button><button type="button" class="bg-smsex" data-v="Men" aria-pressed="false">Hombres</button></div>
+    <div class="bg-legend"><span><span class="bg-sq" style="background:var(--sm-main)"></span>Actividad principal</span><span><span class="bg-sq" style="background:var(--sm-sec)"></span>Mientras se hace otra cosa</span></div>
+  </div>
+  <div class="bg-chart dash-skeleton" data-draw="social-bars" data-source="social_age"></div>
+</section>
+
+<div class="bg-two">
+<section class="bg-card" id="social-screens-chart">
+  <h2 class="bg-h2">Redes sociales y otras pantallas</h2>
+  <p class="bg-p">Minutos al día como actividad principal, de media entre todos; las redes incluyen también el tiempo como actividad secundaria. Televisión, streaming y vídeo por internet forman el grupo «Ver televisión» del INE.</p>
+  <div class="bg-chart dash-skeleton" data-draw="social-screens" data-source="social_age" style="min-height:300px"></div>
+</section>
+<section class="bg-card" id="social-alongside-chart">
+  <h2 class="bg-h2">Qué se hace mientras se usan las redes</h2>
+  <p class="bg-p">Actividad principal en ese momento, como % del tiempo en redes como actividad secundaria.</p>
+  <div class="bg-controls"><label class="bg-legend">Edad: <select class="dash-select bg-smalongage" aria-label="Grupo de edad para lo que se hace mientras se usan las redes"><option value="All ages">Todas las edades</option><option value="10-15">10-15</option><option value="16-24" selected>16-24</option><option value="25-44">25-44</option><option value="45-64">45-64</option><option value="65 and over">65 y más</option></select></label></div>
+  <div class="bg-chart dash-skeleton" data-draw="social-alongside" data-source="social_alongside"></div>
+</section>
+</div>
+
+<section class="bg-card" id="social-slot-chart">
+  <h2 class="bg-h2">A qué hora</h2>
+  <p class="bg-p">% de personas en redes sociales (actividad principal o secundaria) en cada momento, de 04:00 a 04:00. Línea discontinua: todos, todas las edades.</p>
+  <div class="bg-controls">
+    <label class="bg-legend">Edad: <select class="dash-select bg-smslotage" aria-label="Grupo de edad para las redes a lo largo del día"><option value="All ages">Todas las edades</option><option value="10-15">10-15</option><option value="16-24" selected>16-24</option><option value="25-44">25-44</option><option value="45-64">45-64</option><option value="65 and over">65 y más</option></select></label>
+    <div class="bg-seg" role="group" aria-label="Población"><button type="button" class="bg-smslotsex" data-v="All" aria-pressed="true">Todos</button><button type="button" class="bg-smslotsex" data-v="Women" aria-pressed="false">Mujeres</button><button type="button" class="bg-smslotsex" data-v="Men" aria-pressed="false">Hombres</button></div>
+  </div>
+  <div class="bg-chart dash-skeleton" data-draw="social-slot" data-source="social_slot" style="min-height:260px"></div>
+  <p class="bg-note">Suavizado con una media móvil de 30 minutos.</p>
+</section>
+
+<details class="bg-details">
+  <summary>Cómo se mide</summary>
+  <dl>
+    <dt>Diario</dt><dd>Cada persona anota un día en franjas de diez minutos: actividad principal, actividad secundaria y si usó un dispositivo digital. Las redes sociales son el código 516, «Tiempo dedicado a redes sociales».</dd>
+    <dt>Por qué las cifras pueden parecer bajas</dt><dd>Los diarios no recogen los vistazos rápidos al móvil, así que los estudios que miden el uso del teléfono suelen dar más. La pregunta del dispositivo digital cubre cualquier uso de móvil, tableta u ordenador, también para trabajar o estudiar: una medida más amplia del tiempo de pantalla.</dd>
+    <dt>Ponderación</dt><dd>Por el factor de la persona (FACTORF) y el tipo de día (lunes a jueves 4/7; viernes, sábado y domingo 1/7 cada uno), lo que reproduce las tablas del INE. Muestra: unos 34.000 diarios, 3.300 de ellos de 16 a 24 años.</dd>
+    <dt>Fuente</dt><dd>Microdatos del INE 2024-2025 (<a href="https://www.ine.es/ftp/microdatos/emptiem/datos_2425.zip" target="_blank" rel="noopener">datos_2425.zip</a>); scripts/microdatos_redes.py genera data/redes_2425.json a partir de ellos.</dd>
+  </dl>
+</details>
+</div>
+
+<div class="bg-panel" id="panel-life" role="tabpanel" aria-labelledby="tab-life" hidden>
+<header>
+  <p class="bg-eyebrow">INE · Encuesta de Empleo del Tiempo 2024-2025</p>
+  <h1 class="bg-title">El ciclo de vida, actividad a actividad</h1>
+  <p class="bg-lede">El sueño baja en la edad laboral, de <b data-draw="hm" data-source="sub_age" data-field="min" data-where="sex=All&amp;age=10-15&amp;code=01">—</b> a los 10-15 años a <b data-draw="hm" data-source="sub_age" data-field="min" data-where="sex=All&amp;age=45-64&amp;code=01">—</b> a los 45-64, y vuelve a <b data-draw="hm" data-source="sub_age" data-field="min" data-where="sex=All&amp;age=65 and over&amp;code=01">—</b> desde los 65. La televisión sube en cada grupo de edad, de <b data-draw="hm" data-source="sub_age" data-field="min" data-where="sex=All&amp;age=16-24&amp;code=82">—</b> a los 16-24 a <b data-draw="hm" data-source="sub_age" data-field="min" data-where="sex=All&amp;age=65 and over&amp;code=82">—</b> desde los 65. El cuidado de niños se concentra de 25 a 44 (<b data-draw="hm" data-source="sub_age" data-field="min" data-where="sex=All&amp;age=25-44&amp;code=38">—</b>), los juegos son cosa de la infancia (<b data-draw="hm" data-source="sub_age" data-field="min" data-where="sex=All&amp;age=10-15&amp;code=73">—</b> a los 10-15), la vida social alcanza su máximo de 16 a 24 (<b data-draw="hm" data-source="sub_age" data-field="min" data-where="sex=All&amp;age=16-24&amp;code=51">—</b>) y el ejercicio es mayor desde los 65 (<b data-draw="hm" data-source="sub_age" data-field="min" data-where="sex=All&amp;age=65 and over&amp;code=61">—</b>).</p>
+  <p class="bg-note">Media de todas las personas de cada grupo de edad, hayan hecho o no la actividad. Fuente: INE, tabla 83237.</p>
+</header>
+<section class="bg-card" id="life-chart">
+  <h2 class="bg-h2">Seis actividades en cinco grupos de edad</h2>
+  <p class="bg-p">Cada panel tiene su propia escala: compara formas, no alturas.</p>
+  <div class="bg-controls">
+    <div class="bg-seg" role="group" aria-label="Líneas"><button type="button" class="bg-life" data-v="All" aria-pressed="true">Todos</button><button type="button" class="bg-life" data-v="sex" aria-pressed="false">Mujeres y hombres</button></div>
+    <div class="bg-legend"><span><span class="bg-dot bg-dot-m"></span>Mujeres</span><span><span class="bg-dot bg-dot-h"></span>Hombres</span><span>(con «Mujeres y hombres» seleccionado)</span></div>
+  </div>
+  <div class="bg-chart bg-multiples dash-skeleton" data-draw="life-multiples" data-source="sub_age"></div>
+</section>
+</div>
+
+<div class="bg-panel" id="panel-week" role="tabpanel" aria-labelledby="tab-week" hidden>
+<header>
+  <p class="bg-eyebrow">INE · Encuesta de Empleo del Tiempo 2024-2025</p>
+  <h1 class="bg-title">Entre semana y fin de semana</h1>
+  <p class="bg-lede">El trabajo remunerado baja de <b data-draw="hm" data-source="daytype" data-field="min" data-where="day=Mon-Thu&amp;age=All ages&amp;code=1">—</b> al día de lunes a jueves a <b data-draw="hm" data-source="daytype" data-field="min" data-where="day=Sunday&amp;age=All ages&amp;code=1">—</b> el domingo. Gran parte de ese tiempo va al sueño (<b data-draw="hm" data-source="daytype" data-field="min" data-where="day=Mon-Thu&amp;age=All ages&amp;code=01">—</b> entre semana, <b data-draw="hm" data-source="daytype" data-field="min" data-where="day=Sunday&amp;age=All ages&amp;code=01">—</b> el domingo) y a la vida social, que se duplica con creces el sábado (<b data-draw="hm" data-source="daytype" data-field="min" data-where="day=Mon-Thu&amp;age=All ages&amp;code=51">—</b> frente a <b data-draw="hm" data-source="daytype" data-field="min" data-where="day=Saturday&amp;age=All ages&amp;code=51">—</b>). La televisión llega a su máximo el domingo (<b data-draw="hm" data-source="daytype" data-field="min" data-where="day=Sunday&amp;age=All ages&amp;code=82">—</b>).</p>
+  <p class="bg-note">Media de todas las personas, hayan hecho o no la actividad. Fuente: INE, tabla 83239 (por tipo de día y edad; sin desglose por sexo).</p>
+</header>
+<section class="bg-card" id="week-chart">
+  <h2 class="bg-h2">Cómo cambian las actividades el fin de semana</h2>
+  <p class="bg-p">Cambio respecto al nivel de lunes a jueves (punto gris en cero), para que actividades largas como dormir no aplasten al resto; «Minutos al día» muestra valores absolutos. Ordenado por el cambio del domingo, las que más suben arriba. El viernes aparece al pasar el ratón.</p>
+  <div class="bg-controls">
+    <div class="bg-seg" role="group" aria-label="Valores"><button type="button" class="bg-wkval" data-v="change" aria-pressed="true">Cambio vs lun.–jue.</button><button type="button" class="bg-wkval" data-v="abs" aria-pressed="false">Minutos al día</button></div>
+    <div class="bg-seg" role="group" aria-label="Nivel de detalle"><button type="button" class="bg-wkmode" data-v="groups" aria-pressed="true">Grandes grupos</button><button type="button" class="bg-wkmode" data-v="detail" aria-pressed="false">Actividades concretas</button></div>
+    <label class="bg-legend">Edad: <select class="dash-select bg-wkage" aria-label="Grupo de edad para entre semana y fin de semana"><option value="All ages">Todas las edades</option><option value="10-15">10-15</option><option value="16-24">16-24</option><option value="25-44">25-44</option><option value="45-64">45-64</option><option value="65 and over">65 y más</option></select></label>
+    <div class="bg-legend"><span><span class="bg-dot" style="background:var(--wk-mon)"></span>Lunes a jueves</span><span><span class="bg-dot" style="background:var(--wk-sat)"></span>Sábado</span><span><span class="bg-dot" style="background:var(--wk-sun)"></span>Domingo</span></div>
+  </div>
+  <div class="bg-chart dash-skeleton" data-draw="week-dots" data-source="daytype"></div>
+  <p class="bg-note">«Actividades concretas» omite las que cambian menos de 5 minutos.</p>
+</section>
+</div>
+
+<div class="bg-panel" id="panel-intensity" role="tabpanel" aria-labelledby="tab-intensity" hidden>
+<header>
+  <p class="bg-eyebrow">INE · Encuesta de Empleo del Tiempo 2024-2025</p>
+  <h1 class="bg-title">Comunes y cortas, o raras e intensas</h1>
+  <p class="bg-lede">Algunas actividades son comunes y cortas: el <b data-draw="num" data-source="sub_age" data-field="pct" data-where="sex=All&amp;age=All ages&amp;code=31">—</b>% cocina en un día medio, durante <b data-draw="hm" data-source="sub_age" data-field="dmd" data-where="sex=All&amp;age=All ages&amp;code=31">—</b>. Otras son raras pero largas: solo el <b data-draw="num" data-source="sub_age" data-field="pct" data-where="sex=All&amp;age=All ages&amp;code=11">—</b>% hace trabajo remunerado en un día cualquiera (contando fines de semana y personas sin empleo), durante <b data-draw="hm" data-source="sub_age" data-field="dmd" data-where="sex=All&amp;age=All ages&amp;code=11">—</b>. El cuidado de niños es parecido: el <b data-draw="num" data-source="sub_age" data-field="pct" data-where="sex=All&amp;age=All ages&amp;code=38">—</b>%, <b data-draw="hm" data-source="sub_age" data-field="dmd" data-where="sex=All&amp;age=All ages&amp;code=38">—</b> cada uno.</p>
+  <p class="bg-note">Fuente: INE, tabla 83237. Tiempo de quienes lo hacen = duración media diaria del INE (DMD).</p>
+</header>
+<section class="bg-card" id="intensity-chart">
+  <h2 class="bg-h2">Cuánta gente hace cada actividad, y durante cuánto tiempo</h2>
+  <p class="bg-p">Cada burbuja es una de 39 actividades. Horizontal: % que la hace en un día medio. Vertical: tiempo de quienes la hacen. Área: media entre todos. Líneas discontinuas: medianas.</p>
+  <div class="bg-controls">
+    <div class="bg-seg" role="group" aria-label="Población"><button type="button" class="bg-scsex" data-v="All" aria-pressed="true">Todos</button><button type="button" class="bg-scsex" data-v="Women" aria-pressed="false">Mujeres</button><button type="button" class="bg-scsex" data-v="Men" aria-pressed="false">Hombres</button></div>
+    <label class="bg-legend">Edad: <select class="dash-select bg-scage" aria-label="Grupo de edad para el gráfico de burbujas"><option value="All ages">Todas las edades</option><option value="10-15">10-15</option><option value="16-24">16-24</option><option value="25-44">25-44</option><option value="45-64">45-64</option><option value="65 and over">65 y más</option></select></label>
+  </div>
+  <div class="bg-legend" data-draw="scatter-legend" style="gap:2px 4px;margin-bottom:var(--cds-gap-md)"></div>
+  <div class="bg-chart dash-skeleton" data-draw="scatter" data-source="sub_age" style="min-height:420px"></div>
+  <p class="bg-note">Los colores siguen los grupos de «Un día en España»; haz clic en la leyenda para resaltar uno. Pasa el ratón por las burbujas sin etiqueta.</p>
+</section>
+</div>
+
+<div class="bg-panel" id="panel-heatmap" role="tabpanel" aria-labelledby="tab-heatmap" hidden>
+<header>
+  <p class="bg-eyebrow">INE · Encuesta de Empleo del Tiempo 2024-2025</p>
+  <h1 class="bg-title">Todas las actividades por edad</h1>
+  <p class="bg-lede">Las 39 actividades a la vez. Por defecto cada fila tiene su propia escala de color, así que la celda más oscura marca la edad en la que esa actividad llega a su máximo. Cambia a «Una escala» para comparar actividades entre sí.</p>
+  <p class="bg-note">Fuente: INE, tabla 83237.</p>
+</header>
+<section class="bg-card" id="heatmap-chart">
+  <div class="bg-controls">
+    <label class="bg-legend">Mostrar: <select class="dash-select bg-hmmetric" aria-label="Medida del mapa de calor"><option value="min">Minutos al día (todos)</option><option value="pct">% que lo hace</option><option value="dmd">Minutos de quienes lo hacen</option></select></label>
+    <div class="bg-seg" role="group" aria-label="Escala de color"><button type="button" class="bg-hmscale" data-v="row" aria-pressed="true">Cada fila</button><button type="button" class="bg-hmscale" data-v="shared" aria-pressed="false">Una escala</button></div>
+    <div class="bg-seg" role="group" aria-label="Población"><button type="button" class="bg-hmsex" data-v="All" aria-pressed="true">Todos</button><button type="button" class="bg-hmsex" data-v="Women" aria-pressed="false">Mujeres</button><button type="button" class="bg-hmsex" data-v="Men" aria-pressed="false">Hombres</button></div>
+  </div>
+  <div class="bg-legend" data-draw="heat-legend" style="margin-bottom:var(--cds-gap-sm)"></div>
+  <div class="bg-chart dash-skeleton" data-draw="heatmap" data-source="sub_age" style="min-height:900px"></div>
+  <p class="bg-note">Con «Cada fila», las filas de menos de 5 minutos aparecen atenuadas, porque su propia escala exageraría diferencias mínimas. «Una escala» es de raíz cuadrada, para que las actividades pequeñas se vean junto al sueño. El trabajo remunerado no se mide de 10 a 15 años (—).</p>
+</section>
+</div>
+
+<footer class="bg-footer">
+  <p>Datos: <a href="https://www.ine.es/" target="_blank" rel="noopener">INE</a>, Encuesta de Empleo del Tiempo 2024-2025. Las tablas, los extractos de microdatos y los scripts que los generan están en el repositorio de esta web.</p>
+</footer>
+
+</div>
+</main>
+<script>window.BG_ROOT = "../";</script>
+<script src="../js/d3.v7.min.js"></script>
+<script src="../js/i18n.js?v=18"></script>
+<script src="../js/dash.js?v=18"></script>
+<script src="../js/page.js?v=18"></script>
+<script src="../js/more.js?v=18"></script>
+</body>
+</html>

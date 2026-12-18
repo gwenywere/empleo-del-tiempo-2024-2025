@@ -174,3 +174,9 @@ a:hover{text-decoration-color:currentColor}
 }
 .bg-ico{width:16px;height:16px;flex:none;fill:none;stroke:var(--color-fg-muted);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .bg-clk-name>span{overflow:hidden;text-overflow:ellipsis}
+.bg-langbar{display:flex;justify-content:flex-end;gap:2px;font-family:var(--f-mono);font-size:12px;letter-spacing:0.06em;margin-bottom:-8px}
+.bg-langbar>*{padding:4px 8px;border-radius:6px}
+.bg-langbar span{color:var(--color-fg);font-weight:600}
+.bg-langbar a{color:var(--color-fg-muted);text-decoration:none}
+.bg-langbar a:hover{color:var(--color-fg);background:var(--color-panel)}
+.bg-langbar a:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
