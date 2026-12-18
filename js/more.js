@@ -420,6 +420,151 @@ dash.draw('social-alongside', (el) => {
   g.append('text').attr('x', (d) => x(d.share) + 6).attr('y', rowH / 2).attr('dy', '0.35em').attr('class', 'bg-strong').style('font-weight', 600).text((d) => d.share + '%');
 });
 
+// ---------- 6. Hour by hour (microdata) ----------
+// Same 11 groups and colours as "A day in Spain"; the stack keeps that tab's order (sleep at the bottom),
+// so the adjacent colour pairs are the ones already checked there.
+BG.CLOCK = {
+  names: { '01': 'Sleep', '0r': 'Meals and personal care', '1': 'Paid work', '2': 'Study', '3': 'Household and family', '4': 'Volunteering and meetings', '5': 'Social life and entertainment', '6': 'Sports and outdoors', '7': 'Hobbies and computing', '8': 'TV and other media', '9': 'Travel' },
+  stack: ['01', '0r', '8', '7', '6', '5', '4', '9', '3', '1', '2'],
+  short: { '01': 'Sleep', '0r': 'Meals and care', '1': 'Paid work', '2': 'Study', '3': 'Household', '4': 'Volunteering', '5': 'Social life', '6': 'Sports', '7': 'Hobbies', '8': 'TV and media', '9': 'Travel' },
+  slot: 91, age: 'All ages', sex: 'All', timer: null, rowH: 38
+};
+dash.calc('clock', { title: '% of people doing each group of activities (main activity), every ten minutes from 04:00', inputs: ['reloj'], fn: (r) => r });
+BG.clockTime = (s) => { const t = (4 * 60 + (s - 1) * 10) % 1440; return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
+BG.clockPct = (v) => v > 0 && v < 0.5 ? '<1%' : Math.round(v) + '%';
+BG.clockData = (el) => {
+  const rows = BG.ready(el, 'clock'); if (!rows) return null;
+  return rows.filter((r) => r.age === BG.CLOCK.age && r.sex === BG.CLOCK.sex).sort((a, b) => a.slot - b.slot);
+};
+BG.clockWho = () => {
+  const { age, sex } = BG.CLOCK;
+  const who = sex === 'All' ? 'Everyone' : sex;
+  return who + (age === 'All ages' ? ' aged 10 and over' : age === '65 and over' ? ' aged 65 and over' : ' aged ' + age);
+};
+BG.clockSet = (slot, announce) => {
+  const C = BG.CLOCK; C.slot = Math.max(1, Math.min(144, slot));
+  const t = BG.clockTime(C.slot);
+  document.querySelectorAll('.bg-clk-time').forEach((e) => { e.textContent = t; });
+  document.querySelectorAll('.bg-clk-range').forEach((r) => { r.value = C.slot; r.setAttribute('aria-valuetext', t); });
+  document.querySelectorAll('[data-draw="clock-list"], [data-draw="clock-stream"]').forEach((e) => e._update && e._update(C.slot));
+  if (announce) {
+    const d = (dash.data('clock').data || []).find((r) => r.age === C.age && r.sex === C.sex && r.slot === C.slot);
+    const live = document.getElementById('clock-live');
+    if (d && live) live.textContent = 'At ' + t + ': ' + C.stack.slice().sort((a, b) => d['g' + b] - d['g' + a]).slice(0, 4).map((g) => C.names[g] + ' ' + BG.clockPct(d['g' + g])).join(', ') + '.';
+  }
+};
+BG.clockPlay = (on) => {
+  const C = BG.CLOCK, btn = document.querySelector('.bg-clk-play');
+  clearInterval(C.timer); C.timer = null;
+  if (on) {
+    if (C.slot >= 144) BG.clockSet(1);
+    C.timer = setInterval(() => {
+      if (document.getElementById('panel-clock').hidden || C.slot >= 144) { BG.clockPlay(false); return; }
+      BG.clockSet(C.slot + 1);
+    }, 180);
+  }
+  if (btn) { btn.setAttribute('aria-pressed', String(on)); btn.querySelector('span').textContent = on ? 'Pause' : 'Play'; btn.dataset.state = on ? 'pause' : 'play'; }
+  if (!on) BG.clockSet(C.slot, true);
+};
+document.querySelector('.bg-clk-play')?.addEventListener('click', () => BG.clockPlay(!BG.CLOCK.timer));
+document.querySelectorAll('.bg-clk-range').forEach((r) => {
+  r.addEventListener('input', () => { if (BG.CLOCK.timer) BG.clockPlay(false); BG.clockSet(+r.value); });
+  r.addEventListener('change', () => BG.clockSet(+r.value, true));
+});
+document.querySelectorAll('.bg-clk-jump').forEach((b) => b.addEventListener('click', () => { BG.clockPlay(false); BG.clockSet(+b.dataset.slot, true); }));
+const clockRedraw = () => { document.querySelectorAll('.bg-clk-who').forEach((e) => { e.textContent = BG.clockWho(); }); dash.draw('clock-list'); dash.draw('clock-stream'); BG.clockSet(BG.CLOCK.slot, true); };
+document.querySelectorAll('.bg-clkage').forEach((s) => s.addEventListener('change', () => { BG.CLOCK.age = s.value; clockRedraw(); }));
+document.querySelectorAll('.bg-clksex').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('.bg-clksex').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+  BG.CLOCK.sex = b.dataset.v; clockRedraw();
+}));
+
+// Ranked list: one row per group, re-ordered (with a slide) as the clock moves.
+dash.draw('clock-list', (el) => {
+  const rows = BG.clockData(el); if (!rows) return;
+  const C = BG.CLOCK;
+  el.replaceChildren(); el.style.height = C.stack.length * C.rowH + 'px';
+  const items = {};
+  for (const g of C.stack) {
+    const r = document.createElement('div'); r.className = 'bg-clk-row'; r.setAttribute('role', 'listitem');
+    const name = document.createElement('span'); name.className = 'bg-clk-name'; name.textContent = C.names[g];
+    const val = document.createElement('span'); val.className = 'bg-clk-val';
+    const track = document.createElement('span'); track.className = 'bg-clk-track';
+    const bar = document.createElement('span'); bar.className = 'bg-clk-bar'; bar.style.background = BG.DAY.fill[g];
+    track.append(bar); r.append(name, val, track); el.append(r);
+    items[g] = { r, val, bar };
+  }
+  el._update = (slot) => {
+    const d = rows[slot - 1]; if (!d) return;
+    C.stack.slice().sort((a, b) => d['g' + b] - d['g' + a]).forEach((g, i) => {
+      const it = items[g], v = d['g' + g];
+      it.r.style.transform = `translateY(${i * C.rowH}px)`;
+      it.bar.style.width = v > 0 ? `max(${v}%, 3px)` : '0';
+      it.val.textContent = BG.clockPct(v);
+    });
+  };
+  el._update(C.slot);
+});
+
+// The whole day as a 100% stacked area, with a cursor that can be dragged.
+dash.draw('clock-stream', (el) => {
+  const rows = BG.clockData(el); if (!rows) return;
+  const C = BG.CLOCK;
+  el.replaceChildren();
+  const W = Math.max(300, el.clientWidth), H = window.matchMedia('(min-width: 900px)').matches ? C.stack.length * C.rowH : 250;
+  const m = { t: 26, r: 10, b: 24, l: 38 };
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Share of people doing each group of activities through the day, from 04:00 to 04:00');
+  const x = d3.scaleLinear().domain([1, 145]).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain([0, 100]).range([H - m.b, m.t]);
+  // Points at the middle of each ten-minute slot, plus both ends of the day.
+  const pts = [{ ...rows[0], at: 1 }, ...rows.map((r) => ({ ...r, at: r.slot + 0.5 })), { ...rows[rows.length - 1], at: 145 }];
+  const layers = d3.stack().keys(C.stack.map((g) => 'g' + g))(pts);
+  svg.append('g').selectAll('path').data(layers).join('path')
+    .attr('d', d3.area().x((d) => x(d.data.at)).y0((d) => y(d[0])).y1((d) => y(d[1])))
+    .style('fill', (l) => BG.DAY.fill[l.key.slice(1)]).style('stroke', 'var(--color-panel)').attr('stroke-width', 0.75);
+  // Direct labels inside the layers that are thick enough, along the whole width of the text.
+  const dx = x(2) - x(1), lab = svg.append('g').style('pointer-events', 'none');
+  for (const l of layers) {
+    const g = l.key.slice(1), t = lab.append('text').attr('text-anchor', 'middle').attr('dy', '0.35em').style('font-weight', 600).style('fill', BG.DAY.ink[g]).text(C.short[g]);
+    const half = Math.ceil((t.node().getComputedTextLength() / 2 + 6) / dx);
+    let best = null;
+    for (let i = half; i < l.length - half; i++) {
+      let top = -Infinity, bot = Infinity;
+      for (let j = i - half; j <= i + half; j++) { top = Math.max(top, y(l[j][1])); bot = Math.min(bot, y(l[j][0])); }
+      const lo = bot - top;
+      if (lo >= 16 && (!best || lo > best.lo)) best = { i, lo, mid: (top + bot) / 2 };
+    }
+    if (best) t.attr('x', x(l[best.i].data.at)).attr('y', best.mid); else t.remove();
+  }
+  svg.append('g').selectAll('text').data([0, 50, 100]).join('text').attr('x', m.l - 8).attr('y', (d) => y(d)).attr('dy', '0.35em').attr('text-anchor', 'end').text((d) => d + '%');
+  const hours = d3.range(1, 146, W < 560 ? 36 : 18);
+  svg.append('g').selectAll('text').data(hours).join('text').attr('x', (d) => x(d)).attr('y', H - 6)
+    .attr('text-anchor', (d, i) => i === 0 ? 'start' : d === 145 ? 'end' : 'middle').text((d) => BG.clockTime(d === 145 ? 1 : d));
+  const cur = svg.append('g').style('pointer-events', 'none');
+  cur.append('line').attr('y1', m.t - 4).attr('y2', H - m.b).style('stroke', 'var(--color-fg)').attr('stroke-width', 2);
+  cur.append('circle').attr('cy', m.t - 4).attr('r', 5).style('fill', 'var(--color-fg)').style('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+  const curT = cur.append('text').attr('y', m.t - 14).attr('class', 'bg-strong').style('font-weight', 600);
+  lab.raise();
+  el._update = (slot) => {
+    const cx = x(slot + 0.5);
+    cur.attr('transform', `translate(${cx},0)`);
+    curT.attr('text-anchor', cx < m.l + 30 ? 'start' : cx > W - m.r - 30 ? 'end' : 'middle').attr('x', cx < m.l + 30 ? -6 : cx > W - m.r - 30 ? 6 : 0).text(BG.clockTime(slot));
+  };
+  el._update(C.slot);
+  const tip = BG.tip(el);
+  const slotAt = (event) => Math.max(1, Math.min(144, Math.floor(x.invert(d3.pointer(event, svg.node())[0]))));
+  svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H).style('fill', 'transparent').style('cursor', 'ew-resize').style('touch-action', 'pan-y')
+    .on('pointerdown', function (event) { this.setPointerCapture(event.pointerId); BG.clockPlay(false); BG.clockSet(slotAt(event)); })
+    .on('pointermove', (event) => {
+      const s = slotAt(event), d = rows[s - 1];
+      if (event.buttons) { BG.clockSet(s); tip.hide(); return; }
+      tip.show(event, BG.clockTime(s) + '–' + BG.clockTime(s + 1), C.stack.slice().sort((a, b) => d['g' + b] - d['g' + a]).slice(0, 4).map((g) => C.names[g] + ': ' + BG.clockPct(d['g' + g])).concat('Click or drag to move the clock'));
+    })
+    .on('pointerup', (event) => BG.clockSet(slotAt(event), true))
+    .on('pointerleave', () => tip.hide());
+});
+
 // ---------- Tabs (generalised) ----------
 BG.TABS = [...document.querySelectorAll('.bg-tab')].map((t) => t.dataset.tab);
 BG.fromHash = () => { const h = location.hash.slice(1); return BG.TABS.includes(h) ? h : 'gap'; };

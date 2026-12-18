@@ -7,7 +7,7 @@
 <meta name="description" content="How women and men in Spain split their day between paid work, household and family care and free time, by age, household type and region. INE Time Use Survey 2024-2025.">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/spacegrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body>
 <main>
@@ -16,6 +16,7 @@
 <nav class="bg-tabs" role="tablist" aria-label="Sections">
   <button type="button" class="bg-tab" role="tab" id="tab-gap" data-tab="gap" aria-controls="panel-gap" aria-selected="true">The gender gap</button>
   <button type="button" class="bg-tab" role="tab" id="tab-day" data-tab="day" aria-controls="panel-day" aria-selected="false" tabindex="-1">A day in Spain</button>
+  <button type="button" class="bg-tab" role="tab" id="tab-clock" data-tab="clock" aria-controls="panel-clock" aria-selected="false" tabindex="-1">Hour by hour</button>
   <button type="button" class="bg-tab" role="tab" id="tab-social" data-tab="social" aria-controls="panel-social" aria-selected="false" tabindex="-1">Social media</button>
   <button type="button" class="bg-tab" role="tab" id="tab-life" data-tab="life" aria-controls="panel-life" aria-selected="false" tabindex="-1">Life course</button>
   <button type="button" class="bg-tab" role="tab" id="tab-week" data-tab="week" aria-controls="panel-week" aria-selected="false" tabindex="-1">Weekdays vs weekend</button>
@@ -211,6 +212,52 @@
 </section>
 </div>
 
+<div class="bg-panel" id="panel-clock" role="tabpanel" aria-labelledby="tab-clock" hidden>
+<header>
+  <p class="bg-eyebrow">INE · Time Use Survey 2024-2025 · microdata</p>
+  <h1 class="bg-title">What is Spain doing right now?</h1>
+  <p class="bg-lede">Move the clock through an average day. Half of the population aged 10 and over is still asleep until just before 08:00. At 11:50, <b data-draw="num" data-source="clock" data-field="g1" data-where="sex=All&amp;age=All ages&amp;time=11:50">—</b>% are at work, the busiest moment for paid work. Lunch peaks at 14:40, when <b data-draw="num" data-source="clock" data-field="g0r" data-where="sex=All&amp;age=All ages&amp;time=14:40">—</b>% are eating or in other personal care, and television at 22:20, when <b data-draw="num" data-source="clock" data-field="g8" data-where="sex=All&amp;age=All ages&amp;time=22:20">—</b>% are watching it. By 23:30, <b data-draw="num" data-source="clock" data-field="g01" data-where="sex=All&amp;age=All ages&amp;time=23:30">—</b>% are asleep again.</p>
+  <p class="bg-note">Share of people whose main activity in each ten-minute slot falls in each group, on an average day of the week. Computed from the INE 2024-2025 microdata (<a href="https://www.ine.es/ftp/microdatos/emptiem/datos_2425.zip" target="_blank" rel="noopener">datos_2425.zip</a>), weighting each diary by day type.</p>
+</header>
+
+<section class="bg-card" id="clock-chart">
+  <div class="bg-controls">
+    <label class="bg-p" style="margin:0">Age <select class="dash-select bg-clkage" aria-label="Age group">
+      <option value="All ages" selected>All, 10 and over</option><option value="10-15">10-15</option><option value="16-24">16-24</option><option value="25-44">25-44</option><option value="45-64">45-64</option><option value="65 and over">65 and over</option>
+    </select></label>
+    <div class="bg-seg" role="group" aria-label="Population"><button type="button" class="bg-clksex" data-v="All" aria-pressed="true">Everyone</button><button type="button" class="bg-clksex" data-v="Women" aria-pressed="false">Women</button><button type="button" class="bg-clksex" data-v="Men" aria-pressed="false">Men</button></div>
+  </div>
+  <div class="bg-clk-head">
+    <button type="button" class="bg-clk-play" aria-pressed="false" data-state="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M4 2.5v11l9-5.5z"/><path class="i-pause" d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg><span>Play</span></button>
+    <div class="bg-clk-clock"><span class="bg-clk-time">19:00</span><span class="bg-clk-who">Everyone aged 10 and over</span></div>
+  </div>
+  <input type="range" class="bg-clk-range" min="1" max="144" step="1" value="91" aria-label="Time of day" aria-valuetext="19:00">
+  <div class="bg-clk-jumps" role="group" aria-label="Jump to a moment">
+    <button type="button" class="bg-clk-jump" data-slot="25">08:00 · waking up</button>
+    <button type="button" class="bg-clk-jump" data-slot="48">11:50 · work</button>
+    <button type="button" class="bg-clk-jump" data-slot="65">14:40 · lunch</button>
+    <button type="button" class="bg-clk-jump" data-slot="85">18:00 · rush hour</button>
+    <button type="button" class="bg-clk-jump" data-slot="111">22:20 · television</button>
+    <button type="button" class="bg-clk-jump" data-slot="118">23:30 · bedtime</button>
+  </div>
+  <div class="bg-clock">
+    <div class="bg-clk-list dash-skeleton" role="list" aria-label="Share of people doing each activity at the selected time" data-draw="clock-list" data-source="clock"></div>
+    <div class="bg-chart dash-skeleton" data-draw="clock-stream" data-source="clock"></div>
+  </div>
+  <p class="bg-visually-hidden" id="clock-live" aria-live="polite"></p>
+  <p class="bg-note">Only the main activity counts: someone watching TV while having dinner is counted under whatever they wrote down as the main thing. Meals and personal care also covers washing and dressing. "TV and other media" includes streaming platforms, online video, radio and reading. Each column of the chart adds up to 100%.</p>
+</section>
+
+<details class="bg-details">
+  <summary>How this is measured</summary>
+  <dl>
+    <dt>Diary</dt><dd>Each person fills in a diary for one day in 144 ten-minute slots, from 04:00 to 04:00 the next day, writing down their main activity in each one. The groups are the ten main groups of the INE activity list, with sleep shown on its own.</dd>
+    <dt>Weighting</dt><dd>Each diary is weighted by the person's factor (FACTORF) and by day type (Monday to Thursday 4/7; Friday, Saturday and Sunday 1/7 each), so the clock shows an average day of the week, with weekdays and weekends mixed. Sample: about 34,000 diaries.</dd>
+    <dt>Script</dt><dd>scripts/microdatos_reloj.py in this site's repository rebuilds data/reloj_2425.json from datos_2425.zip.</dd>
+  </dl>
+</details>
+</div>
+
 <div class="bg-panel" id="panel-social" role="tabpanel" aria-labelledby="tab-social" hidden>
 <header>
   <p class="bg-eyebrow">INE · Time Use Survey 2024-2025 · microdata</p>
@@ -357,8 +404,8 @@
 </div>
 </main>
 <script src="js/d3.v7.min.js"></script>
-<script src="js/dash.js?v=8"></script>
-<script src="js/page.js?v=8"></script>
-<script src="js/more.js?v=8"></script>
+<script src="js/dash.js?v=9"></script>
+<script src="js/page.js?v=9"></script>
+<script src="js/more.js?v=9"></script>
 </body>
 </html>
