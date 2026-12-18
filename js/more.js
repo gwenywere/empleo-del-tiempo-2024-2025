@@ -518,10 +518,23 @@ dash.draw('clock-stream', (el) => {
   const x = d3.scaleLinear().domain([1, 145]).range([m.l, W - m.r]);
   const y = d3.scaleLinear().domain([0, 100]).range([H - m.b, m.t]);
   // Points at the middle of each ten-minute slot, plus both ends of the day.
-  const pts = [{ ...rows[0], at: 1 }, ...rows.map((r) => ({ ...r, at: r.slot + 0.5 })), { ...rows[rows.length - 1], at: 145 }];
+  // Diaries are filled in ten-minute slots and people round to the hour, so the raw shares jump in steps.
+  // The chart uses a 50-minute weighted moving average (weights 1-2-3-2-1, which keeps every column at 100%)
+  // drawn with a B-spline, which keeps the layers in order; the list and the tooltip keep the exact values.
+  const W5 = [1, 2, 3, 2, 1], keys = C.stack.map((g) => 'g' + g);
+  const smooth = rows.map((r, i) => {
+    const o = { slot: r.slot };
+    for (const k of keys) {
+      let sum = 0, wt = 0;
+      W5.forEach((w, j) => { const q = rows[i + j - 2]; if (q) { sum += w * q[k]; wt += w; } });
+      o[k] = sum / wt;
+    }
+    return o;
+  });
+  const pts = [{ ...smooth[0], at: 1 }, ...smooth.map((r) => ({ ...r, at: r.slot + 0.5 })), { ...smooth[smooth.length - 1], at: 145 }];
   const layers = d3.stack().keys(C.stack.map((g) => 'g' + g))(pts);
   svg.append('g').selectAll('path').data(layers).join('path')
-    .attr('d', d3.area().x((d) => x(d.data.at)).y0((d) => y(d[0])).y1((d) => y(d[1])))
+    .attr('d', d3.area().curve(d3.curveBasis).x((d) => x(d.data.at)).y0((d) => y(d[0])).y1((d) => y(d[1])))
     .style('fill', (l) => BG.DAY.fill[l.key.slice(1)]).style('stroke', 'var(--color-panel)').attr('stroke-width', 0.75);
   // Direct labels inside the layers that are thick enough, along the whole width of the text.
   const dx = x(2) - x(1), lab = svg.append('g').style('pointer-events', 'none');
