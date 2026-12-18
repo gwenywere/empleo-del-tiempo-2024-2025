@@ -7,7 +7,7 @@
 <meta name="description" content="How women and men in Spain split their day between paid work, household and family care and free time, by age, household type and region. INE Time Use Survey 2024-2025.">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/spacegrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=13">
+<link rel="stylesheet" href="css/style.css?v=14">
 </head>
 <body>
 <main>
@@ -217,7 +217,6 @@
   <p class="bg-eyebrow">INE · Time Use Survey 2024-2025 · microdata</p>
   <h1 class="bg-title">What is Spain doing right now?</h1>
   <p class="bg-lede">Move the clock through an average day. Half of the population aged 10 and over is still asleep until just before 08:00. At 11:50, <b data-draw="num" data-source="clock" data-field="g1" data-where="sex=All&amp;age=All ages&amp;time=11:50">—</b>% are at work, the busiest moment for paid work. Lunch peaks at 14:40, when <b data-draw="num" data-source="clock" data-field="g0r" data-where="sex=All&amp;age=All ages&amp;time=14:40">—</b>% are eating or in other personal care, and television at 22:20, when <b data-draw="num" data-source="clock" data-field="g8" data-where="sex=All&amp;age=All ages&amp;time=22:20">—</b>% are watching it. By 23:30, <b data-draw="num" data-source="clock" data-field="g01" data-where="sex=All&amp;age=All ages&amp;time=23:30">—</b>% are asleep again.</p>
-  <p class="bg-note">Share of people whose main activity in each ten-minute slot falls in each group, on an average day of the week. Computed from the INE 2024-2025 microdata (<a href="https://www.ine.es/ftp/microdatos/emptiem/datos_2425.zip" target="_blank" rel="noopener">datos_2425.zip</a>), weighting each diary by day type.</p>
 </header>
 
 <section class="bg-card" id="clock-chart">
@@ -258,6 +257,7 @@
     <dt>Script</dt><dd>scripts/microdatos_reloj.py in this site's repository rebuilds data/reloj_2425.json from datos_2425.zip.</dd>
   </dl>
 </details>
+<p class="bg-note" style="margin-top:var(--cds-gap-md)">Share of people whose main activity in each ten-minute slot falls in each group, on an average day of the week. Computed from the INE 2024-2025 microdata (<a href="https://www.ine.es/ftp/microdatos/emptiem/datos_2425.zip" target="_blank" rel="noopener">datos_2425.zip</a>), weighting each diary by day type.</p>
 </div>
 
 <div class="bg-panel" id="panel-social" role="tabpanel" aria-labelledby="tab-social" hidden>
@@ -406,8 +406,8 @@
 </div>
 </main>
 <script src="js/d3.v7.min.js"></script>
-<script src="js/dash.js?v=13"></script>
-<script src="js/page.js?v=13"></script>
-<script src="js/more.js?v=13"></script>
+<script src="js/dash.js?v=14"></script>
+<script src="js/page.js?v=14"></script>
+<script src="js/more.js?v=14"></script>
 </body>
 </html>
