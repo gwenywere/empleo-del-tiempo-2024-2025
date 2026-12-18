@@ -7,7 +7,7 @@
 <meta name="description" content="Cómo reparten su día mujeres y hombres en España entre trabajo remunerado, hogar y familia y tiempo libre, por edad, tipo de hogar y comunidad. Encuesta de Empleo del Tiempo 2024-2025 del INE.">
 <link rel="preload" href="../fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/spacegrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/style.css?v=24">
+<link rel="stylesheet" href="../css/style.css?v=25">
 <link rel="alternate" hreflang="en" href="../">
 <link rel="alternate" hreflang="es" href="./">
 </head>
@@ -18,6 +18,7 @@
 <div class="bg-langbar" aria-label="Idioma"><a class="bg-lang" href="../" hreflang="en" lang="en" title="Read in English">EN</a><span aria-current="true">ES</span></div>
 <nav class="bg-tabs" role="tablist" aria-label="Secciones">
   <button type="button" class="bg-tab" role="tab" id="tab-gap" data-tab="gap" aria-controls="panel-gap" aria-selected="true">La brecha de género</button>
+  <button type="button" class="bg-tab" role="tab" id="tab-trend" data-tab="trend" aria-controls="panel-trend" aria-selected="false" tabindex="-1">Dos décadas de cambio</button>
   <button type="button" class="bg-tab" role="tab" id="tab-day" data-tab="day" aria-controls="panel-day" aria-selected="false" tabindex="-1">Un día en España</button>
   <button type="button" class="bg-tab" role="tab" id="tab-clock" data-tab="clock" aria-controls="panel-clock" aria-selected="false" tabindex="-1">Hora a hora</button>
   <button type="button" class="bg-tab" role="tab" id="tab-social" data-tab="social" aria-controls="panel-social" aria-selected="false" tabindex="-1">Redes sociales</button>
@@ -185,6 +186,51 @@
     <dt>Microdatos</dt><dd>El tipo de hogar por edad usa los microdatos 2024-2025 de la <a href="https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&amp;cid=1254736176815&amp;idp=1254735976608&amp;menu=resultados&amp;secc=1254736194811" target="_blank" rel="noopener">página de microdatos del INE</a> (<a href="https://www.ine.es/ftp/microdatos/emptiem/datos_2425.zip" target="_blank" rel="noopener">datos_2425.zip</a>), con cada diario ponderado por tipo de día (lunes a jueves 4/7; viernes, sábado y domingo 1/7 cada uno), lo que reproduce las tablas del INE.</dd>
   </dl>
 </details>
+</div>
+
+<div class="bg-panel" id="panel-trend" role="tabpanel" aria-labelledby="tab-trend" hidden>
+<header>
+  <p class="bg-eyebrow">INE · Encuestas de Empleo del Tiempo 2002-2003, 2009-2010 y 2024-2025</p>
+  <h1 class="bg-title">Dos décadas de brecha de género</h1>
+  <p class="bg-lede">En 2002-2003 las mujeres dedicaban <b data-draw="num" data-source="trend" data-field="gap" data-where="edition=2002-03&amp;age=All ages&amp;code=3">—</b> minutos más al día que los hombres al hogar y la familia. En 2024-2025 la brecha ha bajado a <b data-draw="num" data-source="trend" data-field="gap" data-where="edition=2024-25&amp;age=All ages&amp;code=3">—</b>. La mayor parte del cambio viene de las mujeres, que le dedican <b data-draw="num" data-source="trend" data-field="women_less" data-where="edition=2024-25&amp;age=All ages&amp;code=3">—</b> minutos menos; los hombres, <b data-draw="num" data-source="trend" data-field="men_more" data-where="edition=2024-25&amp;age=All ages&amp;code=3">—</b> más. También se estrechó la brecha en el trabajo remunerado, a favor de los hombres, de <b data-draw="num" data-source="trend" data-field="gap_abs" data-where="edition=2002-03&amp;age=All ages&amp;code=1">—</b> a <b data-draw="num" data-source="trend" data-field="gap_abs" data-where="edition=2024-25&amp;age=All ages&amp;code=1">—</b> minutos, y el trabajo total extra de las mujeres bajó de <b data-draw="num" data-source="trend" data-field="gap" data-where="edition=2002-03&amp;age=All ages&amp;code=total">—</b> a <b data-draw="num" data-source="trend" data-field="gap" data-where="edition=2024-25&amp;age=All ages&amp;code=total">—</b> minutos al día.</p>
+  <p class="bg-note">Minutos al día, de media entre todas las personas de 10 y más años, hayan hecho o no la actividad.</p>
+</header>
+
+<section class="bg-card" id="trend-main">
+  <h2 class="bg-h2">Trabajo remunerado, hogar y tiempo libre en tres encuestas</h2>
+  <div class="bg-legend" style="margin-bottom:var(--cds-gap-sm)"><span><span class="bg-dot bg-dot-m"></span>Mujeres</span><span><span class="bg-dot bg-dot-h"></span>Hombres</span></div>
+  <div class="bg-chart bg-multiples dash-skeleton" data-draw="trend-multiples" data-source="trend" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))"></div>
+</section>
+
+<section class="bg-card" id="trend-tasks">
+  <h2 class="bg-h2">La parte de cada tarea del hogar que hacen las mujeres</h2>
+  <p class="bg-p">De cada hora dedicada a una tarea, qué parte hacen las mujeres, si hubiera tantas mujeres como hombres. El 50% sería un reparto igual. Las mujeres siguen haciendo la mayor parte de la cocina, la limpieza y la ropa, pero menos que en 2002-2003.</p>
+  <div class="bg-legend" data-draw="trend-legend" style="margin-bottom:var(--cds-gap-sm)"></div>
+  <div class="bg-chart dash-skeleton" data-draw="trend-share" data-source="trend" style="min-height:320px"></div>
+</section>
+
+<section class="bg-card" id="trend-age">
+  <h2 class="bg-h2">La brecha por edad, antes y ahora</h2>
+  <p class="bg-p">La brecha en el hogar se redujo en todas las edades, sobre todo de 45 a 64 años: de <b data-draw="num" data-source="trend" data-field="gap" data-where="edition=2002-03&amp;age=45-64&amp;code=3">—</b> a <b data-draw="num" data-source="trend" data-field="gap" data-where="edition=2024-25&amp;age=45-64&amp;code=3">—</b> minutos al día.</p>
+  <div class="bg-controls">
+    <label class="bg-legend">Brecha en:
+      <select class="dash-select bg-trsel" aria-label="Actividad para la brecha por edad">
+        <option value="3">Hogar y familia</option>
+        <option value="1">Trabajo remunerado</option>
+        <option value="total">Trabajo total</option>
+        <option value="free">Tiempo libre</option>
+        <option value="31">Cocinar</option>
+        <option value="32">Mantenimiento del hogar</option>
+        <option value="33">Cuidado de ropa</option>
+        <option value="38">Cuidado de niños</option>
+      </select>
+    </label>
+    <div class="bg-legend" data-draw="trend-legend"></div>
+  </div>
+  <p class="bg-note" style="margin:0 0 var(--cds-gap-sm)">Minutos más al día de las mujeres (a la derecha del cero) o de los hombres (a la izquierda).</p>
+  <div class="bg-chart dash-skeleton" data-draw="trend-age" data-source="trend" style="min-height:240px"></div>
+  <p class="bg-note">Calculado con los microdatos de las tres encuestas (<a href="https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&amp;cid=1254736176815&amp;idp=1254735976608&amp;menu=resultados&amp;secc=1254736194811" target="_blank" rel="noopener">página de microdatos del INE</a>): 46.774 diarios en 2002-2003, 19.295 en 2009-2010 y 34.319 en 2024-2025. Las tres usan el mismo diario, en tramos de diez minutos, y la misma lista de actividades, y cada una se pondera para que todos los días de la semana cuenten igual. Los resultados coinciden con las tablas publicadas por el INE.</p>
+</section>
 </div>
 
 <div class="bg-panel" id="panel-day" role="tabpanel" aria-labelledby="tab-day" hidden>
@@ -406,16 +452,17 @@
 </div>
 
 <footer class="bg-footer">
-  <p>Datos: <a href="https://www.ine.es/" target="_blank" rel="noopener">INE</a>, Encuesta de Empleo del Tiempo 2024-2025. Las tablas, los extractos de microdatos y los scripts que los generan están en el repositorio de esta web.</p>
+  <p>Datos: <a href="https://www.ine.es/" target="_blank" rel="noopener">INE</a>, Encuestas de Empleo del Tiempo 2002-2003, 2009-2010 y 2024-2025. Las tablas de origen, los extractos de microdatos y los scripts que los generan están en el repositorio de esta web.</p>
 </footer>
 
 </div>
 </main>
 <script>window.BG_ROOT = "../";</script>
 <script src="../js/d3.v7.min.js"></script>
-<script src="../js/i18n.js?v=24"></script>
-<script src="../js/dash.js?v=24"></script>
-<script src="../js/page.js?v=24"></script>
-<script src="../js/more.js?v=24"></script>
+<script src="../js/i18n.js?v=25"></script>
+<script src="../js/dash.js?v=25"></script>
+<script src="../js/page.js?v=25"></script>
+<script src="../js/more.js?v=25"></script>
+<script src="../js/trend.js?v=25"></script>
 </body>
 </html>

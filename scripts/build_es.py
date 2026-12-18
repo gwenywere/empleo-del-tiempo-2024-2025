@@ -189,6 +189,29 @@ TR = {
 'Age group for social media through the day': 'Grupo de edad para las redes a lo largo del día', 'Lines': 'Líneas', 'Values': 'Valores',
 'Age group for weekdays vs weekend': 'Grupo de edad para entre semana y fin de semana', 'Age group for the bubble chart': 'Grupo de edad para el gráfico de burbujas',
 'Measure for the heatmap': 'Medida del mapa de calor', 'Colour scale': 'Escala de color',
+# Two decades of change
+'Two decades of change': 'Dos décadas de cambio', 'Two decades of the gender gap': 'Dos décadas de brecha de género',
+'INE · Time Use Surveys 2002-2003, 2009-2010 and 2024-2025': 'INE · Encuestas de Empleo del Tiempo 2002-2003, 2009-2010 y 2024-2025',
+'In 2002-2003, women spent ': 'En 2002-2003 las mujeres dedicaban ',
+' more minutes a day than men on household and family care. By 2024-2025 the gap had fallen to ': ' minutos más al día que los hombres al hogar y la familia. En 2024-2025 la brecha ha bajado a ',
+'. Most of the change came from women, who spend ': '. La mayor parte del cambio viene de las mujeres, que le dedican ',
+' fewer minutes on it; men spend ': ' minutos menos; los hombres, ',
+" more. The paid-work gap in men's favour also narrowed, from ": ' más. También se estrechó la brecha en el trabajo remunerado, a favor de los hombres, de ',
+" minutes, and women's extra total work fell from ": ' minutos, y el trabajo total extra de las mujeres bajó de ',
+' minutes a day.': ' minutos al día.',
+'Paid work, household and free time in three surveys': 'Trabajo remunerado, hogar y tiempo libre en tres encuestas',
+"Women's share of each household task": 'La parte de cada tarea del hogar que hacen las mujeres',
+'Of every hour spent on a task, how many minutes are done by women, if there were as many women as men. 50% would be an equal split. Women still do most of the cooking, cleaning and laundry, but less than in 2002-2003.':
+  'De cada hora dedicada a una tarea, qué parte hacen las mujeres, si hubiera tantas mujeres como hombres. El 50% sería un reparto igual. Las mujeres siguen haciendo la mayor parte de la cocina, la limpieza y la ropa, pero menos que en 2002-2003.',
+'The gap by age, then and now': 'La brecha por edad, antes y ahora',
+'The household gap narrowed at every age, most among 45 to 64 year olds: from ': 'La brecha en el hogar se redujo en todas las edades, sobre todo de 45 a 64 años: de ',
+'Gap in:\n      ': 'Brecha en:\n      ', 'Activity for the gap by age': 'Actividad para la brecha por edad',
+'Extra minutes a day of women (right of zero) or men (left).': 'Minutos más al día de las mujeres (a la derecha del cero) o de los hombres (a la izquierda).',
+'Computed from the microdata of the three surveys (': 'Calculado con los microdatos de las tres encuestas (',
+"): 46,774 diaries in 2002-2003, 19,295 in 2009-2010 and 34,319 in 2024-2025. All three use the same diary, in ten-minute slots, and the same activity list, and each is weighted so that every day of the week counts equally. The results match INE's published tables.":
+  '): 46.774 diarios en 2002-2003, 19.295 en 2009-2010 y 34.319 en 2024-2025. Las tres usan el mismo diario, en tramos de diez minutos, y la misma lista de actividades, y cada una se pondera para que todos los días de la semana cuenten igual. Los resultados coinciden con las tablas publicadas por el INE.',
+", Encuestas de Empleo del Tiempo 2002-2003, 2009-2010 and 2024-2025. Source tables, microdata extracts and the scripts that build them are in this site's repository.":
+  ', Encuestas de Empleo del Tiempo 2002-2003, 2009-2010 y 2024-2025. Las tablas de origen, los extractos de microdatos y los scripts que los generan están en el repositorio de esta web.',
 }
 SKIP = {'EN', 'ES', 'Leer en castellano'}
 

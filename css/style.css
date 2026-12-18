@@ -219,3 +219,7 @@ a:hover{text-decoration-color:currentColor}
 .bg-video .bg-clk-name{font-size:13px}
 .bg-video .bg-clk-val{font-size:13.5px}
 .bg-video .bg-clk-row{background:var(--color-panel)}
+/* Two decades of change: the three surveys, light to dark (oldest faintest) */
+:root{--tr-e1:#A9B1B4;--tr-e2:#7B8285;--tr-e3:#191B1C}
+@media (prefers-color-scheme:dark){:root{--tr-e1:#5E6568;--tr-e2:#8F979A;--tr-e3:#EDEFF0}}
+.bg-tr-key{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;box-shadow:0 0 0 2px var(--color-panel)}

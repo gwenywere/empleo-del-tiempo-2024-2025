@@ -8,7 +8,8 @@ window.dash = (() => {
     dia_edad: ['data/83239.csv', 'tsv'],
     household_age: ['data/hogar_edad_2425.json', 'json'],
     redes: ['data/redes_2425.json', 'json'],
-    reloj: ['data/reloj_2425.json', 'json']
+    reloj: ['data/reloj_2425.json', 'json'],
+    brecha: ['data/brecha_eet.json', 'json']
   };
   const calcs = new Map(), draws = new Map(), store = new Map(), listeners = [];
   let state = 'loading';

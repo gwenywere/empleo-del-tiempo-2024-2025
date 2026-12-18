@@ -58,6 +58,7 @@ BG.ES = {
   'Minutes a day on social media, television, streaming and online video by age': 'Minutos al día en redes sociales, televisión, streaming y vídeo por internet, por edad',
   'Share of people on social media through the day': '% de personas en redes sociales a lo largo del día',
   'Main activity while using social media as a secondary activity': 'Actividad principal mientras se usan las redes sociales como actividad secundaria',
+  'Total work': 'Trabajo total', 'Free time': 'Tiempo libre',
   'Share of people doing each group of activities through the day, from 04:00 to 04:00': '% de personas en cada grupo de actividades a lo largo del día, de 04:00 a 04:00'
 };
 // Inline pair for phrases built around numbers: BG.tr('English', 'Español').

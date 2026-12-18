@@ -7,7 +7,7 @@
 <meta name="description" content="How women and men in Spain split their day between paid work, household and family care and free time, by age, household type and region. INE Time Use Survey 2024-2025.">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/spacegrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=24">
+<link rel="stylesheet" href="css/style.css?v=25">
 <link rel="alternate" hreflang="en" href="./">
 <link rel="alternate" hreflang="es" href="es/">
 </head>
@@ -18,6 +18,7 @@
 <div class="bg-langbar" aria-label="Language"><span aria-current="true">EN</span><a class="bg-lang" href="es/" hreflang="es" lang="es" title="Leer en castellano">ES</a></div>
 <nav class="bg-tabs" role="tablist" aria-label="Sections">
   <button type="button" class="bg-tab" role="tab" id="tab-gap" data-tab="gap" aria-controls="panel-gap" aria-selected="true">The gender gap</button>
+  <button type="button" class="bg-tab" role="tab" id="tab-trend" data-tab="trend" aria-controls="panel-trend" aria-selected="false" tabindex="-1">Two decades of change</button>
   <button type="button" class="bg-tab" role="tab" id="tab-day" data-tab="day" aria-controls="panel-day" aria-selected="false" tabindex="-1">A day in Spain</button>
   <button type="button" class="bg-tab" role="tab" id="tab-clock" data-tab="clock" aria-controls="panel-clock" aria-selected="false" tabindex="-1">Hour by hour</button>
   <button type="button" class="bg-tab" role="tab" id="tab-social" data-tab="social" aria-controls="panel-social" aria-selected="false" tabindex="-1">Social media</button>
@@ -185,6 +186,51 @@
     <dt>Microdata</dt><dd>Household type by age uses the 2024-2025 microdata from the <a href="https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&amp;cid=1254736176815&amp;idp=1254735976608&amp;menu=resultados&amp;secc=1254736194811" target="_blank" rel="noopener">INE microdata page</a> (<a href="https://www.ine.es/ftp/microdatos/emptiem/datos_2425.zip" target="_blank" rel="noopener">datos_2425.zip</a>), each diary weighted by day type (Monday to Thursday 4/7; Friday, Saturday and Sunday 1/7 each), which reproduces INE's tables.</dd>
   </dl>
 </details>
+</div>
+
+<div class="bg-panel" id="panel-trend" role="tabpanel" aria-labelledby="tab-trend" hidden>
+<header>
+  <p class="bg-eyebrow">INE · Time Use Surveys 2002-2003, 2009-2010 and 2024-2025</p>
+  <h1 class="bg-title">Two decades of the gender gap</h1>
+  <p class="bg-lede">In 2002-2003, women spent <b data-draw="num" data-source="trend" data-field="gap" data-where="edition=2002-03&amp;age=All ages&amp;code=3">—</b> more minutes a day than men on household and family care. By 2024-2025 the gap had fallen to <b data-draw="num" data-source="trend" data-field="gap" data-where="edition=2024-25&amp;age=All ages&amp;code=3">—</b>. Most of the change came from women, who spend <b data-draw="num" data-source="trend" data-field="women_less" data-where="edition=2024-25&amp;age=All ages&amp;code=3">—</b> fewer minutes on it; men spend <b data-draw="num" data-source="trend" data-field="men_more" data-where="edition=2024-25&amp;age=All ages&amp;code=3">—</b> more. The paid-work gap in men's favour also narrowed, from <b data-draw="num" data-source="trend" data-field="gap_abs" data-where="edition=2002-03&amp;age=All ages&amp;code=1">—</b> to <b data-draw="num" data-source="trend" data-field="gap_abs" data-where="edition=2024-25&amp;age=All ages&amp;code=1">—</b> minutes, and women's extra total work fell from <b data-draw="num" data-source="trend" data-field="gap" data-where="edition=2002-03&amp;age=All ages&amp;code=total">—</b> to <b data-draw="num" data-source="trend" data-field="gap" data-where="edition=2024-25&amp;age=All ages&amp;code=total">—</b> minutes a day.</p>
+  <p class="bg-note">Minutes a day, averaged over everyone aged 10 and over, whether or not they did the activity.</p>
+</header>
+
+<section class="bg-card" id="trend-main">
+  <h2 class="bg-h2">Paid work, household and free time in three surveys</h2>
+  <div class="bg-legend" style="margin-bottom:var(--cds-gap-sm)"><span><span class="bg-dot bg-dot-m"></span>Women</span><span><span class="bg-dot bg-dot-h"></span>Men</span></div>
+  <div class="bg-chart bg-multiples dash-skeleton" data-draw="trend-multiples" data-source="trend" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))"></div>
+</section>
+
+<section class="bg-card" id="trend-tasks">
+  <h2 class="bg-h2">Women's share of each household task</h2>
+  <p class="bg-p">Of every hour spent on a task, how many minutes are done by women, if there were as many women as men. 50% would be an equal split. Women still do most of the cooking, cleaning and laundry, but less than in 2002-2003.</p>
+  <div class="bg-legend" data-draw="trend-legend" style="margin-bottom:var(--cds-gap-sm)"></div>
+  <div class="bg-chart dash-skeleton" data-draw="trend-share" data-source="trend" style="min-height:320px"></div>
+</section>
+
+<section class="bg-card" id="trend-age">
+  <h2 class="bg-h2">The gap by age, then and now</h2>
+  <p class="bg-p">The household gap narrowed at every age, most among 45 to 64 year olds: from <b data-draw="num" data-source="trend" data-field="gap" data-where="edition=2002-03&amp;age=45-64&amp;code=3">—</b> to <b data-draw="num" data-source="trend" data-field="gap" data-where="edition=2024-25&amp;age=45-64&amp;code=3">—</b> minutes a day.</p>
+  <div class="bg-controls">
+    <label class="bg-legend">Gap in:
+      <select class="dash-select bg-trsel" aria-label="Activity for the gap by age">
+        <option value="3">Household and family</option>
+        <option value="1">Paid work</option>
+        <option value="total">Total work</option>
+        <option value="free">Free time</option>
+        <option value="31">Cooking</option>
+        <option value="32">Household upkeep</option>
+        <option value="33">Laundry and clothing care</option>
+        <option value="38">Childcare</option>
+      </select>
+    </label>
+    <div class="bg-legend" data-draw="trend-legend"></div>
+  </div>
+  <p class="bg-note" style="margin:0 0 var(--cds-gap-sm)">Extra minutes a day of women (right of zero) or men (left).</p>
+  <div class="bg-chart dash-skeleton" data-draw="trend-age" data-source="trend" style="min-height:240px"></div>
+  <p class="bg-note">Computed from the microdata of the three surveys (<a href="https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&amp;cid=1254736176815&amp;idp=1254735976608&amp;menu=resultados&amp;secc=1254736194811" target="_blank" rel="noopener">INE microdata page</a>): 46,774 diaries in 2002-2003, 19,295 in 2009-2010 and 34,319 in 2024-2025. All three use the same diary, in ten-minute slots, and the same activity list, and each is weighted so that every day of the week counts equally. The results match INE's published tables.</p>
+</section>
 </div>
 
 <div class="bg-panel" id="panel-day" role="tabpanel" aria-labelledby="tab-day" hidden>
@@ -406,15 +452,16 @@
 </div>
 
 <footer class="bg-footer">
-  <p>Data: <a href="https://www.ine.es/" target="_blank" rel="noopener">INE</a>, Encuesta de Empleo del Tiempo 2024-2025. Source tables, microdata extracts and the scripts that build them are in this site's repository.</p>
+  <p>Data: <a href="https://www.ine.es/" target="_blank" rel="noopener">INE</a>, Encuestas de Empleo del Tiempo 2002-2003, 2009-2010 and 2024-2025. Source tables, microdata extracts and the scripts that build them are in this site's repository.</p>
 </footer>
 
 </div>
 </main>
 <script src="js/d3.v7.min.js"></script>
-<script src="js/i18n.js?v=24"></script>
-<script src="js/dash.js?v=24"></script>
-<script src="js/page.js?v=24"></script>
-<script src="js/more.js?v=24"></script>
+<script src="js/i18n.js?v=25"></script>
+<script src="js/dash.js?v=25"></script>
+<script src="js/page.js?v=25"></script>
+<script src="js/more.js?v=25"></script>
+<script src="js/trend.js?v=25"></script>
 </body>
 </html>
