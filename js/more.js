@@ -429,6 +429,25 @@ BG.CLOCK = {
   short: { '01': 'Sleep', '0r': 'Meals and care', '1': 'Paid work', '2': 'Study', '3': 'Household', '4': 'Volunteering', '5': 'Social life', '6': 'Sports', '7': 'Hobbies', '8': 'TV and media', '9': 'Travel' },
   slot: 91, age: 'All ages', sex: 'All', timer: null, rowH: 38
 };
+// Line pictograms (24x24, drawn with the text colour) for the 11 groups.
+BG.ICONS = {
+  '01': '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+  '0r': '<path d="M5 3v5a2 2 0 0 0 4 0V3M7 3v18M17 21V3c-2 1.5-3 4-3 7v3h3"/>',
+  '1': '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
+  '2': '<path d="M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6"/>',
+  '3': '<path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6"/>',
+  '4': '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5a3 3 0 0 1 0 6M17.5 14c2 .6 3.5 2.9 3.5 6"/>',
+  '5': '<path d="M4 4h11a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H9l-4 3v-3H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM19 8h1a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-1v3l-4-3h-4"/>',
+  '6': '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3 3 3 9.8 0 12.8M18.4 5.6c-3 3-3 9.8 0 12.8"/>',
+  '7': '<rect x="5" y="5" width="14" height="10" rx="1"/><path d="M2.5 18.5h19M10 18.5h4"/>',
+  '8': '<rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 3l4 4 4-4M9 22h6"/>',
+  '9': '<path d="M3 13l2-6h14l2 6v4H3zM3 13h18"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/>'
+};
+BG.icon = (g) => {
+  const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('class', 'bg-ico');
+  svg.innerHTML = BG.ICONS[g] || ''; return svg;
+};
 dash.calc('clock', { title: '% of people doing each group of activities (main activity), every ten minutes from 04:00', inputs: ['reloj'], fn: (r) => r });
 BG.clockTime = (s) => { const t = (4 * 60 + (s - 1) * 10) % 1440; return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
 BG.clockPct = (v) => v > 0 && v < 0.5 ? '<1%' : Math.round(v) + '%';
@@ -487,7 +506,8 @@ dash.draw('clock-list', (el) => {
   const items = {};
   for (const g of C.stack) {
     const r = document.createElement('div'); r.className = 'bg-clk-row'; r.setAttribute('role', 'listitem');
-    const name = document.createElement('span'); name.className = 'bg-clk-name'; name.textContent = C.names[g];
+    const name = document.createElement('span'); name.className = 'bg-clk-name';
+    const label = document.createElement('span'); label.textContent = C.names[g]; name.append(BG.icon(g), label);
     const val = document.createElement('span'); val.className = 'bg-clk-val';
     const track = document.createElement('span'); track.className = 'bg-clk-track';
     const bar = document.createElement('span'); bar.className = 'bg-clk-bar'; bar.style.background = BG.DAY.fill[g];

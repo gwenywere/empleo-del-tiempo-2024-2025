@@ -151,7 +151,7 @@ a:hover{text-decoration-color:currentColor}
 @media (min-width:900px){.bg-clock{grid-template-columns:240px 1fr;gap:var(--cds-gap-md) 28px}}
 .bg-clk-list{position:relative}
 .bg-clk-row{position:absolute;left:0;right:0;top:0;height:38px;display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:8px;transition:transform .35s ease}
-.bg-clk-name{font-size:12.5px;color:var(--color-fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bg-clk-name{display:flex;align-items:center;gap:7px;min-width:0;font-size:12.5px;color:var(--color-fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bg-clk-val{font-size:13px;font-weight:600;color:var(--color-fg);font-variant-numeric:tabular-nums}
 .bg-clk-track{grid-column:1/-1;height:8px;margin:4px 0 8px;border-bottom:1px solid var(--cds-chart-grid);position:relative}
 .bg-clk-bar{position:absolute;left:0;top:0;height:8px;border-radius:0 4px 4px 0;transition:width .35s ease}
@@ -172,3 +172,5 @@ a:hover{text-decoration-color:currentColor}
   .bg-clk-jumps::-webkit-scrollbar{display:none}
   .bg-clk-jump{white-space:nowrap;flex:none}
 }
+.bg-ico{width:16px;height:16px;flex:none;fill:none;stroke:var(--color-fg-muted);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bg-clk-name>span{overflow:hidden;text-overflow:ellipsis}
