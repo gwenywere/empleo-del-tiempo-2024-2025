@@ -500,14 +500,51 @@ document.querySelectorAll('.bg-clksex').forEach((b) => b.addEventListener('click
   BG.CLOCK.sex = b.dataset.v; clockRedraw();
 }));
 
+// Full screen: only the clock, sized to the window, for watching or recording on a phone.
+BG.clockLayout = () => {
+  const C = BG.CLOCK; C.rowH = 38; C.chartH = null; C.inline = false;
+  if (!C.full) return;
+  const grid = document.querySelector('#clock-chart .bg-clock'); if (!grid) return;
+  const avail = window.innerHeight - grid.getBoundingClientRect().top - 14, n = C.stack.length;
+  if (window.innerWidth < 900) {
+    // Chart on top, then the list with one line per activity.
+    C.inline = true;
+    const chartH = Math.max(130, Math.round(avail * 0.4));
+    C.rowH = Math.max(20, Math.min(34, Math.floor((avail - chartH - 12) / n)));
+    C.chartH = Math.max(130, avail - 12 - n * C.rowH);
+  } else {
+    C.rowH = Math.max(24, Math.min(54, Math.floor(avail / n)));
+    C.chartH = n * C.rowH;
+  }
+};
+BG.clockFull = (on) => {
+  const C = BG.CLOCK, sec = document.getElementById('clock-chart'); if (!sec) return;
+  C.full = on;
+  sec.classList.toggle('bg-clk-isfull', on);
+  document.documentElement.classList.toggle('bg-noscroll', on);
+  const b = sec.querySelector('.bg-clk-full');
+  b.setAttribute('aria-pressed', String(on)); b.querySelector('span').textContent = BG.L(on ? 'Close' : 'Full screen');
+  try {
+    if (on && sec.requestFullscreen && !document.fullscreenElement) sec.requestFullscreen().catch(() => {});
+    if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  } catch (e) { /* no Fullscreen API (iPhone): the fixed overlay is enough */ }
+  BG.clockRefit();
+};
+BG.clockRefit = () => { BG.clockLayout(); dash.draw('clock-list'); dash.draw('clock-stream'); BG.clockSet(BG.CLOCK.slot); };
+document.querySelector('.bg-clk-full')?.addEventListener('click', () => BG.clockFull(!BG.CLOCK.full));
+document.addEventListener('fullscreenchange', () => { if (BG.CLOCK.full) { if (!document.fullscreenElement) BG.clockFull(false); else setTimeout(BG.clockRefit, 50); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && BG.CLOCK.full) BG.clockFull(false); });
+window.addEventListener('resize', () => { if (BG.CLOCK.full) setTimeout(BG.clockRefit, 50); });
+
 // Ranked list: one row per group, re-ordered (with a slide) as the clock moves.
 dash.draw('clock-list', (el) => {
   const rows = BG.clockData(el); if (!rows) return;
   const C = BG.CLOCK;
   el.replaceChildren(); el.style.height = C.stack.length * C.rowH + 'px';
+  el.classList.toggle('bg-clk-inline', !!C.inline);
   const items = {};
   for (const g of C.stack) {
-    const r = document.createElement('div'); r.className = 'bg-clk-row'; r.setAttribute('role', 'listitem');
+    const r = document.createElement('div'); r.className = 'bg-clk-row'; r.setAttribute('role', 'listitem'); r.style.height = C.rowH + 'px';
     const name = document.createElement('span'); name.className = 'bg-clk-name';
     const label = document.createElement('span'); label.textContent = C.names[g]; name.append(BG.icon(g), label);
     const val = document.createElement('span'); val.className = 'bg-clk-val';
@@ -533,7 +570,7 @@ dash.draw('clock-stream', (el) => {
   const rows = BG.clockData(el); if (!rows) return;
   const C = BG.CLOCK;
   el.replaceChildren();
-  const W = Math.max(300, el.clientWidth), H = window.matchMedia('(min-width: 900px)').matches ? C.stack.length * C.rowH : 250;
+  const W = Math.max(300, el.clientWidth), H = C.chartH || (window.matchMedia('(min-width: 900px)').matches ? C.stack.length * C.rowH : 250);
   const m = { t: 26, r: 10, b: 24, l: 38 };
   const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
     .attr('aria-label', BG.L('Share of people doing each group of activities through the day, from 04:00 to 04:00'));

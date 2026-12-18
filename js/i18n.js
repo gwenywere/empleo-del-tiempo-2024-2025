@@ -42,7 +42,7 @@ BG.ES = {
   '↑ Time among those who do it': '↑ Tiempo de quienes lo hacen', 'RARE AND INTENSE': 'RARAS E INTENSAS', 'COMMON AND SHORT': 'COMUNES Y CORTAS', 'COMMON AND LONG': 'COMUNES Y LARGAS',
   'RARE AND SHORT': 'RARAS Y CORTAS', 'Minutes a day': 'Minutos al día', '% who do it': '% que lo hace', 'Minutes among those who do it': 'Minutos de quienes lo hacen',
   'Less': 'Menos', 'More (each row on its own scale)': 'Más (cada fila con su escala)', 'More (one scale for all rows)': 'Más (una escala para todas)',
-  'Activity': 'Actividad', 'Play': 'Reproducir', 'Pause': 'Pausa', 'Click or drag to move the clock': 'Haz clic o arrastra para mover el reloj',
+  'Activity': 'Actividad', 'Play': 'Reproducir', 'Pause': 'Pausa', 'Full screen': 'Pantalla completa', 'Close': 'Cerrar', 'Click or drag to move the clock': 'Haz clic o arrastra para mover el reloj',
   'This data could not be loaded.': 'No se han podido cargar los datos.', 'no data': 'sin datos', 'Paid work is not measured at this age': 'El trabajo remunerado no se mide a esta edad',
   'not measured at this age': 'no se mide a esta edad', 'This is the baseline': 'Es la referencia',
   // Accessible chart descriptions
