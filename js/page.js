@@ -479,6 +479,9 @@ BG.showTab = (id, push) => {
     document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
   });
   if (push) history.replaceState(null, '', id === 'gap' ? location.pathname : '#' + id);
+  // On phones the tabs are one scrolling row: bring the selected one into view.
+  const nav = document.querySelector('.bg-tabs'), sel = document.querySelector('.bg-tab[aria-selected="true"]');
+  if (nav && sel && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = sel.offsetLeft - nav.offsetLeft - 16;
   dash.drawAll();
 };
 document.querySelectorAll('.bg-tab').forEach((t, i, all) => {

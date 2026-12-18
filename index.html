@@ -7,7 +7,7 @@
 <meta name="description" content="How women and men in Spain split their day between paid work, household and family care and free time, by age, household type and region. INE Time Use Survey 2024-2025.">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/spacegrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=11">
+<link rel="stylesheet" href="css/style.css?v=12">
 </head>
 <body>
 <main>
@@ -227,11 +227,13 @@
     </select></label>
     <div class="bg-seg" role="group" aria-label="Population"><button type="button" class="bg-clksex" data-v="All" aria-pressed="true">Everyone</button><button type="button" class="bg-clksex" data-v="Women" aria-pressed="false">Women</button><button type="button" class="bg-clksex" data-v="Men" aria-pressed="false">Men</button></div>
   </div>
+  <div class="bg-clk-sticky">
   <div class="bg-clk-head">
     <button type="button" class="bg-clk-play" aria-pressed="false" data-state="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M4 2.5v11l9-5.5z"/><path class="i-pause" d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg><span>Play</span></button>
     <div class="bg-clk-clock"><span class="bg-clk-time">19:00</span><span class="bg-clk-who">Everyone aged 10 and over</span></div>
   </div>
   <input type="range" class="bg-clk-range" min="1" max="144" step="1" value="91" aria-label="Time of day" aria-valuetext="19:00">
+  </div>
   <div class="bg-clk-jumps" role="group" aria-label="Jump to a moment">
     <button type="button" class="bg-clk-jump" data-slot="25">08:00 · waking up</button>
     <button type="button" class="bg-clk-jump" data-slot="48">11:50 · work</button>
@@ -404,8 +406,8 @@
 </div>
 </main>
 <script src="js/d3.v7.min.js"></script>
-<script src="js/dash.js?v=11"></script>
-<script src="js/page.js?v=11"></script>
-<script src="js/more.js?v=11"></script>
+<script src="js/dash.js?v=12"></script>
+<script src="js/page.js?v=12"></script>
+<script src="js/more.js?v=12"></script>
 </body>
 </html>
