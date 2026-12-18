@@ -148,10 +148,10 @@ a:hover{text-decoration-color:currentColor}
 .bg-clk-jump{font:inherit;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--color-border-line);background:transparent;color:var(--color-fg-muted);cursor:pointer;font-variant-numeric:tabular-nums}
 .bg-clk-jump:hover{color:var(--color-fg);border-color:var(--color-fg)}
 .bg-clock{display:grid;grid-template-columns:1fr;gap:var(--cds-gap-lg,24px)}
-@media (min-width:900px){.bg-clock{grid-template-columns:minmax(260px,0.8fr) 1.4fr}}
+@media (min-width:900px){.bg-clock{grid-template-columns:240px 1fr;gap:var(--cds-gap-md) 28px}}
 .bg-clk-list{position:relative}
 .bg-clk-row{position:absolute;left:0;right:0;top:0;height:38px;display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:8px;transition:transform .35s ease}
-.bg-clk-name{font-size:13px;color:var(--color-fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bg-clk-name{font-size:12.5px;color:var(--color-fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bg-clk-val{font-size:13px;font-weight:600;color:var(--color-fg);font-variant-numeric:tabular-nums}
 .bg-clk-track{grid-column:1/-1;height:8px;margin:4px 0 8px;border-bottom:1px solid var(--cds-chart-grid);position:relative}
 .bg-clk-bar{position:absolute;left:0;top:0;height:8px;border-radius:0 4px 4px 0;transition:width .35s ease}
