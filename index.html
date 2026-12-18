@@ -7,7 +7,7 @@
 <meta name="description" content="How women and men in Spain split their day between paid work, household and family care and free time, by age, household type and region. INE Time Use Survey 2024-2025.">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/spacegrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=14">
+<link rel="stylesheet" href="css/style.css?v=15">
 </head>
 <body>
 <main>
@@ -246,18 +246,17 @@
     <div class="bg-chart dash-skeleton" data-draw="clock-stream" data-source="clock"></div>
   </div>
   <p class="bg-visually-hidden" id="clock-live" aria-live="polite"></p>
-  <p class="bg-note">Only the main activity counts: someone watching TV while having dinner is counted under whatever they wrote down as the main thing. Meals and personal care also covers washing and dressing. "TV and other media" includes streaming platforms, online video, radio and reading. Each column of the chart adds up to 100%. The chart is smoothed over 50 minutes, because people tend to note their activities on the hour; the list shows the exact share in each ten-minute slot.</p>
+  <p class="bg-note">Someone watching TV while having dinner is counted under whatever they wrote down as the main activity. Meals and personal care also covers washing and dressing. "TV and other media" includes streaming platforms, online video, radio and reading. Each column of the chart adds up to 100%. The chart is smoothed over 50 minutes, because people tend to note their activities on the hour; the list shows the exact share in each ten-minute slot.</p>
 </section>
 
 <details class="bg-details">
   <summary>How this is measured</summary>
   <dl>
-    <dt>Diary</dt><dd>Each person fills in a diary for one day in 144 ten-minute slots, from 04:00 to 04:00 the next day, writing down their main activity in each one. The groups are the ten main groups of the INE activity list, with sleep shown on its own.</dd>
+    <dt>Diary</dt><dd>Each person fills in a diary for one day in 144 ten-minute slots, from 04:00 to 04:00 the next day, writing down their main activity in each one. Each percentage is the share of people whose main activity in that slot falls in the group. The groups are the ten main groups of the INE activity list, with sleep shown on its own.</dd>
     <dt>Weighting</dt><dd>Each diary is weighted by the person's factor (FACTORF) and by day type (Monday to Thursday 4/7; Friday, Saturday and Sunday 1/7 each), so the clock shows an average day of the week, with weekdays and weekends mixed. Sample: about 34,000 diaries.</dd>
-    <dt>Script</dt><dd>scripts/microdatos_reloj.py in this site's repository rebuilds data/reloj_2425.json from datos_2425.zip.</dd>
+    <dt>Source</dt><dd>INE 2024-2025 microdata (<a href="https://www.ine.es/ftp/microdatos/emptiem/datos_2425.zip" target="_blank" rel="noopener">datos_2425.zip</a>). scripts/microdatos_reloj.py in this site's repository rebuilds data/reloj_2425.json from it.</dd>
   </dl>
 </details>
-<p class="bg-note" style="margin-top:var(--cds-gap-md)">Share of people whose main activity in each ten-minute slot falls in each group, on an average day of the week. Computed from the INE 2024-2025 microdata (<a href="https://www.ine.es/ftp/microdatos/emptiem/datos_2425.zip" target="_blank" rel="noopener">datos_2425.zip</a>), weighting each diary by day type.</p>
 </div>
 
 <div class="bg-panel" id="panel-social" role="tabpanel" aria-labelledby="tab-social" hidden>
@@ -406,8 +405,8 @@
 </div>
 </main>
 <script src="js/d3.v7.min.js"></script>
-<script src="js/dash.js?v=14"></script>
-<script src="js/page.js?v=14"></script>
-<script src="js/more.js?v=14"></script>
+<script src="js/dash.js?v=15"></script>
+<script src="js/page.js?v=15"></script>
+<script src="js/more.js?v=15"></script>
 </body>
 </html>
