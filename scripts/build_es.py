@@ -221,6 +221,17 @@ TR = {
 'People': 'Personas', 'Everyone aged 10 and over': 'Todos, de 10 y más años', 'Living with a child under 10': 'Viven con un niño menor de 10 años',
 '"Living with a child under 10": people aged 16 and over in a household with at least one member under 10, whether or not the child is theirs.':
   '«Viven con un niño menor de 10 años»: personas de 16 y más años en un hogar con al menos un miembro menor de 10, sea o no su hijo.',
+# Couples
+'Paid and unpaid work in couples': 'Trabajo pagado y sin pagar en la pareja',
+'In couples aged 25 to 64, adding up paid work and household and family care, women work slightly more than men. But only ': 'En las parejas de 25 a 64 años, sumando trabajo remunerado y hogar y familia, las mujeres trabajan algo más que los hombres. Pero solo el ',
+"% of women's work is paid, against ": '% del trabajo de ellas está pagado, frente al ',
+"% of men's. When both have a job (": '% del de ellos. Cuando trabajan los dos (',
+'% of couples), she still does more housework and care; when only she has a job, he does ': '% de las parejas), ella sigue haciendo más tareas de casa y cuidados; cuando solo trabaja ella, él dedica ',
+' minutes a day, less than she does when only he has one (': ' minutos al día, menos que ella cuando solo trabaja él (',
+'Light shade: paid work · Dark shade: household and family': 'Tono claro: trabajo remunerado · Tono oscuro: hogar y familia',
+"Hours a day, averaged over every day of the year. Couples of a man and a woman living together (the household's reference person and their partner), both aged 25 to 64. Has a job: worked in the reference week or was temporarily away from a job. Paid work includes commuting; household and family includes the travel it involves. From the ":
+  'Horas al día, de media en todos los días del año. Parejas de un hombre y una mujer que conviven (la persona de referencia del hogar y su pareja), ambos de 25 a 64 años. Tiene empleo: trabajó la semana de referencia o estaba ausente temporalmente de su trabajo. El trabajo remunerado incluye los trayectos; hogar y familia, los desplazamientos que conlleva. Calculado con los ',
+'INE 2024-2025 microdata': 'microdatos del INE 2024-2025', '; 5,392 couples.': '; 5.392 parejas.',
 }
 SKIP = {'EN', 'ES', 'Leer en castellano'}
 

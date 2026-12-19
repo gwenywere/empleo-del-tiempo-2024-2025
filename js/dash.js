@@ -9,9 +9,10 @@ window.dash = (() => {
     household_age: ['data/hogar_edad_2425.json', 'json'],
     redes: ['data/redes_2425.json', 'json'],
     reloj: ['data/reloj_2425.json', 'json'],
-    brecha: ['data/brecha_eet.json', 'json']
+    brecha: ['data/brecha_eet.json', 'json'],
+    parejas: ['data/parejas_2425.json', 'json']
   };
-  const DATA_V = '27';
+  const DATA_V = '29';
   const calcs = new Map(), draws = new Map(), store = new Map(), listeners = [];
   let state = 'loading';
 

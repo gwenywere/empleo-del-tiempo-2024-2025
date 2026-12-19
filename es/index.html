@@ -120,6 +120,14 @@
   <div class="bg-chart dash-skeleton" data-draw="dumbbell-edad" data-source="by_age" style="min-height:180px"></div>
 </section>
 
+<section class="bg-card" id="couples">
+  <h2 class="bg-h2">Trabajo pagado y sin pagar en la pareja</h2>
+  <p class="bg-p">En las parejas de 25 a 64 años, sumando trabajo remunerado y hogar y familia, las mujeres trabajan algo más que los hombres. Pero solo el <b data-draw="num" data-source="parejas" data-field="paid_share" data-where="group=All couples&amp;sex=Women">—</b>% del trabajo de ellas está pagado, frente al <b data-draw="num" data-source="parejas" data-field="paid_share" data-where="group=All couples&amp;sex=Men">—</b>% del de ellos. Cuando trabajan los dos (<b data-draw="num" data-source="parejas" data-field="couples_pct" data-where="group=Both work&amp;sex=Women">—</b>% de las parejas), ella sigue haciendo más tareas de casa y cuidados; cuando solo trabaja ella, él dedica <b data-draw="num" data-source="parejas" data-field="unpaid" data-where="group=Only she works&amp;sex=Men">—</b> minutos al día, menos que ella cuando solo trabaja él (<b data-draw="num" data-source="parejas" data-field="unpaid" data-where="group=Only he works&amp;sex=Women">—</b>).</p>
+  <div class="bg-legend" style="margin-bottom:var(--cds-gap-sm)"><span><span class="bg-sq bg-sq-h"></span>Hombres</span><span><span class="bg-sq bg-sq-m"></span>Mujeres</span><span>Tono claro: trabajo remunerado · Tono oscuro: hogar y familia</span></div>
+  <div class="bg-chart dash-skeleton" data-draw="parejas" data-source="parejas" style="min-height:460px"></div>
+  <p class="bg-note">Horas al día, de media en todos los días del año. Parejas de un hombre y una mujer que conviven (la persona de referencia del hogar y su pareja), ambos de 25 a 64 años. Tiene empleo: trabajó la semana de referencia o estaba ausente temporalmente de su trabajo. El trabajo remunerado incluye los trayectos; hogar y familia, los desplazamientos que conlleva. Calculado con los <a href="https://www.ine.es/ftp/microdatos/emptiem/datos_2425.zip" target="_blank" rel="noopener">microdatos del INE 2024-2025</a>; 5.392 parejas.</p>
+</section>
+
 <section class="bg-card" id="household">
   <h2 class="bg-h2">Qué cambia al vivir en pareja</h2>
   <p class="bg-p">Sumando todas las edades, los hombres en pareja sin hijos parecen hacer menos trabajo remunerado que los que viven solos (<b data-draw="num" data-source="household_age" data-field="men" data-where="household_type=Couple without children&amp;age_group=All ages&amp;indicator=paid_work">—</b> frente a <b data-draw="num" data-source="household_age" data-field="men" data-where="household_type=Lives alone&amp;age_group=All ages&amp;indicator=paid_work">—</b> min al día), con una brecha mayor en el hogar (<b data-draw="num" data-source="household_age" data-field="gap" data-where="household_type=Couple without children&amp;age_group=All ages&amp;indicator=household">—</b> frente a <b data-draw="num" data-source="household_age" data-field="gap" data-where="household_type=Lives alone&amp;age_group=All ages&amp;indicator=household">—</b>). Es sobre todo la edad: el <b data-draw="num" data-source="household_age" data-field="pct_men_in_age" data-where="household_type=Couple without children&amp;age_group=65 and over&amp;indicator=household">—</b>% de ellos tiene 65 años o más, frente al <b data-draw="num" data-source="household_age" data-field="pct_men_in_age" data-where="household_type=Lives alone&amp;age_group=65 and over&amp;indicator=household">—</b>% de los que viven solos.</p>
@@ -470,10 +478,10 @@
 </main>
 <script>window.BG_ROOT = "../";</script>
 <script src="../js/d3.v7.min.js"></script>
-<script src="../js/i18n.js?v=27"></script>
-<script src="../js/dash.js?v=27"></script>
-<script src="../js/page.js?v=27"></script>
-<script src="../js/more.js?v=27"></script>
+<script src="../js/i18n.js?v=28"></script>
+<script src="../js/dash.js?v=29"></script>
+<script src="../js/page.js?v=29"></script>
+<script src="../js/more.js?v=28"></script>
 <script src="../js/trend.js?v=28"></script>
 </body>
 </html>

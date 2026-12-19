@@ -268,6 +268,49 @@ dash.draw('apilado-edad', (el) => {
   ])).on('mouseleave', () => tip.hide());
 });
 
+// Couples (microdata): paid and unpaid work of each partner by who has a job. Same shading as the chart by age:
+// light = paid work, dark = household and family.
+dash.draw('parejas', (el) => {
+  const rows = BG.ready(el, 'parejas'); if (!rows) return;
+  const groups = ['All couples', 'Both work', 'Only he works', 'Only she works', 'Neither works'];
+  const NAME = { 'All couples': BG.tr('All couples', 'Todas las parejas'), 'Both work': BG.tr('Both have a job', 'Trabajan los dos'), 'Only he works': BG.tr('Only he has a job', 'Solo trabaja él'), 'Only she works': BG.tr('Only she has a job', 'Solo trabaja ella'), 'Neither works': BG.tr('Neither has a job', 'No trabaja ninguno') };
+  const get = (g, s) => rows.find((r) => r.group === g && r.sex === s);
+  el.replaceChildren();
+  const W = Math.max(280, el.clientWidth), barH = 20, gapIn = 4, headH = 26, groupH = headH + barH * 2 + gapIn + 18, top = 18;
+  const svg = d3.select(el).append('svg').attr('width', W).attr('role', 'img')
+    .attr('aria-label', BG.tr('Hours a day of paid and unpaid work of each partner in couples, by who has a job', 'Horas al día de trabajo pagado y sin pagar de cada miembro de la pareja, según quién tiene empleo'));
+  const sexName = { Women: BG.tr('She', 'Ella'), Men: BG.tr('He', 'Él') };
+  const left = BG.labelWidth(svg, Object.values(sexName)) + 12, right = 50;
+  const H = top + groups.length * groupH; svg.attr('height', H);
+  const x = d3.scaleLinear().domain([0, Math.max(540, d3.max(rows, (r) => r.total))]).range([left, W - right]);
+  const ticks = d3.range(0, x.domain()[1] + 1, W < 500 ? 240 : 120);
+  svg.append('g').selectAll('text').data(ticks).join('text').attr('x', (d) => x(d)).attr('y', top - 10).attr('text-anchor', 'middle').text((d) => d / 60 + ' h');
+  const tip = BG.tip(el);
+  const fits = (v, txt) => x(v) - x(0) > txt.length * 7 + 8;
+  groups.forEach((gname, i) => {
+    const y0 = top + i * groupH + 4, w = get(gname, 'Women');
+    // grid only behind the bars, so it never crosses the group titles
+    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', (d) => x(d)).attr('x2', (d) => x(d)).attr('y1', y0 + headH - 4).attr('y2', y0 + headH + barH * 2 + gapIn + 4).style('stroke', (d) => d ? 'var(--cds-chart-grid)' : 'var(--cds-chart-axis)');
+    svg.append('text').attr('x', 0).attr('y', y0 + 12).attr('class', 'bg-strong').style('font-weight', 600)
+      .text(NAME[gname] + (gname === 'All couples' ? '' : ' · ' + BG.n(w.couples_pct, 0) + BG.tr('% of couples', '% de las parejas')));
+    ['Women', 'Men'].forEach((sex, k) => {
+      const d = get(gname, sex), col = sex === 'Men' ? BG.C.men : BG.C.women, y = y0 + headH + k * (barH + gapIn);
+      const g = svg.append('g').attr('transform', `translate(0,${y})`);
+      g.append('text').attr('x', left - 8).attr('y', barH / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text(sexName[sex]);
+      g.append('rect').attr('x', x(0)).attr('height', barH).attr('width', Math.max(0, x(d.paid) - x(0))).style('fill', col).style('opacity', 0.4);
+      g.append('rect').attr('x', x(d.paid) + (d.paid > 5 ? 2 : 0)).attr('height', barH).attr('width', Math.max(0, x(d.total) - x(d.paid) - (d.paid > 5 ? 2 : 0))).style('fill', col);
+      if (fits(d.paid, BG.hhmm(d.paid))) g.append('text').attr('x', x(d.paid / 2)).attr('y', barH / 2).attr('dy', '0.35em').attr('text-anchor', 'middle').attr('class', 'bg-strong').style('font-variant-numeric', 'tabular-nums').text(BG.hhmm(d.paid));
+      if (fits(d.unpaid, BG.hhmm(d.unpaid))) g.append('text').attr('x', x(d.paid + d.unpaid / 2)).attr('y', barH / 2).attr('dy', '0.35em').attr('text-anchor', 'middle').style('fill', '#FFFFFF').style('font-variant-numeric', 'tabular-nums').text(BG.hhmm(d.unpaid));
+      g.append('text').attr('x', x(d.total) + 6).attr('y', barH / 2).attr('dy', '0.35em').attr('class', 'bg-strong').style('font-weight', 600).style('font-variant-numeric', 'tabular-nums').text(BG.hhmm(d.total));
+      g.append('rect').attr('x', 0).attr('width', W).attr('height', barH + gapIn).style('fill', 'transparent')
+        .on('mousemove', (event) => tip.show(event, NAME[gname] + ' · ' + (sex === 'Men' ? BG.L('Men') : BG.L('Women')), [
+          BG.L('Paid work') + ': ' + BG.hhmm(d.paid), BG.tr('Unpaid (household and family): ', 'Sin pagar (hogar y familia): ') + BG.hhmm(d.unpaid),
+          'Total: ' + BG.hhmm(d.total) + ' · ' + BG.n(d.paid_share, 0) + BG.tr('% paid', '% pagado'), BG.tr('Couples in the sample: ', 'Parejas en la muestra: ') + d.n.toLocaleString(BG.LANG === 'es' ? 'es-ES' : 'en-GB')
+        ])).on('mouseleave', () => tip.hide());
+    });
+  });
+});
+
 dash.draw('dumbbell-edad', (el) => {
   const rows = BG.ready(el, 'by_age'); if (!rows) return;
   const ind = BG.state.edad;

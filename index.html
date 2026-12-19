@@ -120,6 +120,14 @@
   <div class="bg-chart dash-skeleton" data-draw="dumbbell-edad" data-source="by_age" style="min-height:180px"></div>
 </section>
 
+<section class="bg-card" id="couples">
+  <h2 class="bg-h2">Paid and unpaid work in couples</h2>
+  <p class="bg-p">In couples aged 25 to 64, adding up paid work and household and family care, women work slightly more than men. But only <b data-draw="num" data-source="parejas" data-field="paid_share" data-where="group=All couples&amp;sex=Women">—</b>% of women's work is paid, against <b data-draw="num" data-source="parejas" data-field="paid_share" data-where="group=All couples&amp;sex=Men">—</b>% of men's. When both have a job (<b data-draw="num" data-source="parejas" data-field="couples_pct" data-where="group=Both work&amp;sex=Women">—</b>% of couples), she still does more housework and care; when only she has a job, he does <b data-draw="num" data-source="parejas" data-field="unpaid" data-where="group=Only she works&amp;sex=Men">—</b> minutes a day, less than she does when only he has one (<b data-draw="num" data-source="parejas" data-field="unpaid" data-where="group=Only he works&amp;sex=Women">—</b>).</p>
+  <div class="bg-legend" style="margin-bottom:var(--cds-gap-sm)"><span><span class="bg-sq bg-sq-h"></span>Men</span><span><span class="bg-sq bg-sq-m"></span>Women</span><span>Light shade: paid work · Dark shade: household and family</span></div>
+  <div class="bg-chart dash-skeleton" data-draw="parejas" data-source="parejas" style="min-height:460px"></div>
+  <p class="bg-note">Hours a day, averaged over every day of the year. Couples of a man and a woman living together (the household's reference person and their partner), both aged 25 to 64. Has a job: worked in the reference week or was temporarily away from a job. Paid work includes commuting; household and family includes the travel it involves. From the <a href="https://www.ine.es/ftp/microdatos/emptiem/datos_2425.zip" target="_blank" rel="noopener">INE 2024-2025 microdata</a>; 5,392 couples.</p>
+</section>
+
 <section class="bg-card" id="household">
   <h2 class="bg-h2">What changes when living as a couple</h2>
   <p class="bg-p">Across all ages, men in couples without children seem to do less paid work than men living alone (<b data-draw="num" data-source="household_age" data-field="men" data-where="household_type=Couple without children&amp;age_group=All ages&amp;indicator=paid_work">—</b> vs <b data-draw="num" data-source="household_age" data-field="men" data-where="household_type=Lives alone&amp;age_group=All ages&amp;indicator=paid_work">—</b> min a day), with a larger household gap (<b data-draw="num" data-source="household_age" data-field="gap" data-where="household_type=Couple without children&amp;age_group=All ages&amp;indicator=household">—</b> vs <b data-draw="num" data-source="household_age" data-field="gap" data-where="household_type=Lives alone&amp;age_group=All ages&amp;indicator=household">—</b>). That is mostly age: <b data-draw="num" data-source="household_age" data-field="pct_men_in_age" data-where="household_type=Couple without children&amp;age_group=65 and over&amp;indicator=household">—</b>% of them are 65 or over, against <b data-draw="num" data-source="household_age" data-field="pct_men_in_age" data-where="household_type=Lives alone&amp;age_group=65 and over&amp;indicator=household">—</b>% of men living alone.</p>
@@ -469,10 +477,10 @@
 </div>
 </main>
 <script src="js/d3.v7.min.js"></script>
-<script src="js/i18n.js?v=27"></script>
-<script src="js/dash.js?v=27"></script>
-<script src="js/page.js?v=27"></script>
-<script src="js/more.js?v=27"></script>
+<script src="js/i18n.js?v=28"></script>
+<script src="js/dash.js?v=29"></script>
+<script src="js/page.js?v=29"></script>
+<script src="js/more.js?v=28"></script>
 <script src="js/trend.js?v=28"></script>
 </body>
 </html>

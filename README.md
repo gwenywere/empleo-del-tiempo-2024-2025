@@ -23,6 +23,8 @@ Open `index.html` through a local server (`python3 -m http.server`), or the GitH
   social media through the day and what people do while on it; built from the same microdata by `scripts/microdatos_redes.py`.
 - `data/reloj_2425.json`: % of people in each of the 11 activity groups (main activity) in each ten-minute slot,
   by sex and age; built from the same microdata by `scripts/microdatos_reloj.py`.
+- `data/parejas_2425.json`: paid and unpaid work of each partner in different-sex couples aged 25 to 64, by who has a job;
+  built from the 2024-2025 microdata by `scripts/microdatos_parejas.py`.
 - `data/brecha_eet.json`: minutes a day, % who do it and minutes among those who do it, by survey (2002-03, 2009-10,
   2024-25), sex, age (and people living with a child under 10) and activity (1 and 2 digits); built from the microdata of the three surveys by
   `scripts/microdatos_brecha.py`. Every survey is re-weighted so each day of the week counts 1/7; the 2009-10 and
