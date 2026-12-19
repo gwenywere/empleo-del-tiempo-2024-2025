@@ -49,8 +49,9 @@ dash.draw('trend-legend', (el) => {
 });
 
 // ---------- 1. Small multiples: women and men in each survey ----------
-// panels: [code, title, note]; pop: 'All ages' or BG.TR_KIDS.
-BG.trMulti = (el, rows, panels, pop) => {
+// panels: [code, title, note]; pop: 'All ages' or BG.TR_KIDS; scalePops: populations sharing the y scale,
+// so switching between them moves the lines instead of rescaling the axis.
+BG.trMulti = (el, rows, panels, pop, scalePops = [pop]) => {
   el.replaceChildren();
   for (const [code, title, note] of panels) {
     const pts = BG.ED.map((e) => BG.trGet(rows, e, pop, code));
@@ -64,7 +65,7 @@ BG.trMulti = (el, rows, panels, pop) => {
     const svg = d3.select(box).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
       .attr('aria-label', title + BG.tr(': minutes a day of women and men in each survey', ': minutos al día de mujeres y hombres en cada encuesta'));
     const x = d3.scaleLinear().domain([2002.5, 2024.5]).range([left, W - right]);
-    const max = d3.max(pts, (p) => Math.max(p.women, p.men));
+    const max = d3.max(scalePops.flatMap((sp) => BG.ED.map((e) => BG.trGet(rows, e, sp, code))), (p) => Math.max(p.women, p.men));
     const ticks = BG.durTicks(0, max, 3);
     if (ticks[ticks.length - 1] < max) ticks.push(ticks[ticks.length - 1] + (ticks[1] - ticks[0]));
     const y = d3.scaleLinear().domain([0, ticks[ticks.length - 1]]).range([H - bottom, top]);
@@ -115,7 +116,7 @@ dash.draw('trend-care', (el) => {
     ['house', BG.tr('Housework', 'Tareas de casa'), BG.tr('Cooking, cleaning, laundry, shopping, repairs, garden and pets', 'Cocina, limpieza, ropa, compras, reparaciones, jardín y animales')],
     ['38', BG.L('Childcare'), pct('38')],
     ['1', BG.L('Paid work'), BG.tr('Including second jobs and related activities', 'Incluye segundos empleos y actividades relacionadas')]
-  ], BG.TR_POP);
+  ], BG.TR_POP, ['All ages', BG.TR_KIDS]);
 });
 
 // Rows of three dots (one per survey) joined by a line, on a shared x scale.
