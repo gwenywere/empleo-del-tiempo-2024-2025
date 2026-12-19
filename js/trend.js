@@ -186,3 +186,57 @@ dash.draw('trend-age', (el) => {
     rightHead: '2024-25', right: (d) => BG.abs(d.last), rightCol: (d) => BG.colDif(d.last)
   });
 });
+
+// ---------- 4. How the day changed, 2009-10 to 2024-25, with the same profile ----------
+BG.PF_SAME = true;
+BG.PF_NAME = {
+  'Sleep': BG.tr('Sleep', 'Dormir'), 'Eating': BG.tr('Eating', 'Comer'), 'Personal care': BG.tr('Personal care', 'Aseo y cuidado personal'),
+  'Paid work': BG.tr('Paid work', 'Trabajo remunerado'), 'Housework': BG.tr('Housework', 'Tareas de casa'), 'Childcare': BG.tr('Childcare', 'Cuidado de hijos'),
+  'Study, adult care, volunteering and other': BG.tr('Study, adult care, volunteering and other', 'Estudios, cuidado de adultos, voluntariado y otros'),
+  'Social life and going out': BG.tr('Social life and going out', 'Vida social y salir'), 'Sport and walks': BG.tr('Sport and walks', 'Deporte y paseos'),
+  'Reading, hobbies, games and rest': BG.tr('Reading, hobbies, games and rest', 'Lectura, aficiones, juegos y descanso'),
+  'TV, video and radio': BG.tr('TV, video and radio', 'Televisión, vídeo y radio')
+};
+document.querySelectorAll('.bg-pfmode').forEach((b) => b.addEventListener('click', () => {
+  BG.PF_SAME = b.dataset.v === 'same';
+  document.querySelectorAll('.bg-pfmode').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+  dash.draw('trend-profile');
+}));
+dash.draw('trend-profile', (el) => {
+  const rows = BG.ready(el, 'perfil'); if (!rows) return;
+  el.replaceChildren();
+  const key = BG.PF_SAME ? 'change_same' : 'change';
+  const get = (a, s) => rows.find((r) => r.activity === a && r.sex === s);
+  const data = [...new Set(rows.map((r) => r.activity))].map((a) => ({ a, label: BG.PF_NAME[a] || a, w: get(a, 'Women'), m: get(a, 'Men') }))
+    .sort((p, q) => p.w.change_same - q.w.change_same);   // fixed order, so switching mode only moves the dots
+  const sexes = [['w', BG.C.women, 'Women'], ['m', BG.C.men, 'Men']];
+  const W = Math.max(280, el.clientWidth), top = 24, bottom = 6;
+  const svg = d3.select(el).append('svg').attr('width', W).attr('role', 'img')
+    .attr('aria-label', BG.tr('Change in minutes a day spent on each activity by women and men aged 25 to 54, 2009-10 to 2024-25', 'Cambio en los minutos al día dedicados a cada actividad por mujeres y hombres de 25 a 54 años, de 2009-10 a 2024-25'));
+  const lw = BG.labelWidth(svg, data.map((d) => d.label)) + 14, stack = lw > W * 0.38;
+  const rowH = stack ? 50 : 36, left = stack ? 8 : lw, lab = 34;
+  const H = top + data.length * rowH + bottom; svg.attr('height', H);
+  // the same scale in both modes, so switching shows how much the profile matters
+  const m = Math.max(10, d3.max(rows, (r) => Math.max(Math.abs(r.change), Math.abs(r.change_same))));
+  const x = d3.scaleLinear().domain([-m, m]).nice().range([left + lab, W - lab]);
+  const ticks = x.ticks(Math.max(2, Math.floor((W - left - 2 * lab) / 60)));
+  svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', (d) => x(d)).attr('x2', (d) => x(d)).attr('y1', top - 6).attr('y2', H - bottom)
+    .style('stroke', (d) => d === 0 ? 'var(--cds-chart-axis)' : 'var(--cds-chart-grid)');
+  svg.append('g').selectAll('text').data(ticks).join('text').attr('x', (d) => x(d)).attr('y', top - 12).attr('text-anchor', 'middle').text((d) => BG.sgn(d).replace(/^$/, '0'));
+  const tip = BG.tip(el);
+  const g = svg.append('g').selectAll('g').data(data).join('g').attr('transform', (d, i) => `translate(0,${top + i * rowH})`);
+  g.append('rect').attr('width', W).attr('height', rowH).style('fill', 'transparent');
+  g.append('text').attr('x', stack ? 0 : left - 12).attr('y', stack ? 10 : rowH / 2).attr('dy', '0.35em').attr('text-anchor', stack ? 'start' : 'end').attr('class', 'bg-strong').text((d) => d.label);
+  sexes.forEach(([s, col], i) => {
+    const y = stack ? 24 + i * 14 : rowH / 2 - 6 + i * 12;
+    g.append('line').attr('y1', y).attr('y2', y).attr('x1', x(0)).attr('x2', (d) => x(d[s][key])).style('stroke', col).attr('stroke-width', 2);
+    g.append('circle').attr('cy', y).attr('cx', (d) => x(d[s][key])).attr('r', 5).style('fill', col).style('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+    g.append('text').attr('y', y).attr('dy', '0.35em').style('font-variant-numeric', 'tabular-nums')
+      .attr('x', (d) => x(d[s][key]) + (d[s][key] < 0 ? -9 : 9)).attr('text-anchor', (d) => d[s][key] < 0 ? 'end' : 'start')
+      .text((d) => { const r = Math.round(d[s][key]); return r === 0 ? '0' : BG.sgn(r); });
+  });
+  const lines = (r, s) => [BG.L(s) + ': ' + BG.n(r.m_0910, 0) + ' → ' + BG.n(r.m_2425, 0) + ' min (' + BG.sgn(r.change) + ')',
+    BG.tr('  same profile: ', '  mismo perfil: ') + BG.n(r.m_2425_same, 0) + ' min (' + BG.sgn(r.change_same) + ')'];
+  g.on('mousemove', (event, d) => tip.show(event, d.label, [...lines(d.w, 'Women'), ...lines(d.m, 'Men'), BG.tr('Minutes a day, 2009-10 → 2024-25.', 'Minutos al día, 2009-10 → 2024-25.')]))
+    .on('mouseleave', () => tip.hide());
+});

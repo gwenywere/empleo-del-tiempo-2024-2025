@@ -11,9 +11,10 @@ window.dash = (() => {
     reloj: ['data/reloj_2425.json', 'json'],
     brecha: ['data/brecha_eet.json', 'json'],
     parejas: ['data/parejas_2425.json', 'json'],
-    clase: ['data/clase_2425.json', 'json']
+    clase: ['data/clase_2425.json', 'json'],
+    perfil: ['data/perfil_eet.json', 'json']
   };
-  const DATA_V = '30';
+  const DATA_V = '31';
   const calcs = new Map(), draws = new Map(), store = new Map(), listeners = [];
   let state = 'loading';
 
