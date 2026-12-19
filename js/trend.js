@@ -55,6 +55,7 @@ BG.trMulti = (el, rows, panels, pop, scalePops = [pop]) => {
   el.replaceChildren();
   for (const [code, title, note] of panels) {
     const pts = BG.ED.map((e) => BG.trGet(rows, e, pop, code));
+    if (pts.some((p) => !p)) continue;
     const box = document.createElement('div'); box.className = 'bg-mini'; el.append(box);
     const h = document.createElement('h3'); h.className = 'bg-mini-t'; h.textContent = title; box.append(h);
     const sub = document.createElement('p'); sub.className = 'bg-mini-s';
@@ -65,7 +66,7 @@ BG.trMulti = (el, rows, panels, pop, scalePops = [pop]) => {
     const svg = d3.select(box).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
       .attr('aria-label', title + BG.tr(': minutes a day of women and men in each survey', ': minutos al día de mujeres y hombres en cada encuesta'));
     const x = d3.scaleLinear().domain([2002.5, 2024.5]).range([left, W - right]);
-    const max = d3.max(scalePops.flatMap((sp) => BG.ED.map((e) => BG.trGet(rows, e, sp, code))), (p) => Math.max(p.women, p.men));
+    const max = d3.max(scalePops.flatMap((sp) => BG.ED.map((e) => BG.trGet(rows, e, sp, code))).filter(Boolean), (p) => Math.max(p.women, p.men));
     const ticks = BG.durTicks(0, max, 3);
     if (ticks[ticks.length - 1] < max) ticks.push(ticks[ticks.length - 1] + (ticks[1] - ticks[0]));
     const y = d3.scaleLinear().domain([0, ticks[ticks.length - 1]]).range([H - bottom, top]);
@@ -111,7 +112,7 @@ document.querySelectorAll('.bg-trpop').forEach((b) => b.addEventListener('click'
 }));
 dash.draw('trend-care', (el) => {
   const rows = BG.ready(el, 'trend'); if (!rows) return;
-  const pct = (c) => { const r = BG.trGet(rows, '2024-25', BG.TR_POP, c); return BG.tr('In 2024-25, ', 'En 2024-25, ') + BG.n(r.women_pct, 0) + BG.tr('% of women and ', '% de las mujeres y ') + BG.n(r.men_pct, 0) + BG.tr('% of men did it', '% de los hombres lo hicieron'); };
+  const pct = (c) => { const r = BG.trGet(rows, '2024-25', BG.TR_POP, c); if (!r) return ''; return BG.tr('In 2024-25, ', 'En 2024-25, ') + BG.n(r.women_pct, 0) + BG.tr('% of women and ', '% de las mujeres y ') + BG.n(r.men_pct, 0) + BG.tr('% of men did it', '% de los hombres lo hicieron'); };
   BG.trMulti(el, rows, [
     ['house', BG.tr('Housework', 'Tareas de casa'), BG.tr('Cooking, cleaning, laundry, shopping, repairs, garden and pets', 'Cocina, limpieza, ropa, compras, reparaciones, jardín y animales')],
     ['38', BG.L('Childcare'), pct('38')],

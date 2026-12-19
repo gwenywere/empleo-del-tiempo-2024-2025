@@ -11,6 +11,7 @@ window.dash = (() => {
     reloj: ['data/reloj_2425.json', 'json'],
     brecha: ['data/brecha_eet.json', 'json']
   };
+  const DATA_V = '27';
   const calcs = new Map(), draws = new Map(), store = new Map(), listeners = [];
   let state = 'loading';
 
@@ -23,7 +24,8 @@ window.dash = (() => {
   const runAll = () => { listeners.forEach((f) => f()); draws.forEach((_, n) => run(n)); };
 
   const load = async ([url, kind]) => {
-    const r = await fetch((window.BG_ROOT || '') + url); if (!r.ok) throw new Error(url + ': ' + r.status);
+    // DATA_V changes whenever a data file is rebuilt, so browsers never mix new code with old cached data.
+    const r = await fetch((window.BG_ROOT || '') + url + '?v=' + DATA_V); if (!r.ok) throw new Error(url + ': ' + r.status);
     if (kind === 'json') { const j = await r.json(); return Array.isArray(j) ? j : j.rows; }
     return d3.tsvParse((await r.text()).replace(/^﻿/, ''));
   };
