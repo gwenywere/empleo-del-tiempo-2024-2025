@@ -160,7 +160,7 @@ BG.dumbbell = (el, rows, o) => {
   g.on('mousemove', (event, d) => tip.show(event, d.label, [
     BG.L('Men') + ': ' + (d.h == null ? BG.L('no data') : Math.round(d.h) + ' min (' + BG.hm(d.h) + ')'),
     BG.L('Women') + ': ' + (d.m == null ? BG.L('no data') : Math.round(d.m) + ' min (' + BG.hm(d.m) + ')'),
-    BG.L('Gap') + ': ' + BG.mas(dif(d))
+    BG.L('Gap') + ': ' + BG.mas(dif(d)), ...(d.more || [])
   ])).on('mouseleave', () => tip.hide());
 };
 
@@ -309,6 +309,52 @@ dash.draw('parejas', (el) => {
         ])).on('mouseleave', () => tip.hide());
     });
   });
+});
+
+// Household and family care by education, income and occupation (microdata, ages 25-64).
+BG.CLASE = 'Education';
+BG.CLASE_NAME = {
+  'All aged 25-64': BG.tr('All aged 25-64', 'Todos de 25 a 64'),
+  Low: BG.tr('Up to lower secondary', 'Hasta la ESO'), Medium: BG.tr('Upper secondary or vocational', 'Bachillerato o FP'), University: BG.tr('University', 'Universitarios'),
+  'Quintile 1': BG.tr('Poorest 20%', '20% más pobre'), 'Quintile 2': BG.tr('Second 20%', 'Segundo 20%'), 'Quintile 3': BG.tr('Middle 20%', '20% central'), 'Quintile 4': BG.tr('Fourth 20%', 'Cuarto 20%'), 'Quintile 5': BG.tr('Richest 20%', '20% más rico'),
+  'Managers and professionals': BG.tr('Managers and professionals', 'Directivos y profesionales'), 'Technicians and clerical': BG.tr('Technicians and clerical', 'Técnicos y administrativos'),
+  'Services and sales': BG.tr('Services and sales', 'Servicios y ventas'), Manual: BG.tr('Manual work', 'Trabajos manuales')
+};
+// Shorter names on narrow screens, where the label column is limited.
+BG.CLASE_SHORT = {
+  'All aged 25-64': BG.tr('All 25-64', 'Todos 25-64'), Low: BG.tr('Lower secondary', 'Hasta ESO'), Medium: BG.tr('Upper sec. / VET', 'Bachiller. / FP'), University: BG.tr('University', 'Universidad'),
+  'Managers and professionals': BG.tr('Managers, prof.', 'Directivos, prof.'), 'Technicians and clerical': BG.tr('Technicians, clerks', 'Técnicos, admin.'),
+  'Services and sales': BG.tr('Services, sales', 'Servicios, ventas'), Manual: BG.tr('Manual work', 'Manuales')
+};
+BG.claseName = (el, g) => (el.clientWidth < 520 && BG.CLASE_SHORT[g]) || BG.CLASE_NAME[g];
+BG.claseRows = (rows) => rows.filter((r) => r.dim === 'All' || r.dim === BG.CLASE);
+document.querySelectorAll('.bg-clase').forEach((b) => b.addEventListener('click', () => {
+  BG.CLASE = b.dataset.v;
+  document.querySelectorAll('.bg-clase').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+  dash.draw('clase'); dash.draw('clase-help');
+}));
+dash.draw('clase', (el) => {
+  const rows = BG.ready(el, 'clase'); if (!rows) return;
+  BG.dumbbell(el, BG.claseRows(rows).map((r) => ({
+    label: BG.claseName(el, r.group), strong: r.dim === 'All', h: r.men, m: r.women,
+    more: [BG.L('Paid work') + ': ' + BG.L('Women').toLowerCase() + ' ' + r.women_paid + ' min, ' + BG.L('Men').toLowerCase() + ' ' + r.men_paid + ' min',
+      BG.tr('Sample: ', 'Muestra: ') + r.n_women + BG.tr(' women, ', ' mujeres, ') + r.n_men + BG.tr(' men', ' hombres')]
+  })), { aria: BG.tr('Minutes a day of household and family care of women and men aged 25 to 64 by ', 'Minutos al día de hogar y familia de mujeres y hombres de 25 a 64 años por ') + BG.CLASE.toLowerCase() });
+});
+dash.draw('clase-help', (el) => {
+  const rows = BG.ready(el, 'clase'); if (!rows) return;
+  const data = BG.claseRows(rows);
+  el.replaceChildren();
+  const W = Math.max(280, el.clientWidth), rowH = 24, top = 4;
+  const svg = d3.select(el).append('svg').attr('width', W).attr('role', 'img')
+    .attr('aria-label', BG.tr('Share of people whose household pays for help with housework', '% de personas en hogares que pagan ayuda para las tareas domésticas'));
+  const left = Math.min(BG.labelWidth(svg, data.map((r) => BG.claseName(el, r.group))) + 14, W * 0.42), right = 44;
+  const H = top + data.length * rowH; svg.attr('height', H);
+  const x = d3.scaleLinear().domain([0, Math.max(15, d3.max(data, (r) => r.help_pct))]).range([left, W - right]);
+  const g = svg.append('g').selectAll('g').data(data).join('g').attr('transform', (d, i) => `translate(0,${top + i * rowH})`);
+  g.append('text').attr('x', left - 12).attr('y', rowH / 2).attr('dy', '0.35em').attr('text-anchor', 'end').attr('class', 'bg-strong').style('font-weight', (d) => d.dim === 'All' ? 600 : null).text((d) => BG.claseName(el, d.group));
+  g.append('rect').attr('x', x(0)).attr('y', 5).attr('height', rowH - 10).attr('width', (d) => Math.max(1, x(d.help_pct) - x(0))).attr('rx', 2).style('fill', 'var(--tr-e2)');
+  g.append('text').attr('x', (d) => x(d.help_pct) + 6).attr('y', rowH / 2).attr('dy', '0.35em').style('font-variant-numeric', 'tabular-nums').text((d) => BG.n(d.help_pct, 0) + '%');
 });
 
 dash.draw('dumbbell-edad', (el) => {

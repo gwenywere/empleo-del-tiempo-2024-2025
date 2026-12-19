@@ -232,6 +232,18 @@ TR = {
 "Hours a day, averaged over every day of the year. Couples of a man and a woman living together (the household's reference person and their partner), both aged 25 to 64. Has a job: worked in the reference week or was temporarily away from a job. Paid work includes commuting; household and family includes the travel it involves. From the ":
   'Horas al día, de media en todos los días del año. Parejas de un hombre y una mujer que conviven (la persona de referencia del hogar y su pareja), ambos de 25 a 64 años. Tiene empleo: trabajó la semana de referencia o estaba ausente temporalmente de su trabajo. El trabajo remunerado incluye los trayectos; hogar y familia, los desplazamientos que conlleva. Calculado con los ',
 'INE 2024-2025 microdata': 'microdatos del INE 2024-2025', '; 5,392 couples.': '; 5.392 parejas.',
+# Class
+'The gap by education, income and occupation': 'La brecha por estudios, renta y ocupación',
+'Among people aged 25 to 64, the household gap is ': 'Entre las personas de 25 a 64 años, la brecha en el hogar es de ',
+' minutes a day in the poorest fifth of households and ': ' minutos al día en el 20% de hogares más pobres y de ',
+" in the richest. Men spend about the same time in every group; what changes is women's time, which falls from ": ' en el 20% más rico. Los hombres dedican casi lo mismo en todos los grupos; lo que cambia es el tiempo de las mujeres, que baja de ',
+' minutes. Better-off women do more paid work, and their households pay for help more often.': ' minutos. Las mujeres con más recursos tienen más trabajo remunerado, y sus hogares pagan ayuda doméstica más a menudo.',
+'Compare by': 'Comparar por', 'Education': 'Estudios', 'Household income': 'Renta del hogar', 'Occupation': 'Ocupación',
+'Household and family care (minutes a day)': 'Hogar y familia (minutos al día)',
+'Live in a household that pays for help with housework (%)': 'Viven en un hogar que paga ayuda para las tareas domésticas (%)',
+'Income: net monthly household income per consumption unit, in fifths. Occupation: only people with a job. Education: highest level completed. From the ':
+  'Renta: ingresos netos mensuales del hogar por unidad de consumo, en quintiles. Ocupación: solo personas con empleo. Estudios: nivel más alto alcanzado. Calculado con los ',
+'; at least 1,000 people in each group.': '; al menos 1.000 personas en cada grupo.',
 }
 SKIP = {'EN', 'ES', 'Leer en castellano'}
 

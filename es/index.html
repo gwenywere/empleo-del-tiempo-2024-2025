@@ -128,6 +128,20 @@
   <p class="bg-note">Horas al día, de media en todos los días del año. Parejas de un hombre y una mujer que conviven (la persona de referencia del hogar y su pareja), ambos de 25 a 64 años. Tiene empleo: trabajó la semana de referencia o estaba ausente temporalmente de su trabajo. El trabajo remunerado incluye los trayectos; hogar y familia, los desplazamientos que conlleva. Calculado con los <a href="https://www.ine.es/ftp/microdatos/emptiem/datos_2425.zip" target="_blank" rel="noopener">microdatos del INE 2024-2025</a>; 5.392 parejas.</p>
 </section>
 
+<section class="bg-card" id="class">
+  <h2 class="bg-h2">La brecha por estudios, renta y ocupación</h2>
+  <p class="bg-p">Entre las personas de 25 a 64 años, la brecha en el hogar es de <b data-draw="num" data-source="clase" data-field="gap" data-where="dim=Income&amp;group=Quintile 1">—</b> minutos al día en el 20% de hogares más pobres y de <b data-draw="num" data-source="clase" data-field="gap" data-where="dim=Income&amp;group=Quintile 5">—</b> en el 20% más rico. Los hombres dedican casi lo mismo en todos los grupos; lo que cambia es el tiempo de las mujeres, que baja de <b data-draw="num" data-source="clase" data-field="women" data-where="dim=Income&amp;group=Quintile 1">—</b> a <b data-draw="num" data-source="clase" data-field="women" data-where="dim=Income&amp;group=Quintile 5">—</b> minutos. Las mujeres con más recursos tienen más trabajo remunerado, y sus hogares pagan ayuda doméstica más a menudo.</p>
+  <div class="bg-controls">
+    <div class="bg-seg" role="group" aria-label="Comparar por"><button type="button" class="bg-clase" data-v="Education" aria-pressed="true">Estudios</button><button type="button" class="bg-clase" data-v="Income" aria-pressed="false">Renta del hogar</button><button type="button" class="bg-clase" data-v="Occupation" aria-pressed="false">Ocupación</button></div>
+    <div class="bg-legend"><span><span class="bg-dot bg-dot-h"></span>Hombres</span><span><span class="bg-dot bg-dot-m"></span>Mujeres</span><span>Brecha: minutos de más, en el color de quien dedica más tiempo</span></div>
+  </div>
+  <h3 class="bg-p" style="margin-bottom:var(--cds-gap-sm)">Hogar y familia (minutos al día)</h3>
+  <div class="bg-chart dash-skeleton" data-draw="clase" data-source="clase" style="min-height:150px"></div>
+  <h3 class="bg-p" style="margin:var(--cds-gap-lg) 0 var(--cds-gap-sm)">Viven en un hogar que paga ayuda para las tareas domésticas (%)</h3>
+  <div class="bg-chart dash-skeleton" data-draw="clase-help" data-source="clase" style="min-height:150px"></div>
+  <p class="bg-note">Renta: ingresos netos mensuales del hogar por unidad de consumo, en quintiles. Ocupación: solo personas con empleo. Estudios: nivel más alto alcanzado. Calculado con los <a href="https://www.ine.es/ftp/microdatos/emptiem/datos_2425.zip" target="_blank" rel="noopener">microdatos del INE 2024-2025</a>; al menos 1.000 personas en cada grupo.</p>
+</section>
+
 <section class="bg-card" id="household">
   <h2 class="bg-h2">Qué cambia al vivir en pareja</h2>
   <p class="bg-p">Sumando todas las edades, los hombres en pareja sin hijos parecen hacer menos trabajo remunerado que los que viven solos (<b data-draw="num" data-source="household_age" data-field="men" data-where="household_type=Couple without children&amp;age_group=All ages&amp;indicator=paid_work">—</b> frente a <b data-draw="num" data-source="household_age" data-field="men" data-where="household_type=Lives alone&amp;age_group=All ages&amp;indicator=paid_work">—</b> min al día), con una brecha mayor en el hogar (<b data-draw="num" data-source="household_age" data-field="gap" data-where="household_type=Couple without children&amp;age_group=All ages&amp;indicator=household">—</b> frente a <b data-draw="num" data-source="household_age" data-field="gap" data-where="household_type=Lives alone&amp;age_group=All ages&amp;indicator=household">—</b>). Es sobre todo la edad: el <b data-draw="num" data-source="household_age" data-field="pct_men_in_age" data-where="household_type=Couple without children&amp;age_group=65 and over&amp;indicator=household">—</b>% de ellos tiene 65 años o más, frente al <b data-draw="num" data-source="household_age" data-field="pct_men_in_age" data-where="household_type=Lives alone&amp;age_group=65 and over&amp;indicator=household">—</b>% de los que viven solos.</p>
@@ -479,8 +493,8 @@
 <script>window.BG_ROOT = "../";</script>
 <script src="../js/d3.v7.min.js"></script>
 <script src="../js/i18n.js?v=28"></script>
-<script src="../js/dash.js?v=29"></script>
-<script src="../js/page.js?v=29"></script>
+<script src="../js/dash.js?v=30"></script>
+<script src="../js/page.js?v=31"></script>
 <script src="../js/more.js?v=28"></script>
 <script src="../js/trend.js?v=28"></script>
 </body>
