@@ -212,6 +212,15 @@ TR = {
   '): 46.774 diarios en 2002-2003, 19.295 en 2009-2010 y 34.319 en 2024-2025. Las tres usan el mismo diario, en tramos de diez minutos, y la misma lista de actividades, y cada una se pondera para que todos los días de la semana cuenten igual. Los resultados coinciden con las tablas publicadas por el INE.',
 ", Encuestas de Empleo del Tiempo 2002-2003, 2009-2010 and 2024-2025. Source tables, microdata extracts and the scripts that build them are in this site's repository.":
   ', Encuestas de Empleo del Tiempo 2002-2003, 2009-2010 y 2024-2025. Las tablas de origen, los extractos de microdatos y los scripts que los generan están en el repositorio de esta web.',
+# Two decades: housework and childcare
+'Housework and childcare': 'Tareas de casa y cuidado de hijos',
+'The household gap shrank mostly in housework, from ': 'La brecha en el hogar se redujo sobre todo en las tareas de casa, de ',
+' minutes a day. Childcare changed more among people living with a child under 10: men\'s time with children rose from ': ' minutos al día. En el cuidado de hijos, el cambio es mayor entre quienes viven con un niño menor de 10 años: el tiempo de los hombres pasó de ',
+" minutes a day, while women's stayed around two hours (": ' minutos al día, mientras que el de las mujeres siguió en torno a dos horas (',
+' and ': ' y ', ').': ').',
+'People': 'Personas', 'Everyone aged 10 and over': 'Todos, de 10 y más años', 'Living with a child under 10': 'Viven con un niño menor de 10 años',
+'"Living with a child under 10": people aged 16 and over in a household with at least one member under 10, whether or not the child is theirs.':
+  '«Viven con un niño menor de 10 años»: personas de 16 y más años en un hogar con al menos un miembro menor de 10, sea o no su hijo.',
 }
 SKIP = {'EN', 'ES', 'Leer en castellano'}
 

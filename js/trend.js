@@ -5,7 +5,9 @@ BG.ED_YEAR = { '2002-03': 2002.5, '2009-10': 2009.5, '2024-25': 2024.5 };
 BG.ED_COL = { '2002-03': 'var(--tr-e1)', '2009-10': 'var(--tr-e2)', '2024-25': 'var(--tr-e3)' };
 BG.edLabel = (e) => e.replace(/^(\d{4})-(\d{2})$/, '$1-20$2');
 BG.TR_SEL = '3';
-BG.TR_NAME = { total: BG.L('Total work'), free: BG.L('Free time') };
+BG.TR_KIDS = 'Lives with a child under 10';
+BG.TR_POP = 'All ages';
+BG.TR_NAME = { total: BG.L('Total work'), free: BG.L('Free time'), house: BG.tr('Housework', 'Tareas de casa') };
 
 // One row per survey, age and activity (plus 'total' = paid + household and 'free' = groups 5 to 8), with both sexes side by side.
 dash.calc('trend', {
@@ -14,9 +16,9 @@ dash.calc('trend', {
   fn: (brecha) => {
     const idx = new Map(brecha.map((r) => [r.edition + '|' + r.sex + '|' + r.age + '|' + r.code, r]));
     const get = (e, s, a, c, f = 'm') => (idx.get(e + '|' + s + '|' + a + '|' + c) || {})[f] ?? (f === 'm' ? 0 : null);
-    const derived = { total: ['1', '3'], free: ['5', '6', '7', '8'] };
+    const derived = { total: ['1', '3'], free: ['5', '6', '7', '8'], house: ['31', '32', '33', '34', '35', '36', '37'] };
     const min = (e, s, a, c) => derived[c] ? d3.sum(derived[c], (k) => get(e, s, a, k)) : get(e, s, a, c);
-    const ages = [...new Set(brecha.map((r) => r.age))], codes = [...new Set(brecha.map((r) => r.code)), 'total', 'free'];
+    const ages = [...new Set(brecha.map((r) => r.age))], codes = [...new Set(brecha.map((r) => r.code)), ...Object.keys(derived)];
     const out = [];
     for (const age of ages) for (const code of codes) for (const edition of BG.ED) {
       const women = min(edition, 'Women', age, code), men = min(edition, 'Men', age, code);
@@ -47,16 +49,17 @@ dash.draw('trend-legend', (el) => {
 });
 
 // ---------- 1. Small multiples: women and men in each survey ----------
-dash.draw('trend-multiples', (el) => {
-  const rows = BG.ready(el, 'trend'); if (!rows) return;
+// panels: [code, title, note]; pop: 'All ages' or BG.TR_KIDS.
+BG.trMulti = (el, rows, panels, pop) => {
   el.replaceChildren();
-  for (const [code, title] of [['1', BG.L('Paid work')], ['3', BG.L('Household and family')], ['total', BG.L('Total work')], ['free', BG.L('Free time')]]) {
-    const pts = BG.ED.map((e) => BG.trGet(rows, e, 'All ages', code));
+  for (const [code, title, note] of panels) {
+    const pts = BG.ED.map((e) => BG.trGet(rows, e, pop, code));
     const box = document.createElement('div'); box.className = 'bg-mini'; el.append(box);
     const h = document.createElement('h3'); h.className = 'bg-mini-t'; h.textContent = title; box.append(h);
     const sub = document.createElement('p'); sub.className = 'bg-mini-s';
     sub.textContent = BG.tr('Gap: ', 'Brecha: ') + pts.map((p) => BG.abs(p.gap)).join(' → ') + ' min' + (pts[2].gap > 0 ? BG.tr(' (women more)', ' (más las mujeres)') : BG.tr(' (men more)', ' (más los hombres)'));
     box.append(sub);
+    if (note) { const n = document.createElement('p'); n.className = 'bg-mini-s'; n.textContent = note; box.append(n); }
     const W = Math.max(220, box.clientWidth), H = 170, top = 18, bottom = 22, left = 40, right = 16;
     const svg = d3.select(box).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
       .attr('aria-label', title + BG.tr(': minutes a day of women and men in each survey', ': minutos al día de mujeres y hombres en cada encuesta'));
@@ -93,6 +96,26 @@ dash.draw('trend-multiples', (el) => {
       })
       .on('mouseleave', () => { cross.style('opacity', 0); tip.hide(); });
   }
+};
+dash.draw('trend-multiples', (el) => {
+  const rows = BG.ready(el, 'trend'); if (!rows) return;
+  BG.trMulti(el, rows, [['1', BG.L('Paid work')], ['3', BG.L('Household and family')], ['total', BG.L('Total work')], ['free', BG.L('Free time')]], 'All ages');
+});
+
+// ---------- 1b. Housework and childcare, for everyone or for people living with a child under 10 ----------
+document.querySelectorAll('.bg-trpop').forEach((b) => b.addEventListener('click', () => {
+  BG.TR_POP = b.dataset.v;
+  document.querySelectorAll('.bg-trpop').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+  dash.draw('trend-care');
+}));
+dash.draw('trend-care', (el) => {
+  const rows = BG.ready(el, 'trend'); if (!rows) return;
+  const pct = (c) => { const r = BG.trGet(rows, '2024-25', BG.TR_POP, c); return BG.tr('In 2024-25, ', 'En 2024-25, ') + BG.n(r.women_pct, 0) + BG.tr('% of women and ', '% de las mujeres y ') + BG.n(r.men_pct, 0) + BG.tr('% of men did it', '% de los hombres lo hicieron'); };
+  BG.trMulti(el, rows, [
+    ['house', BG.tr('Housework', 'Tareas de casa'), BG.tr('Cooking, cleaning, laundry, shopping, repairs, garden and pets', 'Cocina, limpieza, ropa, compras, reparaciones, jardín y animales')],
+    ['38', BG.L('Childcare'), pct('38')],
+    ['1', BG.L('Paid work'), BG.tr('Including second jobs and related activities', 'Incluye segundos empleos y actividades relacionadas')]
+  ], BG.TR_POP);
 });
 
 // Rows of three dots (one per survey) joined by a line, on a shared x scale.

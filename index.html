@@ -7,7 +7,7 @@
 <meta name="description" content="How women and men in Spain split their day between paid work, household and family care and free time, by age, household type and region. INE Time Use Survey 2024-2025.">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/spacegrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=25">
+<link rel="stylesheet" href="css/style.css?v=26">
 <link rel="alternate" hreflang="en" href="./">
 <link rel="alternate" hreflang="es" href="es/">
 </head>
@@ -200,6 +200,17 @@
   <h2 class="bg-h2">Paid work, household and free time in three surveys</h2>
   <div class="bg-legend" style="margin-bottom:var(--cds-gap-sm)"><span><span class="bg-dot bg-dot-m"></span>Women</span><span><span class="bg-dot bg-dot-h"></span>Men</span></div>
   <div class="bg-chart bg-multiples dash-skeleton" data-draw="trend-multiples" data-source="trend" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))"></div>
+</section>
+
+<section class="bg-card" id="trend-care">
+  <h2 class="bg-h2">Housework and childcare</h2>
+  <p class="bg-p">The household gap shrank mostly in housework, from <b data-draw="num" data-source="trend" data-field="gap" data-where="edition=2002-03&amp;age=All ages&amp;code=house">—</b> to <b data-draw="num" data-source="trend" data-field="gap" data-where="edition=2024-25&amp;age=All ages&amp;code=house">—</b> minutes a day. Childcare changed more among people living with a child under 10: men's time with children rose from <b data-draw="num" data-source="trend" data-field="men" data-where="edition=2002-03&amp;age=Lives with a child under 10&amp;code=38">—</b> to <b data-draw="num" data-source="trend" data-field="men" data-where="edition=2024-25&amp;age=Lives with a child under 10&amp;code=38">—</b> minutes a day, while women's stayed around two hours (<b data-draw="num" data-source="trend" data-field="women" data-where="edition=2002-03&amp;age=Lives with a child under 10&amp;code=38">—</b> and <b data-draw="num" data-source="trend" data-field="women" data-where="edition=2024-25&amp;age=Lives with a child under 10&amp;code=38">—</b>).</p>
+  <div class="bg-controls">
+    <div class="bg-seg" role="group" aria-label="People"><button type="button" class="bg-trpop" data-v="All ages" aria-pressed="true">Everyone aged 10 and over</button><button type="button" class="bg-trpop" data-v="Lives with a child under 10" aria-pressed="false">Living with a child under 10</button></div>
+    <div class="bg-legend"><span><span class="bg-dot bg-dot-m"></span>Women</span><span><span class="bg-dot bg-dot-h"></span>Men</span></div>
+  </div>
+  <div class="bg-chart bg-multiples dash-skeleton" data-draw="trend-care" data-source="trend" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))"></div>
+  <p class="bg-note">"Living with a child under 10": people aged 16 and over in a household with at least one member under 10, whether or not the child is theirs.</p>
 </section>
 
 <section class="bg-card" id="trend-tasks">
@@ -458,10 +469,10 @@
 </div>
 </main>
 <script src="js/d3.v7.min.js"></script>
-<script src="js/i18n.js?v=25"></script>
-<script src="js/dash.js?v=25"></script>
-<script src="js/page.js?v=25"></script>
-<script src="js/more.js?v=25"></script>
-<script src="js/trend.js?v=25"></script>
+<script src="js/i18n.js?v=26"></script>
+<script src="js/dash.js?v=26"></script>
+<script src="js/page.js?v=26"></script>
+<script src="js/more.js?v=26"></script>
+<script src="js/trend.js?v=26"></script>
 </body>
 </html>
