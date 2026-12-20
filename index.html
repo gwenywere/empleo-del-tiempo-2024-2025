@@ -225,15 +225,24 @@
 </section>
 
 <section class="bg-card" id="trend-profile">
-  <h2 class="bg-h2">How the day changed for the same kind of people, 2009-2010 to 2024-2025</h2>
-  <p class="bg-p">Compared with women aged 25 to 54 in 2009-2010 who had the same jobs, education, families, age and place of residence, women today spend <b>31</b> fewer minutes a day on housework and <b>16</b> fewer on paid work, and about half an hour more both sleeping and with friends and family. Men with the same profile do <b>13</b> more minutes of childcare, but their housework barely moved (+2). Without holding the profile fixed, women's paid work rises by <b>24</b> minutes, because many more of them now have a job: 76% against 63%.</p>
+  <h2 class="bg-h2">How the day changed for the same kind of people</h2>
+  <p class="bg-p">Compared with women aged 25 to 54 in 2002-2003 who had the same jobs, education, families, age and place of residence, women today spend <b>61</b> fewer minutes a day on housework, while men with the same profile spend <b>15</b> more on housework and <b>23</b> more with their children. For the same profile, both do less paid work and spend more time sleeping, with friends and family and in front of a screen. Without holding the profile fixed, women's paid work rises by <b>42</b> minutes, because many more of them now have a job. Since 2009-2010 alone, women's housework fell by <b>31</b> minutes.</p>
   <div class="bg-controls">
-    <div class="bg-seg" role="group" aria-label="Comparison"><button type="button" class="bg-pfmode" data-v="same" aria-pressed="true">Same profile as 2009-2010</button><button type="button" class="bg-pfmode" data-v="actual" aria-pressed="false">Actual change</button></div>
+    <div class="bg-seg" role="group" aria-label="Period"><button type="button" class="bg-pfbase" data-v="2002-03" aria-pressed="true">Since 2002-2003</button><button type="button" class="bg-pfbase" data-v="2009-10" aria-pressed="false">Since 2009-2010</button></div>
+    <div class="bg-seg" role="group" aria-label="Comparison"><button type="button" class="bg-pfmode" data-v="same" aria-pressed="true">Same profile</button><button type="button" class="bg-pfmode" data-v="actual" aria-pressed="false">Actual change</button></div>
     <div class="bg-legend"><span><span class="bg-dot bg-dot-m"></span>Women</span><span><span class="bg-dot bg-dot-h"></span>Men</span></div>
   </div>
-  <p class="bg-note" style="margin:0 0 var(--cds-gap-sm)">Change in minutes a day. Every minute of the day is in one activity, so each sex's changes add up to zero.</p>
+  <p class="bg-note" style="margin:0 0 var(--cds-gap-sm)">Change in minutes a day up to 2024-2025. Every minute of the day is in one activity, so each sex's changes add up to zero.</p>
   <div class="bg-chart dash-skeleton" data-draw="trend-profile" data-source="perfil" style="min-height:400px"></div>
-  <p class="bg-note">People aged 25 to 54, whether or not they live as a couple. Same profile: the 2024-2025 diaries are re-weighted so that, for each sex, the mix by age, job, education, living with a partner, a child under 16 at home, country of birth, region, municipality size and day of the week is that of 2009-2010. Main activity; travel is counted with its purpose. Social life includes messaging and social networks, which have their own codes only in 2024-2025. Similar to an analysis by EsadeEcPol.</p>
+  <p class="bg-note">People aged 25 to 54, whether or not they live as a couple. Same profile: the 2024-2025 diaries are re-weighted so that, for each sex, the mix by age, job, education, living with a partner, a child under 16 at home, origin, region, municipality size and day of the week is that of the earlier survey. Origin is country of birth since 2009-2010 and nationality since 2002-2003, which only recorded nationality; against 2002-2003 municipalities are only split into provincial capitals and those over 100,000 inhabitants, and the rest. Main activity; travel is counted with its purpose. Social life includes messaging and social networks, which have their own codes only in 2024-2025. Similar to an analysis by EsadeEcPol of 2009-2010 and 2024-2025.</p>
+</section>
+
+<section class="bg-card" id="trend-who">
+  <h2 class="bg-h2">Who the 25 to 54 year olds are</h2>
+  <p class="bg-p">Why the actual change differs from the same-profile one: in two decades the share of women aged 25 to 54 with a job rose from <b data-draw="num" data-source="perfil" data-field="pct" data-dec="0" data-where="kind=profile&amp;edition=2002-03&amp;sex=Women&amp;var=With a job">—</b>% to <b data-draw="num" data-source="perfil" data-field="pct" data-dec="0" data-where="kind=profile&amp;edition=2024-25&amp;sex=Women&amp;var=With a job">—</b>%, and with a university degree from <b data-draw="num" data-source="perfil" data-field="pct" data-dec="0" data-where="kind=profile&amp;edition=2002-03&amp;sex=Women&amp;var=University degree">—</b>% to <b data-draw="num" data-source="perfil" data-field="pct" data-dec="0" data-where="kind=profile&amp;edition=2024-25&amp;sex=Women&amp;var=University degree">—</b>%. Fewer people live with a partner, and many more are of foreign nationality.</p>
+  <div class="bg-legend" data-draw="trend-legend" style="margin-bottom:var(--cds-gap-sm)"></div>
+  <div class="bg-chart dash-skeleton" data-draw="trend-who" data-source="perfil" style="min-height:320px"></div>
+  <p class="bg-note">% of people aged 25 to 54 in each survey. With a job: worked, or had a job, in the week before the interview.</p>
 </section>
 
 <section class="bg-card" id="trend-care">
@@ -504,9 +513,9 @@
 </main>
 <script src="js/d3.v7.min.js"></script>
 <script src="js/i18n.js?v=28"></script>
-<script src="js/dash.js?v=31"></script>
-<script src="js/page.js?v=31"></script>
+<script src="js/dash.js?v=32"></script>
+<script src="js/page.js?v=32"></script>
 <script src="js/more.js?v=28"></script>
-<script src="js/trend.js?v=30"></script>
+<script src="js/trend.js?v=31"></script>
 </body>
 </html>

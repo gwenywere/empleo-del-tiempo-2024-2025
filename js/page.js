@@ -179,7 +179,7 @@ dash.draw('num', (el) => {
   const conds = (el.dataset.where || '').split('&').filter(Boolean).map((p) => p.split('=').map(decodeURIComponent));
   const r = rows.find((row) => conds.every(([k, v]) => String(row[k]) === v));
   const v = r ? r[el.dataset.field] : null;
-  el.textContent = v == null ? '—' : BG.n(v);
+  el.textContent = v == null ? '—' : BG.n(v, el.dataset.dec == null ? 1 : +el.dataset.dec);
 });
 
 dash.draw('diverge', (el) => {

@@ -225,15 +225,24 @@
 </section>
 
 <section class="bg-card" id="trend-profile">
-  <h2 class="bg-h2">Cómo ha cambiado el día de personas con el mismo perfil, de 2009-2010 a 2024-2025</h2>
-  <p class="bg-p">Frente a las mujeres de 25 a 54 años de 2009-2010 con el mismo empleo, estudios, familia, edad y lugar de residencia, las mujeres de hoy dedican <b>31</b> minutos menos al día a las tareas de casa y <b>16</b> menos al trabajo remunerado, y una media hora más tanto a dormir como a la vida social. Los hombres con el mismo perfil dedican <b>13</b> minutos más al cuidado de hijos, pero sus tareas de casa apenas cambian (+2). Sin fijar el perfil, el trabajo remunerado de las mujeres sube <b>24</b> minutos, porque muchas más tienen empleo: el 76% frente al 63%.</p>
+  <h2 class="bg-h2">Cómo ha cambiado el día de personas con el mismo perfil</h2>
+  <p class="bg-p">Frente a las mujeres de 25 a 54 años de 2002-2003 con el mismo empleo, estudios, familia, edad y lugar de residencia, las mujeres de hoy dedican <b>61</b> minutos menos al día a las tareas de casa, mientras que los hombres con el mismo perfil dedican <b>15</b> más a las tareas de casa y <b>23</b> más a sus hijos. Con el mismo perfil, ambos trabajan menos de forma remunerada y pasan más tiempo durmiendo, con amigos y familia y ante una pantalla. Sin fijar el perfil, el trabajo remunerado de las mujeres sube <b>42</b> minutos, porque muchas más tienen empleo. Solo desde 2009-2010, las tareas de casa de las mujeres han bajado <b>31</b> minutos.</p>
   <div class="bg-controls">
-    <div class="bg-seg" role="group" aria-label="Comparación"><button type="button" class="bg-pfmode" data-v="same" aria-pressed="true">Mismo perfil que en 2009-2010</button><button type="button" class="bg-pfmode" data-v="actual" aria-pressed="false">Cambio real</button></div>
+    <div class="bg-seg" role="group" aria-label="Periodo"><button type="button" class="bg-pfbase" data-v="2002-03" aria-pressed="true">Desde 2002-2003</button><button type="button" class="bg-pfbase" data-v="2009-10" aria-pressed="false">Desde 2009-2010</button></div>
+    <div class="bg-seg" role="group" aria-label="Comparación"><button type="button" class="bg-pfmode" data-v="same" aria-pressed="true">Mismo perfil</button><button type="button" class="bg-pfmode" data-v="actual" aria-pressed="false">Cambio real</button></div>
     <div class="bg-legend"><span><span class="bg-dot bg-dot-m"></span>Mujeres</span><span><span class="bg-dot bg-dot-h"></span>Hombres</span></div>
   </div>
-  <p class="bg-note" style="margin:0 0 var(--cds-gap-sm)">Cambio en minutos al día. Cada minuto del día está en una actividad, así que los cambios de cada sexo suman cero.</p>
+  <p class="bg-note" style="margin:0 0 var(--cds-gap-sm)">Cambio en minutos al día hasta 2024-2025. Cada minuto del día está en una actividad, así que los cambios de cada sexo suman cero.</p>
   <div class="bg-chart dash-skeleton" data-draw="trend-profile" data-source="perfil" style="min-height:400px"></div>
-  <p class="bg-note">Personas de 25 a 54 años, vivan o no en pareja. Mismo perfil: los diarios de 2024-2025 se reponderan para que, en cada sexo, la composición por edad, empleo, estudios, convivencia en pareja, hijos menores de 16 en el hogar, país de nacimiento, comunidad autónoma, tamaño de municipio y día de la semana sea la de 2009-2010. Actividad principal; los trayectos cuentan con la actividad a la que se deben. La vida social incluye mensajes y redes sociales, que solo tienen código propio en 2024-2025. Similar a un análisis de EsadeEcPol.</p>
+  <p class="bg-note">Personas de 25 a 54 años, vivan o no en pareja. Mismo perfil: los diarios de 2024-2025 se reponderan para que, en cada sexo, la composición por edad, empleo, estudios, convivencia en pareja, hijos menores de 16 en el hogar, origen, comunidad autónoma, tamaño de municipio y día de la semana sea la de la encuesta anterior. El origen es el país de nacimiento desde 2009-2010 y la nacionalidad desde 2002-2003, que solo recogía la nacionalidad; frente a 2002-2003 los municipios solo se separan en capitales de provincia y de más de 100.000 habitantes, y el resto. Actividad principal; los trayectos cuentan con la actividad a la que se deben. La vida social incluye mensajes y redes sociales, que solo tienen código propio en 2024-2025. Similar a un análisis de EsadeEcPol de 2009-2010 y 2024-2025.</p>
+</section>
+
+<section class="bg-card" id="trend-who">
+  <h2 class="bg-h2">Quiénes son las personas de 25 a 54 años</h2>
+  <p class="bg-p">Por qué el cambio real no coincide con el de mismo perfil: en dos décadas, el porcentaje de mujeres de 25 a 54 años con empleo ha pasado del <b data-draw="num" data-source="perfil" data-field="pct" data-dec="0" data-where="kind=profile&amp;edition=2002-03&amp;sex=Women&amp;var=With a job">—</b>% al <b data-draw="num" data-source="perfil" data-field="pct" data-dec="0" data-where="kind=profile&amp;edition=2024-25&amp;sex=Women&amp;var=With a job">—</b>%, y el de universitarias, del <b data-draw="num" data-source="perfil" data-field="pct" data-dec="0" data-where="kind=profile&amp;edition=2002-03&amp;sex=Women&amp;var=University degree">—</b>% al <b data-draw="num" data-source="perfil" data-field="pct" data-dec="0" data-where="kind=profile&amp;edition=2024-25&amp;sex=Women&amp;var=University degree">—</b>%. Menos personas viven en pareja y muchas más tienen nacionalidad extranjera.</p>
+  <div class="bg-legend" data-draw="trend-legend" style="margin-bottom:var(--cds-gap-sm)"></div>
+  <div class="bg-chart dash-skeleton" data-draw="trend-who" data-source="perfil" style="min-height:320px"></div>
+  <p class="bg-note">% de personas de 25 a 54 años en cada encuesta. Con empleo: trabajó, o tenía trabajo, la semana anterior a la entrevista.</p>
 </section>
 
 <section class="bg-card" id="trend-care">
@@ -505,9 +514,9 @@
 <script>window.BG_ROOT = "../";</script>
 <script src="../js/d3.v7.min.js"></script>
 <script src="../js/i18n.js?v=28"></script>
-<script src="../js/dash.js?v=31"></script>
-<script src="../js/page.js?v=31"></script>
+<script src="../js/dash.js?v=32"></script>
+<script src="../js/page.js?v=32"></script>
 <script src="../js/more.js?v=28"></script>
-<script src="../js/trend.js?v=30"></script>
+<script src="../js/trend.js?v=31"></script>
 </body>
 </html>

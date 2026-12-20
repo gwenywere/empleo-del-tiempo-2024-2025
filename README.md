@@ -28,9 +28,10 @@ Open `index.html` through a local server (`python3 -m http.server`), or the GitH
 - `data/clase_2425.json`: household and family care and paid work of women and men aged 25 to 64 by education, household
   income quintile and occupation, and % living in a household that pays for help with housework; built from the
   2024-2025 microdata by `scripts/microdatos_clase.py`.
-- `data/perfil_eet.json`: minutes a day in eleven activities of women and men aged 25 to 54 in 2009-10 and 2024-25,
-  and the 2024-25 figures re-weighted to the 2009-10 profile (age, job, education, partner, children, country of birth,
-  region, municipality size, day); built by `scripts/microdatos_perfil.py` (`#trend-profile` in the Two decades tab).
+- `data/perfil_eet.json`: minutes a day in eleven activities of women and men aged 25 to 54 in 2002-03 or 2009-10 and
+  in 2024-25, with the 2024-25 figures also re-weighted to the earlier profile (age, job, education, partner, children,
+  origin, region, municipality size, day), plus the profile itself in the three surveys; built by
+  `scripts/microdatos_perfil.py` (`#trend-profile` and `#trend-who` in the Two decades tab).
 - `data/brecha_eet.json`: minutes a day, % who do it and minutes among those who do it, by survey (2002-03, 2009-10,
   2024-25), sex, age (and people living with a child under 10) and activity (1 and 2 digits); built from the microdata of the three surveys by
   `scripts/microdatos_brecha.py`. Every survey is re-weighted so each day of the week counts 1/7; the 2009-10 and

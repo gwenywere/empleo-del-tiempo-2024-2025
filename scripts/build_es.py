@@ -244,20 +244,29 @@ TR = {
 'Income: net monthly household income per consumption unit, in fifths. Occupation: only people with a job. Education: highest level completed. From the ':
   'Renta: ingresos netos mensuales del hogar por unidad de consumo, en quintiles. Ocupación: solo personas con empleo. Estudios: nivel más alto alcanzado. Calculado con los ',
 '; at least 1,000 people in each group.': '; al menos 1.000 personas en cada grupo.',
-"How the day changed for the same kind of people, 2009-2010 to 2024-2025": 'Cómo ha cambiado el día de personas con el mismo perfil, de 2009-2010 a 2024-2025',
-'Compared with women aged 25 to 54 in 2009-2010 who had the same jobs, education, families, age and place of residence, women today spend ':
-  'Frente a las mujeres de 25 a 54 años de 2009-2010 con el mismo empleo, estudios, familia, edad y lugar de residencia, las mujeres de hoy dedican ',
-' fewer minutes a day on housework and ': ' minutos menos al día a las tareas de casa y ',
-' fewer on paid work, and about half an hour more both sleeping and with friends and family. Men with the same profile do ':
-  ' menos al trabajo remunerado, y una media hora más tanto a dormir como a la vida social. Los hombres con el mismo perfil dedican ',
-" more minutes of childcare, but their housework barely moved (+2). Without holding the profile fixed, women's paid work rises by ":
-  ' minutos más al cuidado de hijos, pero sus tareas de casa apenas cambian (+2). Sin fijar el perfil, el trabajo remunerado de las mujeres sube ',
-' minutes, because many more of them now have a job: 76% against 63%.': ' minutos, porque muchas más tienen empleo: el 76% frente al 63%.',
-'Comparison': 'Comparación', 'Same profile as 2009-2010': 'Mismo perfil que en 2009-2010', 'Actual change': 'Cambio real',
-'Change in minutes a day. Every minute of the day is in one activity, so each sex\'s changes add up to zero.':
-  'Cambio en minutos al día. Cada minuto del día está en una actividad, así que los cambios de cada sexo suman cero.',
-'People aged 25 to 54, whether or not they live as a couple. Same profile: the 2024-2025 diaries are re-weighted so that, for each sex, the mix by age, job, education, living with a partner, a child under 16 at home, country of birth, region, municipality size and day of the week is that of 2009-2010. Main activity; travel is counted with its purpose. Social life includes messaging and social networks, which have their own codes only in 2024-2025. Similar to an analysis by EsadeEcPol.':
-  'Personas de 25 a 54 años, vivan o no en pareja. Mismo perfil: los diarios de 2024-2025 se reponderan para que, en cada sexo, la composición por edad, empleo, estudios, convivencia en pareja, hijos menores de 16 en el hogar, país de nacimiento, comunidad autónoma, tamaño de municipio y día de la semana sea la de 2009-2010. Actividad principal; los trayectos cuentan con la actividad a la que se deben. La vida social incluye mensajes y redes sociales, que solo tienen código propio en 2024-2025. Similar a un análisis de EsadeEcPol.',
+"How the day changed for the same kind of people": 'Cómo ha cambiado el día de personas con el mismo perfil',
+'Compared with women aged 25 to 54 in 2002-2003 who had the same jobs, education, families, age and place of residence, women today spend ':
+  'Frente a las mujeres de 25 a 54 años de 2002-2003 con el mismo empleo, estudios, familia, edad y lugar de residencia, las mujeres de hoy dedican ',
+' fewer minutes a day on housework, while men with the same profile spend ': ' minutos menos al día a las tareas de casa, mientras que los hombres con el mismo perfil dedican ',
+' more on housework and ': ' más a las tareas de casa y ',
+" more with their children. For the same profile, both do less paid work and spend more time sleeping, with friends and family and in front of a screen. Without holding the profile fixed, women's paid work rises by ":
+  ' más a sus hijos. Con el mismo perfil, ambos trabajan menos de forma remunerada y pasan más tiempo durmiendo, con amigos y familia y ante una pantalla. Sin fijar el perfil, el trabajo remunerado de las mujeres sube ',
+" minutes, because many more of them now have a job. Since 2009-2010 alone, women's housework fell by ":
+  ' minutos, porque muchas más tienen empleo. Solo desde 2009-2010, las tareas de casa de las mujeres han bajado ',
+' minutes.': ' minutos.',
+'Period': 'Periodo', 'Since 2002-2003': 'Desde 2002-2003', 'Since 2009-2010': 'Desde 2009-2010',
+'Comparison': 'Comparación', 'Same profile': 'Mismo perfil', 'Actual change': 'Cambio real',
+"Change in minutes a day up to 2024-2025. Every minute of the day is in one activity, so each sex's changes add up to zero.":
+  'Cambio en minutos al día hasta 2024-2025. Cada minuto del día está en una actividad, así que los cambios de cada sexo suman cero.',
+'People aged 25 to 54, whether or not they live as a couple. Same profile: the 2024-2025 diaries are re-weighted so that, for each sex, the mix by age, job, education, living with a partner, a child under 16 at home, origin, region, municipality size and day of the week is that of the earlier survey. Origin is country of birth since 2009-2010 and nationality since 2002-2003, which only recorded nationality; against 2002-2003 municipalities are only split into provincial capitals and those over 100,000 inhabitants, and the rest. Main activity; travel is counted with its purpose. Social life includes messaging and social networks, which have their own codes only in 2024-2025. Similar to an analysis by EsadeEcPol of 2009-2010 and 2024-2025.':
+  'Personas de 25 a 54 años, vivan o no en pareja. Mismo perfil: los diarios de 2024-2025 se reponderan para que, en cada sexo, la composición por edad, empleo, estudios, convivencia en pareja, hijos menores de 16 en el hogar, origen, comunidad autónoma, tamaño de municipio y día de la semana sea la de la encuesta anterior. El origen es el país de nacimiento desde 2009-2010 y la nacionalidad desde 2002-2003, que solo recogía la nacionalidad; frente a 2002-2003 los municipios solo se separan en capitales de provincia y de más de 100.000 habitantes, y el resto. Actividad principal; los trayectos cuentan con la actividad a la que se deben. La vida social incluye mensajes y redes sociales, que solo tienen código propio en 2024-2025. Similar a un análisis de EsadeEcPol de 2009-2010 y 2024-2025.',
+'Who the 25 to 54 year olds are': 'Quiénes son las personas de 25 a 54 años',
+'Why the actual change differs from the same-profile one: in two decades the share of women aged 25 to 54 with a job rose from ':
+  'Por qué el cambio real no coincide con el de mismo perfil: en dos décadas, el porcentaje de mujeres de 25 a 54 años con empleo ha pasado del ',
+'% to ': '% al ', '%, and with a university degree from ': '%, y el de universitarias, del ',
+'%. Fewer people live with a partner, and many more are of foreign nationality.': '%. Menos personas viven en pareja y muchas más tienen nacionalidad extranjera.',
+'% of people aged 25 to 54 in each survey. With a job: worked, or had a job, in the week before the interview.':
+  '% de personas de 25 a 54 años en cada encuesta. Con empleo: trabajó, o tenía trabajo, la semana anterior a la entrevista.',
 }
 SKIP = {'EN', 'ES', 'Leer en castellano'}
 

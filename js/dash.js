@@ -14,7 +14,7 @@ window.dash = (() => {
     clase: ['data/clase_2425.json', 'json'],
     perfil: ['data/perfil_eet.json', 'json']
   };
-  const DATA_V = '31';
+  const DATA_V = '32';
   const calcs = new Map(), draws = new Map(), store = new Map(), listeners = [];
   let state = 'loading';
 

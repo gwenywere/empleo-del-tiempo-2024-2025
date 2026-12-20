@@ -187,8 +187,9 @@ dash.draw('trend-age', (el) => {
   });
 });
 
-// ---------- 4. How the day changed, 2009-10 to 2024-25, with the same profile ----------
+// ---------- 4. How the day changed since 2002-03 and 2009-10, with the same profile ----------
 BG.PF_SAME = true;
+BG.PF_BASE = '2002-03';
 BG.PF_NAME = {
   'Sleep': BG.tr('Sleep', 'Dormir'), 'Eating': BG.tr('Eating', 'Comer'), 'Personal care': BG.tr('Personal care', 'Aseo y cuidado personal'),
   'Paid work': BG.tr('Paid work', 'Trabajo remunerado'), 'Housework': BG.tr('Housework', 'Tareas de casa'), 'Childcare': BG.tr('Childcare', 'Cuidado de hijos'),
@@ -197,32 +198,37 @@ BG.PF_NAME = {
   'Reading, hobbies, games and rest': BG.tr('Reading, hobbies, games and rest', 'Lectura, aficiones, juegos y descanso'),
   'TV, video and radio': BG.tr('TV, video and radio', 'Televisión, vídeo y radio')
 };
-document.querySelectorAll('.bg-pfmode').forEach((b) => b.addEventListener('click', () => {
-  BG.PF_SAME = b.dataset.v === 'same';
-  document.querySelectorAll('.bg-pfmode').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+const pfSeg = (cls, set) => document.querySelectorAll(cls).forEach((b) => b.addEventListener('click', () => {
+  set(b.dataset.v);
+  document.querySelectorAll(cls).forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
   dash.draw('trend-profile');
 }));
+pfSeg('.bg-pfmode', (v) => { BG.PF_SAME = v === 'same'; });
+pfSeg('.bg-pfbase', (v) => { BG.PF_BASE = v; });
 dash.draw('trend-profile', (el) => {
-  const rows = BG.ready(el, 'perfil'); if (!rows) return;
+  const all = BG.ready(el, 'perfil'); if (!all) return;
+  const rows = all.filter((r) => r.kind === 'change');
+  if (!rows.length) return;
   el.replaceChildren();
-  const key = BG.PF_SAME ? 'change_same' : 'change';
-  const get = (a, s) => rows.find((r) => r.activity === a && r.sex === s);
-  const data = [...new Set(rows.map((r) => r.activity))].map((a) => ({ a, label: BG.PF_NAME[a] || a, w: get(a, 'Women'), m: get(a, 'Men') }))
-    .sort((p, q) => p.w.change_same - q.w.change_same);   // fixed order, so switching mode only moves the dots
-  const sexes = [['w', BG.C.women, 'Women'], ['m', BG.C.men, 'Men']];
+  const key = BG.PF_SAME ? 'change_same' : 'change', base = BG.PF_BASE;
+  const get = (b, a, s) => rows.find((r) => r.base === b && r.activity === a && r.sex === s);
+  // fixed order (by women's same-profile change over the longer period), so switching only moves the dots
+  const data = [...new Set(rows.map((r) => r.activity))].map((a) => ({ a, label: BG.PF_NAME[a] || a, w: get(base, a, 'Women'), m: get(base, a, 'Men'), o: get('2002-03', a, 'Women').change_same }))
+    .sort((p, q) => p.o - q.o);
+  const sexes = [['w', BG.C.women], ['m', BG.C.men]];
   const W = Math.max(280, el.clientWidth), top = 24, bottom = 6;
   const svg = d3.select(el).append('svg').attr('width', W).attr('role', 'img')
-    .attr('aria-label', BG.tr('Change in minutes a day spent on each activity by women and men aged 25 to 54, 2009-10 to 2024-25', 'Cambio en los minutos al día dedicados a cada actividad por mujeres y hombres de 25 a 54 años, de 2009-10 a 2024-25'));
+    .attr('aria-label', BG.tr('Change in minutes a day spent on each activity by women and men aged 25 to 54, ', 'Cambio en los minutos al día dedicados a cada actividad por mujeres y hombres de 25 a 54 años, de ') + base + BG.tr(' to 2024-25', ' a 2024-25'));
   const lw = BG.labelWidth(svg, data.map((d) => d.label)) + 14, stack = lw > W * 0.38;
   const rowH = stack ? 50 : 36, left = stack ? 8 : lw, lab = 34;
   const H = top + data.length * rowH + bottom; svg.attr('height', H);
-  // the same scale in both modes, so switching shows how much the profile matters
+  // one scale for both periods and both modes, so every switch is a fair comparison
   const m = Math.max(10, d3.max(rows, (r) => Math.max(Math.abs(r.change), Math.abs(r.change_same))));
   const x = d3.scaleLinear().domain([-m, m]).nice().range([left + lab, W - lab]);
   const ticks = x.ticks(Math.max(2, Math.floor((W - left - 2 * lab) / 60)));
   svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', (d) => x(d)).attr('x2', (d) => x(d)).attr('y1', top - 6).attr('y2', H - bottom)
     .style('stroke', (d) => d === 0 ? 'var(--cds-chart-axis)' : 'var(--cds-chart-grid)');
-  svg.append('g').selectAll('text').data(ticks).join('text').attr('x', (d) => x(d)).attr('y', top - 12).attr('text-anchor', 'middle').text((d) => BG.sgn(d).replace(/^$/, '0'));
+  svg.append('g').selectAll('text').data(ticks).join('text').attr('x', (d) => x(d)).attr('y', top - 12).attr('text-anchor', 'middle').text((d) => d === 0 ? '0' : BG.sgn(d));
   const tip = BG.tip(el);
   const g = svg.append('g').selectAll('g').data(data).join('g').attr('transform', (d, i) => `translate(0,${top + i * rowH})`);
   g.append('rect').attr('width', W).attr('height', rowH).style('fill', 'transparent');
@@ -235,8 +241,34 @@ dash.draw('trend-profile', (el) => {
       .attr('x', (d) => x(d[s][key]) + (d[s][key] < 0 ? -9 : 9)).attr('text-anchor', (d) => d[s][key] < 0 ? 'end' : 'start')
       .text((d) => { const r = Math.round(d[s][key]); return r === 0 ? '0' : BG.sgn(r); });
   });
-  const lines = (r, s) => [BG.L(s) + ': ' + BG.n(r.m_0910, 0) + ' → ' + BG.n(r.m_2425, 0) + ' min (' + BG.sgn(r.change) + ')',
+  const lines = (r, s) => [BG.L(s) + ': ' + BG.n(r.m_base, 0) + ' → ' + BG.n(r.m_2425, 0) + ' min (' + BG.sgn(r.change) + ')',
     BG.tr('  same profile: ', '  mismo perfil: ') + BG.n(r.m_2425_same, 0) + ' min (' + BG.sgn(r.change_same) + ')'];
-  g.on('mousemove', (event, d) => tip.show(event, d.label, [...lines(d.w, 'Women'), ...lines(d.m, 'Men'), BG.tr('Minutes a day, 2009-10 → 2024-25.', 'Minutos al día, 2009-10 → 2024-25.')]))
+  g.on('mousemove', (event, d) => tip.show(event, d.label, [...lines(d.w, 'Women'), ...lines(d.m, 'Men'), BG.tr('Minutes a day, ', 'Minutos al día, ') + base + ' → 2024-25.']))
     .on('mouseleave', () => tip.hide());
+});
+
+// ---------- 5. Who the 25 to 54 year olds are in each survey ----------
+BG.PF_VAR = {
+  'With a job': BG.tr('with a job', 'con empleo'), 'University degree': BG.tr('with a university degree', 'con estudios universitarios'),
+  'Living with a partner': BG.tr('living with a partner', 'que viven en pareja'), 'Child under 16 at home': BG.tr('with a child under 16 at home', 'con hijos menores de 16 en casa'),
+  'Foreign nationality': BG.tr('of foreign nationality', 'de nacionalidad extranjera')
+};
+dash.draw('trend-who', (el) => {
+  const all = BG.ready(el, 'perfil'); if (!all) return;
+  const rows = all.filter((r) => r.kind === 'profile');
+  if (!rows.length) return;
+  const get = (e, s, v) => rows.find((r) => r.edition === e && r.sex === s && r.var === v);
+  const data = Object.keys(BG.PF_VAR).flatMap((v) => ['Women', 'Men'].map((s) => {
+    const p = BG.ED.map((e) => get(e, s, v));
+    return {
+      label: BG.L(s) + ' ' + BG.PF_VAR[v], v: p.map((r) => r.pct), d: p[2].pct - p[0].pct,
+      tip: p.map((r) => BG.edLabel(r.edition) + ': ' + BG.n(r.pct, 0) + '%')
+    };
+  }));
+  BG.trDots(el, data, {
+    aria: BG.tr('Share of women and men aged 25 to 54 with each characteristic in 2002-03, 2009-10 and 2024-25', 'Porcentaje de mujeres y hombres de 25 a 54 años con cada característica en 2002-03, 2009-10 y 2024-25'),
+    domain: [0, 100], tick: (d) => d + '%', rightW: 64,
+    rightHead: BG.tr('Change', 'Cambio'), right: (d) => { const r = Math.round(d.d); return (r > 0 ? '+' : r < 0 ? '−' : '±') + Math.abs(r) + BG.tr(' pts', ' p.'); },
+    rightCol: () => 'var(--color-fg)'
+  });
 });
