@@ -245,14 +245,6 @@ TR = {
   'Renta: ingresos netos mensuales del hogar por unidad de consumo, en quintiles. Ocupación: solo personas con empleo. Estudios: nivel más alto alcanzado. Calculado con los ',
 '; at least 1,000 people in each group.': '; al menos 1.000 personas en cada grupo.',
 "How the day changed for the same kind of people": 'Cómo ha cambiado el día de personas con el mismo perfil',
-'Compared with women aged 25 to 54 in 2002-2003 who had the same jobs, education, families, age and place of residence, women today spend ':
-  'Frente a las mujeres de 25 a 54 años de 2002-2003 con el mismo empleo, estudios, familia, edad y lugar de residencia, las mujeres de hoy dedican ',
-' fewer minutes a day on housework, while men with the same profile spend ': ' minutos menos al día a las tareas de casa, mientras que los hombres con el mismo perfil dedican ',
-' more on housework and ': ' más a las tareas de casa y ',
-" more with their children. For the same profile, both do less paid work and spend more time sleeping, with friends and family and in front of a screen. Without holding the profile fixed, women's paid work rises by ":
-  ' más a sus hijos. Con el mismo perfil, ambos trabajan menos de forma remunerada y pasan más tiempo durmiendo, con amigos y familia y ante una pantalla. Sin fijar el perfil, el trabajo remunerado de las mujeres sube ',
-" minutes, because many more of them now have a job. Since 2009-2010 alone, women's housework fell by ":
-  ' minutos, porque muchas más tienen empleo. Solo desde 2009-2010, las tareas de casa de las mujeres han bajado ',
 ' minutes.': ' minutos.',
 'Period': 'Periodo', 'Since 2002-2003': 'Desde 2002-2003', 'Since 2009-2010': 'Desde 2009-2010',
 'Comparison': 'Comparación', 'Same profile': 'Mismo perfil', 'Actual change': 'Cambio real',
