@@ -56,3 +56,7 @@ The three-survey extract: `python3 scripts/microdatos_brecha.py datos_emptiem020
 `python3 scripts/video_reloj.py --lang es --age 16-24` renders the "Hour by hour" clock as a 1080x1920 MP4 in `video/`
 (not tracked). Options: `--lang en|es`, `--age`, `--sex All|Women|Men`, `--seconds`, `--dark`. Needs Playwright and ffmpeg.
 It opens the page in video mode (`?video#clock`), which shows only the clock inside the safe area of the frame.
+The clock stops for 1.2 s at the moments of the page's "jump to" buttons (08:00 waking up, 11:50 work, 14:40 lunch,
+18:00 rush hour, 22:20 television, 23:30 bedtime), slowing down into each one, so a default video lasts about 37 s.
+`--pause` sets the stop length (`--pause 0`: no stops, 30 s), `--stops` the slots (1 = 04:00, one per 10 minutes)
+and `--ease` the time spent slowing down and speeding up.
